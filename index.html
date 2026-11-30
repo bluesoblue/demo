@@ -379,7 +379,7 @@ body.light .flag svg [stroke="#FFFFFF"]{stroke:#FFFFFF}
 body.light .soc-pill.more{color:var(--ink)}
 
 /* preferred currency */
-.f-pre{margin-right:8px;color:var(--placeholder)}
+.f-select .f-value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cur-name{color:var(--muted);font-size:.9em}
 .cur-code{min-width:36px;font-weight:700}
 /* ===== underline slots for mobile / password ===== */
@@ -502,7 +502,7 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:false,focus:'',theme:'dark',template:'ibs',banner:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,focus:'',theme:'dark',template:'ibs',banner:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -669,7 +669,7 @@ function rulesHTML(k){
 /* o: {kind:text|email|password|phone|select|account|code, icon, label, ph, phOut, bind, required, value, rules} */
 function field(o){
   var uPh=CFG.phoneStyle==='underline', uPw=CFG.pwdStyle==='underline';
-  var fl=CFG.labelOutside||(S.tab!=='login'&&((o.kind==='phone'&&uPh)||(o.kind==='password'&&uPw)));
+  var fl=CFG.labelOutside||o.kind==='currency'||(S.tab!=='login'&&((o.kind==='phone'&&uPh)||(o.kind==='password'&&uPw)));
   var k=o.bind, req=o.required!==false, star=req&&!fl, ph=CFG.labelOutside?o.phOut:o.ph;
   function slots(n,mask){ return '<span class="slot-mid" data-slots="'+k+'" data-n="'+n+'" data-mask="'+(mask?1:0)+'"><span class="slot-row" aria-hidden="true"></span><input class="slot-input"'+(mask?'':' data-num="1" inputmode="numeric"')+' type="'+(mask&&!S.show?'password':'text')+'" maxlength="'+(mask?16:12)+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'></span>'; }
   var val=k?esc(S[k]):'', bind=k?' data-bind="'+k+'"':'', er=k&&S.err[k], bc=boxCls();
@@ -694,7 +694,7 @@ function field(o){
   else if(o.kind==='currency'){
     var copen=S.ccOpen===k, inl=!fl;
     return wrap(o.label,'<button type="button" class="'+bc+' f-select" data-act="cc" data-v="'+k+'" aria-haspopup="listbox" aria-expanded="'+copen+'" aria-label="Preferred Currency: '+S[k]+'">'+(CFG.curFlag?'<span class="f-ico is-flag"><span class="flag">'+FLAGS[CURFLAG[S[k]]]+'</span>'+(star?'<span class="star" aria-hidden="true">*</span>':'')+'</span>':ico('coin',star))+
-      '<span class="f-value">'+(inl?'<span class="f-pre">Preferred Currency</span>':'')+(CFG.curFlag?curName(S[k])+' ('+S[k]+')':S[k]+' <span class="cur-name">· '+curName(S[k])+'</span>')+'</span><span class="tri'+(copen?' up':'')+'">'+TRI+'</span></button>');
+      '<span class="f-value">'+(CFG.curFlag?curName(S[k])+' ('+S[k]+')':S[k]+' <span class="cur-name">· '+curName(S[k])+'</span>')+'</span><span class="tri'+(copen?' up':'')+'">'+TRI+'</span></button>');
   }
   else if(o.kind==='bank'){
     var bk=bankBy(S[k]), open=S.ccOpen===k;
@@ -1176,7 +1176,7 @@ render();
       ['codeDropdown','Country picker','Tap the code to choose a country (▼)',[['false','Off'],['true','On']],'false','login signup forgot'],
       ['country','Country','Code and flag shown',[['KH','KH +855'],['TH','TH +66']],'KH','login signup forgot'],
       ['showTip','Rules tooltip','(!) next to password / PIN',[['true','Show'],['false','Hide']],'true'],
-      ['curFlag','Currency flag','Flag next to the preferred currency',[['false','Off'],['true','On']],'false','signup'],
+      ['curFlag','Currency flag','Flag next to the preferred currency',[['true','On'],['false','Off']],'true','signup'],
       ['smsCode','SMS code','',[['false','Off'],['true','On']],'false','signup']]],
     ['Social & language',[
       ['social','Social login','',[['off','Off'],['icon','Icon'],['text','Icon + text']],'off','login signup'],
