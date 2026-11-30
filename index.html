@@ -437,6 +437,12 @@ body.gj.has-banner .auth{margin-top:0}
   background:radial-gradient(circle at 18% 70%,rgba(132,204,22,.5),transparent 32%),radial-gradient(circle at 28% 30%,rgba(4,120,87,.6),transparent 40%),linear-gradient(100deg,#02140E 0%,#064E3B 40%,#010A07 100%)}
 .gj-banner img.bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gj-banner .bn-tag{position:absolute;left:12px;top:10px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
+.bn-box{position:relative;width:100%;aspect-ratio:3/1;margin:0 0 8px;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 18% 70%,rgba(132,204,22,.5),transparent 32%),radial-gradient(circle at 28% 30%,rgba(4,120,87,.6),transparent 40%),linear-gradient(100deg,#02140E 0%,#064E3B 40%,#010A07 100%)}
+.bn-box img.bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bn-box .bn-tag{position:absolute;left:12px;top:10px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
+.bn-box .bn-size{position:absolute;right:12px;bottom:10px;color:rgba(255,255,255,.4);font:500 11px var(--font)}
+body.ew8 .bn-box+.ew-head{margin-top:8px}
 .gj-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
 .gj-logo{display:flex;align-items:center;justify-content:center;width:137px;height:43px;border:1.5px dashed rgba(255,255,255,.7);border-radius:8px;color:#FFFFFF;font:700 12px var(--font);letter-spacing:.15em}
 .gj-logo img{width:137px;height:43px;object-fit:contain}
@@ -610,6 +616,10 @@ function bannerHTML(){
   if(!(GJ&&CFG.banner)) return '';
   return '<div class="gj-banner">'+(typeof BANNER==='string'&&BANNER?'<img class="bn" src="'+BANNER+'" alt="">':'<span class="bn-tag">Banner placeholder</span>')+
     '<div class="gj-head">'+(typeof GJLOGO==='string'&&GJLOGO?'<span class="gj-logo"><img src="'+GJLOGO+'" alt="GOJUDI"></span>':'<span class="gj-logo">LOGO</span>')+'<span class="gj-title">'+pageTitle()+'</span></div></div>';
+}
+function bannerBox(){
+  if(GJ||!CFG.banner) return '';
+  return '<div class="bn-box">'+(typeof BANNER==='string'&&BANNER?'<img class="bn" src="'+BANNER+'" alt="">':'<span class="bn-tag">Banner placeholder</span><span class="bn-size">3 : 1</span>')+'</div>';
 }
 function ewHead(){
   var st=SKIPC?(S.suStep>=3?3:S.suStep):Math.min(3,S.suStep);
@@ -1004,7 +1014,7 @@ function render(){
   app.classList.toggle('btn-upper',CFG.btnCase==='upper');
   app.dataset.tab=S.tab;
   var body=S.tab==='login'?loginHTML():S.tab==='forgot'?forgotHTML():signupHTML();
-  app.innerHTML=GJ?bannerHTML()+'<div class="gj-card">'+body+'</div>':body;
+  app.innerHTML=GJ?bannerHTML()+'<div class="gj-card">'+body+'</div>':bannerBox()+body;
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
   try{ parent.postMessage({__pv:1,tab:S.tab,suStep:S.suStep,fpStep:S.fpStep,auth:S.auth,method:S.method,accMode:S.accMode,suMethod:S.suMethod},'*'); }catch(e){}
 }
@@ -1132,11 +1142,11 @@ render();
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
     btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
-    banner:['.gj-banner','.title'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
+    banner:['.gj-banner','.bn-box','.title'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
   if(!el) return;
-  var box=el.closest('.f,[data-pin],.toggle,.seg,.ul-tabs,.soc,.lang,.gj-banner,.switch-link,.btn-primary,.title')||el;
+  var box=el.closest('.f,[data-pin],.toggle,.seg,.ul-tabs,.soc,.lang,.gj-banner,.bn-box,.switch-link,.btn-primary,.title')||el;
   box.classList.add('hl'); var r=box.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) window.scrollTo(0,Math.max(0,scrollY+r.top-innerHeight/2+r.height/2));
   setTimeout(function(){box.classList.remove('hl');},1800);
 })();
@@ -1215,7 +1225,7 @@ render();
   var HINTS={
     template:{ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
     theme:{dark:'Dark theme',light:'Light theme (GHero light colours, brand colour kept)'},
-    banner:{'true':'Banner on — logo and title sit on the image','false':'Banner off — logo and title above the form'},
+    banner:{'true':'Banner on — image above the form (GOJUDI: logo and title sit on it)','false':'Banner off — no image above the form'},
     curFlag:{'true':'Preferred Currency shows a flag — e.g. Malaysian Ringgit (MYR)','false':'Preferred Currency without flag — e.g. USD · US Dollar'},
     smsCode:{'true':'SMS code field under the mobile number — tap Get code','false':'No SMS code field'},
     social:{off:'Social login hidden',icon:'Icon-only social buttons',text:'Social buttons with icon + text'},
@@ -1256,7 +1266,7 @@ render();
   var pv=$('pv'), sc=$('scaler'), stage=$('stage'), panel=$('panel'), varBtn=$('varBtn');
   var openGroups={'Result pages':true,'Sign up':true,'Template':true,'Social & language':true,'Theme':true,'Try it':true,'Header':true,'Input field':true,'Password / PIN':true,'Button':false};
 
-  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if(o[0]==='banner'&&V.template!=='gojudi') return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
+  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
   function seg(key,choices,site){
     if(MULTI.indexOf(key)>=0){ var cur=V[key].split(','), st=(site||'').split(',');
       return '<div class="seg multi" role="group">'+choices.map(function(c){ var on=cur.indexOf(c[0])>=0, sd=st.indexOf(c[0])>=0;
