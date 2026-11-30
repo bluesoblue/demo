@@ -1128,9 +1128,9 @@ render();
   if(!FOCUS) return;
   var PW=['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]','[data-pin]'];
   var map={pinStyle:['[data-pin]'],pinEye:['.pin-eye','[data-pin]'],showAuthToggle:['.toggle'].concat(PW),defaultAuth:['.toggle'].concat(PW),
-    phoneLayout:['.f-split','.f-code'],phoneIcon:['.is-flag','.f-codebox','.f-code'],codeDropdown:['[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
-    showIcon:['.f'],labelOutside:['.f'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
-    btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],phoneStyle:['[data-slots]','.f-split','.f-code'],pwdStyle:['[data-slots]','[data-f="pwd"]','[data-f="su_pwd"]'],
+    phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
+    showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
+    btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
     banner:['.gj-banner','.title'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
@@ -1335,6 +1335,8 @@ render();
     else V[k]=b.dataset.v;
     if(k==='template'){ ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=siteOf(o[0]); }); }
     if(k==='page'){ V.suStep='1'; V.fpStep='1'; }
+    var STEP1=['accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
+    if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
     if(k==='resultStyle'){ if(V.page==='forgot') V.fpStep='3'; else { V.page='signup'; V.suStep='4'; } }
     if(k==='confirmStep'&&V.confirmStep==='skip'&&V.suStep==='3') V.suStep='4';
     if(k==='template'||k==='accountSwitch'||k==='accTypes'){ delete RT.method; delete RT.accMode; }
