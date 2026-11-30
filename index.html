@@ -812,13 +812,14 @@ function signupHTML(){
     su_sms:function(){return field({kind:'code',icon:'email',label:'SMS code',ph:'SMS *',phOut:'Enter the 6-digit SMS code',bind:'su_sms'});},
     su_email:function(){return field({kind:'email',icon:'email',label:'Email',ph:'Email *',phOut:'Enter your email',bind:'su_email'});},
     su_ecode:function(){return field({kind:'code',icon:'shield',label:'Email code',ph:'Email code *',phOut:'Enter the 6-digit email code',bind:'su_ecode'});}};
-  h+='<div class="mt12">'+field({kind:'currency',label:'Preferred Currency',bind:'su_cur',required:true})+'</div>';
   var need=suNeed(), first=false;
+  if(SU_TABS&&CFG.accountSwitch!=='inline') h+=methodsAny(SUF,'suMethod');
+  h+='<div class="mt12">'+field({kind:'currency',label:'Preferred Currency',bind:'su_cur',required:true})+'</div>';
   if(SU_TABS&&CFG.accountSwitch==='inline'){
     var idb=S.suMethod==='mobile'?'su_phone':S.suMethod==='email'?'su_email':'su_user';
-    h+='<div class="mt12">'+field({kind:'account',bind:idb,list:SUF,skey:'suMethod'})+'</div>'; first=false;
+    h+='<div class="mt16">'+field({kind:'account',bind:idb,list:SUF,skey:'suMethod'})+'</div>';
     need=need.filter(function(b){return b!==idb;});
-  } else if(SU_TABS) h+=methodsAny(SUF,'suMethod');
+  }
   need.forEach(function(b){ h+='<div class="'+(first?'mt12':'mt16')+'">'+F[b]()+'</div>'; first=false; });
   h+=authToggle();
   if(S.auth==='password'){
