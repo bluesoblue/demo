@@ -509,7 +509,7 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -534,7 +534,7 @@ var COUNTRIES=[['KH','Cambodia','+855'],['TH','Thailand','+66'],['VN','Vietnam',
 var FOCUS=CFG.focus||'';
 if(CFG.theme==='light') document.body.classList.add('light');
 if(EW) document.body.classList.add('ew8');
-var BTOP=CFG.banner&&CFG.bannerPos!=='bottom', BBOT=CFG.banner&&CFG.bannerPos==='bottom';
+var BTOP=GJ||CFG.banner&&CFG.bannerPos!=='bottom', BBOT=GJ?!!CFG.bannerBottom:CFG.banner&&CFG.bannerPos==='bottom';
 if(GJ){ document.body.classList.add('gj'); if(BTOP) document.body.classList.add('has-banner'); }
 var S = {tab:CFG.page, method:CFG.curMethod||(CFG.accountSwitch==='link'?'mobile':'username'), accMode:CFG.curAccMode||'username', auth:CFG.curAuth||CFG.defaultAuth, show:false, remember:true, agree:true, refOpen:false,
   id:'', pwd:'', pin:'', su_user:'', su_phone:'', su_pwd:'', su_pwd2:'', su_pin:'', su_pin2:'', su_ref:'',
@@ -1144,7 +1144,7 @@ render();
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
     btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
-    banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
+    banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],bannerBottom:['.bn-box','.gj-card'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
   if(!el) return;
@@ -1172,6 +1172,7 @@ render();
     ['Header',[
       ['banner','Banner','',[['true','On'],['false','Off']],'false'],
       ['bannerPos','Banner position','',[['top','Top'],['bottom','Bottom']],'top'],
+      ['bannerBottom','Bottom banner','GOJUDI keeps its top banner; this adds one more at the bottom',[['true','On'],['false','Off']],'false'],
       ['topTabs','Form top','Title only, or Login / Sign Up tabs',[['none','None'],['false','Title'],['true','Pill tabs'],['underline','Underline']],'false','login signup forgot'],
       ['accTypes','Account types','Pick one or more — tabs only show with 2+',[['u','Username'],['m','Mobile'],['e','Email']],'u,m,e','login forgot'],
       ['accountSwitch','Tab style','How users switch account type',[['pill','Pill'],['underline','Underline'],['link','Link'],['inline','In field ⇄']],'pill','login signup forgot']]],
@@ -1216,7 +1217,7 @@ render();
     ['gsite','GOJUDI design','GOJUDI layout, 22FUN green',{},'gojudi'],
     ['gplus','GOJUDI + more','Language, icon social on top, PIN',{lang:'true',social:'icon',socialPos:'top',showAuthToggle:'true',pinEye:'true'},'gojudi']
   ];
-  var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',banner:'true',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true'}};
+  var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true'}};
   function siteOf(k){var t=TPL[V.template]||TPL.ibs;return (k in t)?t[k]:SITE[k];}
   var NODESIGN=['template'], MULTI=['accTypes','suFields'], TNAME={u:'Username',m:'Mobile',e:'Email'};
   var PAGES=[['login','Login'],['signup','Sign Up'],['forgot','Forgot Password']];
@@ -1229,6 +1230,7 @@ render();
   var HINTS={
     template:{ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
     theme:{dark:'Dark theme',light:'Light theme (GHero light colours, brand colour kept)'},
+    bannerBottom:{'true':'Extra banner at the very bottom (top banner stays)','false':'Top banner only'},
     bannerPos:{top:'Banner at the top of the form',bottom:'Banner at the very bottom, below everything'},
     banner:{'true':'Banner on — image above the form (GOJUDI: logo and title sit on it)','false':'Banner off — no image above the form'},
     curShow:{'true':'Preferred Currency shown below the sign-up tabs','false':'Preferred Currency hidden'},
@@ -1272,7 +1274,7 @@ render();
   var pv=$('pv'), sc=$('scaler'), stage=$('stage'), panel=$('panel'), varBtn=$('varBtn');
   var openGroups={'Result pages':true,'Sign up':true,'Template':true,'Social & language':true,'Theme':true,'Try it':true,'Header':true,'Input field':true,'Password / PIN':true,'Button':false};
 
-  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
+  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos')&&V.template==='gojudi') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
   function seg(key,choices,site){
     if(MULTI.indexOf(key)>=0){ var cur=V[key].split(','), st=(site||'').split(',');
       return '<div class="seg multi" role="group">'+choices.map(function(c){ var on=cur.indexOf(c[0])>=0, sd=st.indexOf(c[0])>=0;
