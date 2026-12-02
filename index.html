@@ -249,15 +249,21 @@ input:focus{outline:none}
 .f-cap svg{width:100%;height:100%;display:block}
 body.light .f-cap{box-shadow:inset 0 0 0 1px #D6D6D6}
 .cap-in:not(:placeholder-shown){letter-spacing:.08em}
-.rb{display:flex;align-items:center;gap:12px;width:100%;height:60px;padding:0 14px;background:var(--field-bg);border:1px solid var(--field-border);border-radius:6px;color:var(--ink);font:500 14px var(--font);text-align:left;cursor:pointer}
-.rb-sq{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex-shrink:0;border:2px solid var(--toggle-border);border-radius:4px;background:var(--bg-mobile)}
-.rb.on .rb-sq{border-color:transparent;background:var(--grad)}
-.rb.busy .rb-sq{border:3px solid rgba(132,204,22,.25);border-top-color:var(--lime);border-radius:50%;background:none;animation:spin .8s linear infinite}
-.rb-txt{flex:1}
-.rb-mark{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted-2);font-size:10px;line-height:12px}
-.has-err .rb{border-color:var(--error)}
-.shake .rb{animation:shake .35s ease}
-body.light .rb-sq svg [stroke="#FFFFFF"]{stroke:#FFFFFF}
+.rc{position:relative;display:flex;align-items:center;width:304px;max-width:100%;height:78px;padding:0 10px 0 12px;background:#222222;border:1px solid #4A4A4A;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);color:#FFFFFF;font:400 14px Roboto,var(--font);text-align:left;cursor:pointer}
+.rc-box{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;margin-right:12px;border:2px solid #6B6B6B;border-radius:2px;background:#000000}
+.rc.busy .rc-box{border:4px solid rgba(4,120,87,.25);border-top-color:#047857;border-radius:50%;background:none;animation:spin .8s linear infinite}
+.rc.on .rc-box{border-color:transparent;background:none}
+.rc-txt{flex:1}
+.rc-logo{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;color:#9A9A9A;font-size:10px;line-height:12px}
+.rc-legal{font-size:8px;line-height:10px}
+.rc-msg{position:absolute;left:12px;right:10px;top:5px;color:#FF0B0B;font-size:10px;line-height:12px}
+.rc.has-msg .rc-box{border-color:#FF0B0B}
+body.light .rc{background:#F9F9F9;border-color:#D3D3D3;color:#000000}
+body.light .rc-box{background:#FFFFFF;border-color:#C1C1C1}
+.has-err .rc{border-color:var(--error)}
+.shake .rc{animation:shake .35s ease}
+.f-cap:disabled{opacity:.35;cursor:not-allowed}
+.cap-in:disabled{opacity:.5}
 .f-code,.f-codebox{cursor:default}
 [data-act="cc"]{cursor:pointer}
 .cc-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:100%;max-width:320px;padding:6px;background:var(--popover);border:1px solid var(--divider);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
@@ -522,7 +528,7 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',capResult:'pass',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -553,7 +559,7 @@ var S = {tab:CFG.page, method:CFG.curMethod||(CFG.accountSwitch==='link'?'mobile
   id:'', pwd:'', pin:'', su_user:'', su_phone:'', su_pwd:'', su_pwd2:'', su_pin:'', su_pin2:'', su_ref:'',
   fpStep:+(CFG.fpStep||1), fp_id:'', fp_code:'', fp_pwd:'', fp_pwd2:'', fp_pin:'', fp_pin2:'',
   suStep:+(CFG.suStep||1), su_bank:'', su_acc:'', su_name:'',
-  timer:0, err:{}, shake:false, loading:false, country:CFG.country, ccOpen:null, tipOpen:null, su_cur:'USD', capCode:'58210', rbBusy:null, langOpen:false, lang:'GB', socOpen:false, su_sms:'', su_email:'', su_ecode:''};
+  timer:0, err:{}, shake:false, loading:false, country:CFG.country, ccOpen:null, tipOpen:null, su_cur:'USD', capCode:'58210', rbBusy:null, rbMsg:{}, capFails:0, capLock:0, langOpen:false, lang:'GB', socOpen:false, su_sms:'', su_email:'', su_ecode:''};
 var IC = {user:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>', lock:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M804 371L771 371L771 243Q771 190 751 142Q731 95 695.5 60Q660 25 613 4Q566 -16 512 -16Q458 -16 411 4Q364 25 328.5 60Q293 95 273 142Q253 190 253 243L253 371L220 371Q180 371 151.5 399Q123 427 123 467L123 915Q123 955 151.5 983Q180 1011 220 1011L804 1011Q844 1011 872.5 983Q901 955 901 915L901 467Q901 427 872.5 399Q844 371 804 371ZM339 243Q339 172 389.5 121Q440 70 512 70Q584 70 634.5 121Q685 172 685 243L685 371L339 371L339 243ZM555 701L555 798Q555 816 542.5 828.5Q530 841 512 841Q494 841 481.5 828.5Q469 816 469 798L469 701Q449 690 437.5 670.5Q426 651 426 627Q426 591 451 566Q476 541 512 541Q548 541 573 566Q598 591 598 627Q598 651 586.5 670.5Q575 690 556 700L555 701Z" fill="#FFFFFF"></path></svg>', user14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>',
   coin:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFFFFF"/><path d="M14.8 8.6c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 5.5v13" fill="none" stroke="#2B2B31" stroke-width="1.8" stroke-linecap="round"/></svg>',
   gift:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM4.5 12h15v9h-15z" fill="#FFFFFF"/><path d="M12 8v13" stroke="#2B2B31" stroke-width="2"/><path d="M12 8C10 4 6.5 4 6.5 6.2S10 8 12 8zm0 0c2-4 5.5-4 5.5-1.8S14 8 12 8z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg>',
@@ -715,7 +721,7 @@ function field(o){
   var inner;
   if(o.kind==='phone') inner=ico('mobile',star)+codeBtn(k,'f-code',dial())+(uPh?'<span class="f-div"></span>'+slots(10,false):input('tel','','numeric'));
   else if(o.kind==='code') inner=ico(o.icon||'shield',star)+input('text','','numeric')+'<button type="button" class="f-btn" id="getcode" data-act="getCode" data-v="'+k+'"'+(S.timer?' disabled':'')+'>'+(S.timer?'Resend ('+S.timer+'s)':'Get code')+'</button>';
-  else if(o.kind==='captcha') inner=ico('shield',star)+'<input class="f-input cap-in" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="'+ph+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'>'+'<button type="button" class="f-cap" data-act="capRefresh" data-v="'+k+'" aria-label="Show a new captcha code" title="Tap for a new code">'+capSVG(S.capCode)+'</button>';
+  else if(o.kind==='captcha') inner=ico('shield',star)+'<input class="f-input cap-in"'+(S.capLock?' disabled':'')+' type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="'+ph+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'>'+'<button type="button" class="f-cap"'+(S.capLock?' disabled':'')+' data-act="capRefresh" data-v="'+k+'" aria-label="Show a new captcha code" title="Tap for a new code">'+capSVG(S.capCode)+'</button>';
   else if(o.kind==='select') inner=ico(o.icon,star)+'<span class="f-value">'+o.value+'</span>'+TRI;
   else if(o.kind==='currency'){
     var copen=S.ccOpen===k, inl=!fl;
@@ -793,14 +799,16 @@ function capSVG(code){
 function capHTML(t){
   if(CFG.captcha==='image') return '<div class="mt16">'+field({kind:'captcha',label:'Captcha',ph:EW&&t==='login'?'Enter captcha code':'Enter captcha code *',phOut:'Enter the code in the picture',bind:'cap_'+t})+'</div>';
   if(CFG.captcha!=='robot') return '';
-  var k='rb_'+t, on=!!S[k], busy=S.rbBusy===k, er=S.err[k];
-  return '<div class="mt16"><div class="f'+(er?' has-err':'')+(er&&S.shake?' shake':'')+'" data-f="'+k+'"><button type="button" class="rb'+(on?' on':'')+(busy?' busy':'')+'" role="checkbox" aria-checked="'+on+'" data-act="robot" data-v="'+k+'"'+aria(k)+'>'+
-    '<span class="rb-sq">'+(on?'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'')+'</span>'+
-    '<span class="rb-txt">'+(busy?'Verifying…':on?'Verified':'I’m not a robot')+'</span><span class="rb-mark">'+IC.shield+'<span>Protected</span></span></button>'+errHTML(k)+'</div></div>';
+  var k='rb_'+t, on=!!S[k], busy=S.rbBusy===k, er=S.err[k], msg=S.rbMsg[k];
+  var tick='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0BB212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>';
+  var logo='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
+  return '<div class="mt16"><div class="f'+(er?' has-err':'')+(er&&S.shake?' shake':'')+'" data-f="'+k+'"><button type="button" class="rc'+(on?' on':'')+(busy?' busy':'')+(msg?' has-msg':'')+'" role="checkbox" aria-checked="'+on+'" data-act="robot" data-v="'+k+'"'+aria(k)+'>'+
+    (msg?'<span class="rc-msg" role="alert">'+msg+'</span>':'')+'<span class="rc-box">'+(on?tick:'')+'</span><span class="rc-txt">I’m not a robot</span>'+
+    '<span class="rc-logo">'+logo+'<span>CAPTCHA</span><span class="rc-legal">Privacy · Terms</span></span></button>'+errHTML(k)+'</div></div>';
 }
 function capErr(t){
-  if(CFG.captcha==='image'){ var v=S['cap_'+t]||''; return ['cap_'+t, !v?'Please enter the captcha code':v===S.capCode?null:'Incorrect code, please try again']; }
-  if(CFG.captcha==='robot') return ['rb_'+t, S['rb_'+t]?null:'Please confirm you’re not a robot'];
+  if(CFG.captcha==='image'){ var v=S['cap_'+t]||''; return ['cap_'+t, S.capLock?'Too many wrong attempts. Try again in '+S.capLock+'s':!v?'Please enter the captcha code':v===S.capCode?null:'Incorrect code, please try again']; }
+  if(CFG.captcha==='robot') return ['rb_'+t, S['rb_'+t]?null:'Please complete the CAPTCHA'];
   return null;
 }
 function authToggle(){
@@ -1072,6 +1080,15 @@ function startTimer(){
 function submit(){
   if(S.loading) return;
   S.err=CFG.walk?{}:validate(); S.ccOpen=S.tipOpen=null;
+  var ck='cap_'+S.tab;
+  if(CFG.captcha==='image'&&!S.capLock&&S.err[ck]&&S[ck]&&app.querySelector('[data-bind="'+ck+'"]')){
+    S.capFails++; S.capCode=newCode(); S[ck]='';
+    if(S.capFails>=3){ S.capLock=30; S.err[ck]='Too many wrong attempts. Try again in 30s';
+      var lt=setInterval(function(){ S.capLock--; var m=app.querySelector('[data-f="'+ck+'"] .f-err span');
+        if(S.capLock>0){ S.err[ck]='Too many wrong attempts. Try again in '+S.capLock+'s'; if(m) m.textContent=S.err[ck]; }
+        else { clearInterval(lt); S.capFails=0; delete S.err[ck]; render(); } },1000); }
+    else S.err[ck]='Wrong code, please try again ('+(3-S.capFails)+' '+(3-S.capFails===1?'try':'tries')+' left)';
+  }
   if(Object.keys(S.err).length){
     S.shake=true; render(); S.shake=false;
     var f=app.querySelector('[aria-invalid="true"]'); if(f) f.focus();
@@ -1108,7 +1125,10 @@ app.addEventListener('click',function(e){
   else if(a==='goForgot'){S.tab='forgot';S.fpStep=1;S.err={};}
   else if(a==='remember') S.remember=!S.remember;
   else if(a==='capRefresh'){ S.capCode=newCode(); S[v]=''; clearErr(v); focusSel='[data-bind="'+v+'"]'; }
-  else if(a==='robot'){ if(S[v]||S.rbBusy) return; S.rbBusy=v; render(); setTimeout(function(){ S.rbBusy=null; S[v]=true; clearErr(v); render(); var rb=app.querySelector('[data-act="robot"]'); if(rb) rb.focus(); },800); return; }
+  else if(a==='robot'){ if(S[v]||S.rbBusy) return; delete S.rbMsg[v]; S.rbBusy=v; render(); setTimeout(function(){ S.rbBusy=null;
+      if(CFG.capResult==='fail'){ S.rbMsg[v]='Verification failed. Please try again.'; }
+      else { S[v]=true; clearErr(v); if(CFG.capResult==='expire') setTimeout(function(){ if(!S[v]) return; S[v]=false; S.rbMsg[v]='Verification expired. Check the checkbox again.'; render(); },4000); }
+      render(); var rb=app.querySelector('[data-act="robot"]'); if(rb) rb.focus(); },900); return; }
   else if(a==='agree'){S.agree=!S.agree; delete S.err.agree;}
   else if(a==='ref') S.refOpen=!S.refOpen;
   else if(a==='cc'){S.ccOpen=S.ccOpen===v?null:v; S.tipOpen=null; focusSel='.cc-search';}
@@ -1192,7 +1212,7 @@ render();
   var map={pinStyle:['[data-pin]'],pinEye:['.pin-eye','[data-pin]'],showAuthToggle:['.toggle'].concat(PW),defaultAuth:['.toggle'].concat(PW),
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
-    captcha:['[data-f^="cap_"]','[data-f^="rb_"]','#cta'],btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
+    captcha:['[data-f^="cap_"]','[data-f^="rb_"]','#cta'],capResult:['[data-f^="rb_"]'],btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
     banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],bannerBottom:['.bn-box','.gj-card'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
@@ -1255,7 +1275,8 @@ render();
       ['pinStyle','PIN input','',[['boxes','6 boxes'],['underline','Underline'],['plain','Field']],'boxes'],
       ['pinEye','PIN eye','Show / hide the digits',[['true','Show'],['false','Hide']],'false',null,'true']]],
     ['Security',[
-      ['captcha','CAPTCHA','Image code or an “I’m not a robot” check',[['off','Off'],['image','Image code'],['robot','Not a robot']],'off']]],
+      ['captcha','CAPTCHA','Image code or an “I’m not a robot” check',[['off','Off'],['image','Image code'],['robot','Checkbox']],'off'],
+      ['capResult','CAPTCHA result','What the checkbox does when tapped',[['pass','Pass'],['fail','Fail'],['expire','Expires']],'pass']]],
     ['Button',[
       ['btnIcon','Button icon','Icon before the text',[['false','Off'],['true','On']],'false'],
       ['btnCase','Button text','',[['normal','Login'],['upper','LOGIN']],'normal']]]
@@ -1276,7 +1297,7 @@ render();
   var PHN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>';
   var WIDTHS=[['1920',MON+'1920'],['1440',MON+'1440'],['440',PHN+'440'],['375',PHN+'375'],['fit','Fit']];
   var STEPS={signup:['suStep',['Info','Bank','Confirm','Done']],forgot:['fpStep',['Account','Reset','Done']]};
-  var DEMO=['walk','showErrors','demoResult'];
+  var DEMO=['walk','showErrors','demoResult','capResult'];
   var FOCUS='', HINT='';
   var HINTS={
     template:{ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
@@ -1313,7 +1334,8 @@ render();
     pinStyle:{boxes:'Switched to PIN — 6 boxes',underline:'Switched to PIN — one field with underlines',plain:'Switched to PIN — one plain field'},
     pinEye:{'true':'Switched to PIN — eye shown','false':'Switched to PIN — eye hidden'},
     btnIcon:{'true':'Buttons now have an icon','false':'Buttons without icon'},
-    captcha:{off:'No CAPTCHA',image:'Type the code in the picture (tap it for a new one). Login: under password · Sign up: above T&C · Forgot: under account',robot:'Tap “I’m not a robot” to verify. Login: under password · Sign up: above T&C · Forgot: under account'},
+    captcha:{off:'No CAPTCHA',image:'Type the code in the picture (tap it for a new one). Login: under password · Sign up: above T&C · Forgot: under account',robot:'Checkbox widget (304×78, Google reCAPTCHA v2 slot). Login: under password · Sign up: above T&C · Forgot: under account'},
+    capResult:{pass:'Tap the checkbox: spinner → green tick',fail:'Tap the checkbox: spinner → “Verification failed”, tap again to retry',expire:'Verified, then 4s later “Verification expired” and it unticks'},
     btnCase:{normal:'Button text: Login',upper:'Button text: LOGIN'}
   };
   var DEF={page:'login',w:'1920',suStep:'1',fpStep:'1'}, SITE={}, ALL=[];
@@ -1326,7 +1348,7 @@ render();
   var pv=$('pv'), sc=$('scaler'), stage=$('stage'), panel=$('panel'), varBtn=$('varBtn');
   var openGroups={'Result pages':true,'Sign up':true,'Template':true,'Social & language':true,'Theme':true,'Try it':true,'Header':true,'Input field':true,'Password / PIN':true,'Button':false};
 
-  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos')&&V.template==='gojudi') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
+  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos')&&V.template==='gojudi') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='capResult'&&V.captcha!=='robot') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
   function seg(key,choices,site){
     if(MULTI.indexOf(key)>=0){ var cur=V[key].split(','), st=(site||'').split(',');
       return '<div class="seg multi" role="group">'+choices.map(function(c){ var on=cur.indexOf(c[0])>=0, sd=st.indexOf(c[0])>=0;
@@ -1406,7 +1428,7 @@ render();
     else V[k]=b.dataset.v;
     if(k==='template'){ ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=siteOf(o[0]); }); }
     if(k==='page'){ V.suStep='1'; V.fpStep='1'; }
-    var STEP1=['captcha','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
+    var STEP1=['captcha','capResult','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
     if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
     if(k==='resultStyle'){ if(V.page==='forgot') V.fpStep='3'; else { V.page='signup'; V.suStep='4'; } }
     if(k==='confirmStep'&&V.confirmStep==='skip'&&V.suStep==='3') V.suStep='4';
