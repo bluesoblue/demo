@@ -245,6 +245,19 @@ input:focus{outline:none}
 .btn-primary.loading{display:flex;align-items:center;justify-content:center;gap:10px;cursor:wait}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.35);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.f-cap{flex-shrink:0;display:flex;width:96px;height:32px;margin-right:-6px;padding:0;border:0;border-radius:4px;background:#F3F3F3;overflow:hidden;cursor:pointer}
+.f-cap svg{width:100%;height:100%;display:block}
+body.light .f-cap{box-shadow:inset 0 0 0 1px #D6D6D6}
+.cap-in:not(:placeholder-shown){letter-spacing:.08em}
+.rb{display:flex;align-items:center;gap:12px;width:100%;height:60px;padding:0 14px;background:var(--field-bg);border:1px solid var(--field-border);border-radius:6px;color:var(--ink);font:500 14px var(--font);text-align:left;cursor:pointer}
+.rb-sq{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex-shrink:0;border:2px solid var(--toggle-border);border-radius:4px;background:var(--bg-mobile)}
+.rb.on .rb-sq{border-color:transparent;background:var(--grad)}
+.rb.busy .rb-sq{border:3px solid rgba(132,204,22,.25);border-top-color:var(--lime);border-radius:50%;background:none;animation:spin .8s linear infinite}
+.rb-txt{flex:1}
+.rb-mark{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted-2);font-size:10px;line-height:12px}
+.has-err .rb{border-color:var(--error)}
+.shake .rb{animation:shake .35s ease}
+body.light .rb-sq svg [stroke="#FFFFFF"]{stroke:#FFFFFF}
 .f-code,.f-codebox{cursor:default}
 [data-act="cc"]{cursor:pointer}
 .cc-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:100%;max-width:320px;padding:6px;background:var(--popover);border:1px solid var(--divider);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
@@ -509,7 +522,7 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -540,7 +553,7 @@ var S = {tab:CFG.page, method:CFG.curMethod||(CFG.accountSwitch==='link'?'mobile
   id:'', pwd:'', pin:'', su_user:'', su_phone:'', su_pwd:'', su_pwd2:'', su_pin:'', su_pin2:'', su_ref:'',
   fpStep:+(CFG.fpStep||1), fp_id:'', fp_code:'', fp_pwd:'', fp_pwd2:'', fp_pin:'', fp_pin2:'',
   suStep:+(CFG.suStep||1), su_bank:'', su_acc:'', su_name:'',
-  timer:0, err:{}, shake:false, loading:false, country:CFG.country, ccOpen:null, tipOpen:null, su_cur:'USD', langOpen:false, lang:'GB', socOpen:false, su_sms:'', su_email:'', su_ecode:''};
+  timer:0, err:{}, shake:false, loading:false, country:CFG.country, ccOpen:null, tipOpen:null, su_cur:'USD', capCode:'58210', rbBusy:null, langOpen:false, lang:'GB', socOpen:false, su_sms:'', su_email:'', su_ecode:''};
 var IC = {user:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>', lock:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M804 371L771 371L771 243Q771 190 751 142Q731 95 695.5 60Q660 25 613 4Q566 -16 512 -16Q458 -16 411 4Q364 25 328.5 60Q293 95 273 142Q253 190 253 243L253 371L220 371Q180 371 151.5 399Q123 427 123 467L123 915Q123 955 151.5 983Q180 1011 220 1011L804 1011Q844 1011 872.5 983Q901 955 901 915L901 467Q901 427 872.5 399Q844 371 804 371ZM339 243Q339 172 389.5 121Q440 70 512 70Q584 70 634.5 121Q685 172 685 243L685 371L339 371L339 243ZM555 701L555 798Q555 816 542.5 828.5Q530 841 512 841Q494 841 481.5 828.5Q469 816 469 798L469 701Q449 690 437.5 670.5Q426 651 426 627Q426 591 451 566Q476 541 512 541Q548 541 573 566Q598 591 598 627Q598 651 586.5 670.5Q575 690 556 700L555 701Z" fill="#FFFFFF"></path></svg>', user14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>',
   coin:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFFFFF"/><path d="M14.8 8.6c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 5.5v13" fill="none" stroke="#2B2B31" stroke-width="1.8" stroke-linecap="round"/></svg>',
   gift:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM4.5 12h15v9h-15z" fill="#FFFFFF"/><path d="M12 8v13" stroke="#2B2B31" stroke-width="2"/><path d="M12 8C10 4 6.5 4 6.5 6.2S10 8 12 8zm0 0c2-4 5.5-4 5.5-1.8S14 8 12 8z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg>',
@@ -702,6 +715,7 @@ function field(o){
   var inner;
   if(o.kind==='phone') inner=ico('mobile',star)+codeBtn(k,'f-code',dial())+(uPh?'<span class="f-div"></span>'+slots(10,false):input('tel','','numeric'));
   else if(o.kind==='code') inner=ico(o.icon||'shield',star)+input('text','','numeric')+'<button type="button" class="f-btn" id="getcode" data-act="getCode" data-v="'+k+'"'+(S.timer?' disabled':'')+'>'+(S.timer?'Resend ('+S.timer+'s)':'Get code')+'</button>';
+  else if(o.kind==='captcha') inner=ico('shield',star)+'<input class="f-input cap-in" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="'+ph+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'>'+'<button type="button" class="f-cap" data-act="capRefresh" data-v="'+k+'" aria-label="Show a new captcha code" title="Tap for a new code">'+capSVG(S.capCode)+'</button>';
   else if(o.kind==='select') inner=ico(o.icon,star)+'<span class="f-value">'+o.value+'</span>'+TRI;
   else if(o.kind==='currency'){
     var copen=S.ccOpen===k, inl=!fl;
@@ -766,6 +780,29 @@ function pinHTML(bind,label){
     '<span class="pin-mid">'+cells+inp+'</span>'+
     '<span class="f-tools">'+eye()+tipBtn(bind)+'</span></div>'+errHTML(bind)+'</div>';
 }
+function newCode(){ var c=''; for(var i=0;i<5;i++) c+=Math.floor(Math.random()*10); return c===S.capCode?newCode():c; }
+function capSVG(code){
+  var seed=0, i; for(i=0;i<code.length;i++) seed=seed*31+code.charCodeAt(i);
+  function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  var cols=['#E8A21A','#7C5CD6','#D6336C','#2F9E77','#3478F6','#E0622B'], g='';
+  for(i=0;i<3;i++){ var y1=6+rnd()*24, y2=6+rnd()*24; g+='<path d="M0 '+y1.toFixed(1)+' C30 '+(rnd()*36).toFixed(1)+' 66 '+(rnd()*36).toFixed(1)+' 96 '+y2.toFixed(1)+'" fill="none" stroke="'+cols[i*2%6]+'" stroke-opacity=".45" stroke-width="1"/>'; }
+  for(i=0;i<code.length;i++){ var x=11+i*17.5, y=25+rnd()*4, rt=(rnd()*24-12).toFixed(0);
+    g+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" transform="rotate('+rt+' '+x.toFixed(1)+' 18)" font-family="Georgia,serif" font-size="'+(19+rnd()*4).toFixed(0)+'" fill="'+cols[Math.floor(rnd()*6)]+'" text-anchor="middle">'+code[i]+'</text>'; }
+  return '<svg aria-hidden="true" viewBox="0 0 96 36" preserveAspectRatio="none">'+g+'</svg>';
+}
+function capHTML(t){
+  if(CFG.captcha==='image') return '<div class="mt16">'+field({kind:'captcha',label:'Captcha',ph:EW&&t==='login'?'Enter captcha code':'Enter captcha code *',phOut:'Enter the code in the picture',bind:'cap_'+t})+'</div>';
+  if(CFG.captcha!=='robot') return '';
+  var k='rb_'+t, on=!!S[k], busy=S.rbBusy===k, er=S.err[k];
+  return '<div class="mt16"><div class="f'+(er?' has-err':'')+(er&&S.shake?' shake':'')+'" data-f="'+k+'"><button type="button" class="rb'+(on?' on':'')+(busy?' busy':'')+'" role="checkbox" aria-checked="'+on+'" data-act="robot" data-v="'+k+'"'+aria(k)+'>'+
+    '<span class="rb-sq">'+(on?'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'')+'</span>'+
+    '<span class="rb-txt">'+(busy?'Verifying…':on?'Verified':'I’m not a robot')+'</span><span class="rb-mark">'+IC.shield+'<span>Protected</span></span></button>'+errHTML(k)+'</div></div>';
+}
+function capErr(t){
+  if(CFG.captcha==='image'){ var v=S['cap_'+t]||''; return ['cap_'+t, !v?'Please enter the captcha code':v===S.capCode?null:'Incorrect code, please try again']; }
+  if(CFG.captcha==='robot') return ['rb_'+t, S['rb_'+t]?null:'Please confirm you’re not a robot'];
+  return null;
+}
 function authToggle(){
   return CFG.showAuthToggle?'<div class="toggle" role="tablist" aria-label="Password or PIN"><button type="button" role="tab" class="toggle-btn'+(S.auth==='password'?' on':'')+'" aria-selected="'+(S.auth==='password')+'" data-act="auth" data-v="password">Password</button><button type="button" role="tab" class="toggle-btn'+(S.auth==='pin'?' on':'')+'" aria-selected="'+(S.auth==='pin')+'" data-act="auth" data-v="pin">PIN</button></div>':'';
 }
@@ -787,6 +824,7 @@ function ewLoginHTML(){
   h+='<div class="mt12">'+accountField('id')+'</div>';
   h+=authToggle();
   h+=S.auth==='password'?'<div class="mt16">'+field({kind:'password',label:'Password',ph:'Password',phOut:'Password',bind:'pwd'})+'</div>':pinHTML('pin','PIN');
+  h+=capHTML('login');
   CFG.labelOutside=lo;
   h+='<div class="row ew-row">'+checkBtn('remember',S.remember,'Remember Me')+'</div>';
   h+=cta('Login','Logging in…','login');
@@ -805,6 +843,7 @@ function loginHTML(){
   h+='<div class="mt12">'+accountField('id')+'</div>';
   h+=authToggle();
   h+=S.auth==='password'?'<div class="mt16">'+field({kind:'password',label:'Password',ph:'Password *',phOut:'Enter your password',bind:'pwd'})+'</div>':pinHTML('pin','PIN');
+  h+=capHTML('login');
   h+='<div class="row">'+(GJ?'':checkBtn('remember',S.remember,'Remember Me'))+'<button type="button" class="plain-btn" data-act="goForgot">Forgot Password?</button></div>';
   h+=cta('Login','Logging in…','login');
   h+=langHTML();
@@ -840,6 +879,7 @@ function signupHTML(){
   } else h+=pinHTML('su_pin','Create your 6-digit PIN')+pinHTML('su_pin2','Confirm PIN');
   h+='<button type="button" class="ref-toggle'+(S.refOpen?' open':'')+'" aria-expanded="'+S.refOpen+'" data-act="ref">Referral Code (Optional)<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="#9C9A9E"/></svg></button>';
   if(S.refOpen){ var lo=CFG.labelOutside; CFG.labelOutside=false; h+='<div style="margin-top:8px">'+field({kind:'text',icon:'gift',label:'Referral Code',ph:'Referral Code',phOut:'Referral Code',bind:'su_ref',required:false})+'</div>'; CFG.labelOutside=lo; }
+  h+=capHTML('signup');
   h+='<div class="terms-wrap'+(S.err.agree?' has-err':'')+'" data-f="agree">'+checkBtn('agree',S.agree,'I am over 18 years old and agree to the <u>Terms &amp; Conditions</u>',' terms')+errHTML('agree')+'</div>';
   h+=cta('Next','Checking…');
   h+=langHTML();
@@ -900,6 +940,7 @@ function forgotHTML(){
   if(st===1){
     h+=methodsAny();
     h+='<div class="mt12">'+accountField('fp_id')+'</div>';
+    h+=capHTML('forgot');
     h+=back+cta('Next','Sending code…');
     h+=langHTML();
   } else if(st===2){
@@ -944,7 +985,9 @@ function isValid(k){ return k==='su_acc'?!vAcc(S[k]):k==='su_name'?!vName(S[k]):
 function idCheck(v){ var m=CFG.accountSwitch==='inline'?S.accMode:S.method; return m==='mobile'?vPhone(v):m==='email'?vEmail(v):(v?null:'Please enter your username'); }
 function validate(){
   var e={}; function put(k,m){ if(m) e[k]=m; }
+  var ce=null;
   if(S.tab==='login'){
+    ce=capErr('login');
     put('id',idCheck(S.id));
     if(S.auth==='password') put('pwd',S.pwd?null:'Please enter your password'); else put('pin',vPin(S.pin));
   } else if(S.tab==='signup'&&S.suStep===2){
@@ -955,14 +998,16 @@ function validate(){
     suNeed().forEach(function(b){ var v=S[b]; put(b, b==='su_user'?vUser(v):b==='su_phone'?vPhone(v):b==='su_email'?vEmail(v):b==='su_sms'?(/^\d{6}$/.test(v)?null:'Enter the 6-digit SMS code'):(/^\d{6}$/.test(v)?null:'Enter the 6-digit email code')); });
     if(S.auth==='password'){ put('su_pwd',vNewPwd(S.su_pwd)); put('su_pwd2',vMatch(S.su_pwd,S.su_pwd2,'password')); }
     else { put('su_pin',vPin(S.su_pin)); put('su_pin2',vMatch(S.su_pin,S.su_pin2,'PIN')); }
+    ce=capErr('signup');
     if(!S.agree) e.agree='Please accept the Terms & Conditions to continue';
   } else if(S.fpStep===1){
-    put('fp_id',idCheck(S.fp_id));
+    put('fp_id',idCheck(S.fp_id)); ce=capErr('forgot');
   } else if(S.fpStep===2){
     put('fp_code',/^\d{6}$/.test(S.fp_code)?null:'Enter the 6-digit verification code');
     if(S.auth==='password'){ put('fp_pwd',vNewPwd(S.fp_pwd)); put('fp_pwd2',vMatch(S.fp_pwd,S.fp_pwd2,'password')); }
     else { put('fp_pin',vPin(S.fp_pin)); put('fp_pin2',vMatch(S.fp_pin,S.fp_pin2,'PIN')); }
   }
+  if(ce) put(ce[0],ce[1]);
   return e;
 }
 
@@ -1062,6 +1107,8 @@ app.addEventListener('click',function(e){
   else if(a==='goLogin'){S.tab='login';S.fpStep=1;S.err={};}
   else if(a==='goForgot'){S.tab='forgot';S.fpStep=1;S.err={};}
   else if(a==='remember') S.remember=!S.remember;
+  else if(a==='capRefresh'){ S.capCode=newCode(); S[v]=''; clearErr(v); focusSel='[data-bind="'+v+'"]'; }
+  else if(a==='robot'){ if(S[v]||S.rbBusy) return; S.rbBusy=v; render(); setTimeout(function(){ S.rbBusy=null; S[v]=true; clearErr(v); render(); var rb=app.querySelector('[data-act="robot"]'); if(rb) rb.focus(); },800); return; }
   else if(a==='agree'){S.agree=!S.agree; delete S.err.agree;}
   else if(a==='ref') S.refOpen=!S.refOpen;
   else if(a==='cc'){S.ccOpen=S.ccOpen===v?null:v; S.tipOpen=null; focusSel='.cc-search';}
@@ -1104,6 +1151,7 @@ app.addEventListener('input',function(e){
   var v=t.value, isPin=t.classList.contains('pin-input');
   if(t.classList.contains('slot-input')&&t.dataset.num){ v=v.replace(/\D/g,'').slice(0,12); t.value=v; }
   if(isPin){ v=v.replace(/\D/g,'').slice(0,6); t.value=v; }
+  if(k.indexOf('cap_')===0){ v=v.replace(/\D/g,'').slice(0,5); t.value=v; }
   S[k]=v; clearErr(k);
   var fw=app.querySelector('[data-f="'+k+'"]'); if(fw&&fw.querySelector('.f-ok')) fw.classList.toggle('is-valid',isValid(k));
   if(isPin){
@@ -1130,6 +1178,7 @@ if(CFG.walk){
   S.id='player01'; S.pwd='abc123'; S.pin='123456';
   S.su_user='player01'; S.su_phone='0926888080'; S.su_pwd='abc123'; S.su_pwd2='abc123'; S.su_pin='123456'; S.su_pin2='123456'; S.su_sms='123456'; S.su_email='player01@mail.com'; S.su_ecode='123456';
   S.su_bank=banks()[0][0]; S.su_acc='28384858688'; S.su_name='Micheal Eng';
+  S.cap_login=S.cap_signup=S.cap_forgot=S.capCode; S.rb_login=S.rb_signup=S.rb_forgot=true;
   S.fp_id='player01'; S.fp_code='123456'; S.fp_pwd='newpass1'; S.fp_pwd2='newpass1'; S.fp_pin='654321'; S.fp_pin2='654321';
 }
 if(S.suStep>=2&&!S.su_user){ S.su_sms='123456'; S.su_email='player01@mail.com'; S.su_ecode='123456'; S.su_user='player01'; S.su_phone='0926888080'; S.su_pwd='abc123'; S.su_pwd2='abc123'; S.su_pin='123456'; S.su_pin2='123456'; }
@@ -1143,7 +1192,7 @@ render();
   var map={pinStyle:['[data-pin]'],pinEye:['.pin-eye','[data-pin]'],showAuthToggle:['.toggle'].concat(PW),defaultAuth:['.toggle'].concat(PW),
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
-    btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
+    captcha:['[data-f^="cap_"]','[data-f^="rb_"]','#cta'],btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
     banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],bannerBottom:['.bn-box','.gj-card'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
@@ -1205,6 +1254,8 @@ render();
       ['pwdStyle','Password input','Field, or underline slots',[['field','Field'],['underline','Underline']],'field'],
       ['pinStyle','PIN input','',[['boxes','6 boxes'],['underline','Underline'],['plain','Field']],'boxes'],
       ['pinEye','PIN eye','Show / hide the digits',[['true','Show'],['false','Hide']],'false',null,'true']]],
+    ['Security',[
+      ['captcha','CAPTCHA','Image code or an “I’m not a robot” check',[['off','Off'],['image','Image code'],['robot','Not a robot']],'off']]],
     ['Button',[
       ['btnIcon','Button icon','Icon before the text',[['false','Off'],['true','On']],'false'],
       ['btnCase','Button text','',[['normal','Login'],['upper','LOGIN']],'normal']]]
@@ -1262,6 +1313,7 @@ render();
     pinStyle:{boxes:'Switched to PIN — 6 boxes',underline:'Switched to PIN — one field with underlines',plain:'Switched to PIN — one plain field'},
     pinEye:{'true':'Switched to PIN — eye shown','false':'Switched to PIN — eye hidden'},
     btnIcon:{'true':'Buttons now have an icon','false':'Buttons without icon'},
+    captcha:{off:'No CAPTCHA',image:'Type the code in the picture (tap it for a new one). Login: under password · Sign up: above T&C · Forgot: under account',robot:'Tap “I’m not a robot” to verify. Login: under password · Sign up: above T&C · Forgot: under account'},
     btnCase:{normal:'Button text: Login',upper:'Button text: LOGIN'}
   };
   var DEF={page:'login',w:'1920',suStep:'1',fpStep:'1'}, SITE={}, ALL=[];
@@ -1354,7 +1406,7 @@ render();
     else V[k]=b.dataset.v;
     if(k==='template'){ ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=siteOf(o[0]); }); }
     if(k==='page'){ V.suStep='1'; V.fpStep='1'; }
-    var STEP1=['accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
+    var STEP1=['captcha','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
     if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
     if(k==='resultStyle'){ if(V.page==='forgot') V.fpStep='3'; else { V.page='signup'; V.suStep='4'; } }
     if(k==='confirmStep'&&V.confirmStep==='skip'&&V.suStep==='3') V.suStep='4';
