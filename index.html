@@ -249,17 +249,15 @@ input:focus{outline:none}
 .f-cap svg{width:100%;height:100%;display:block}
 body.light .f-cap{box-shadow:inset 0 0 0 1px #D6D6D6}
 .cap-in:not(:placeholder-shown){letter-spacing:.08em}
-.rc{position:relative;display:flex;align-items:center;width:304px;max-width:100%;height:78px;padding:0 10px 0 12px;background:#222222;border:1px solid #4A4A4A;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);color:#FFFFFF;font:400 14px Roboto,var(--font);text-align:left;cursor:pointer}
-.rc-box{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;margin-right:12px;border:2px solid #6B6B6B;border-radius:2px;background:#000000}
-.rc.busy .rc-box{border:4px solid rgba(4,120,87,.25);border-top-color:#047857;border-radius:50%;background:none;animation:spin .8s linear infinite}
+.rc{position:relative;display:flex;align-items:center;width:304px;max-width:100%;height:78px;padding:0 8px 0 12px;background:#F9F9F9;border:1px solid #D3D3D3;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);color:#000000;font:400 14px Roboto,helvetica,arial,sans-serif;text-align:left;cursor:pointer}
+.rc-box{display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;margin-right:12px;border:2px solid #C1C1C1;border-radius:2px;background:#FFFFFF}
+.rc.busy .rc-box{border:4px solid #C8D9F8;border-top-color:#4A90E2;border-radius:50%;background:none;animation:spin .8s linear infinite}
 .rc.on .rc-box{border-color:transparent;background:none}
 .rc-txt{flex:1}
-.rc-logo{display:flex;flex-direction:column;align-items:center;gap:2px;width:66px;color:#9A9A9A;font-size:10px;line-height:12px}
-.rc-legal{font-size:8px;line-height:10px}
-.rc-msg{position:absolute;left:12px;right:10px;top:5px;color:#FF0B0B;font-size:10px;line-height:12px}
-.rc.has-msg .rc-box{border-color:#FF0B0B}
-body.light .rc{background:#F9F9F9;border-color:#D3D3D3;color:#000000}
-body.light .rc-box{background:#FFFFFF;border-color:#C1C1C1}
+.rc-logo{display:flex;flex-direction:column;align-items:center;gap:2px;width:70px;color:#555555;font-size:10px;line-height:12px}
+.rc-legal{font-size:8px;line-height:10px;color:#555555}
+.rc-msg{position:absolute;left:12px;right:8px;top:5px;color:#FF0000;font-size:10px;line-height:12px}
+.rc.has-msg .rc-box{border-color:#FF0000}
 .has-err .rc{border-color:var(--error)}
 .shake .rc{animation:shake .35s ease}
 .f-cap:disabled{opacity:.35;cursor:not-allowed}
@@ -800,8 +798,8 @@ function capHTML(t){
   if(CFG.captcha==='image') return '<div class="mt16">'+field({kind:'captcha',label:'Captcha',ph:EW&&t==='login'?'Enter captcha code':'Enter captcha code *',phOut:'Enter the code in the picture',bind:'cap_'+t})+'</div>';
   if(CFG.captcha!=='robot') return '';
   var k='rb_'+t, on=!!S[k], busy=S.rbBusy===k, er=S.err[k], msg=S.rbMsg[k];
-  var tick='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0BB212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>';
-  var logo='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#9A9A9A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
+  var tick='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#009E55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>';
+  var logo='<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 21v-5h-5"/></svg>';
   return '<div class="mt16"><div class="f'+(er?' has-err':'')+(er&&S.shake?' shake':'')+'" data-f="'+k+'"><button type="button" class="rc'+(on?' on':'')+(busy?' busy':'')+(msg?' has-msg':'')+'" role="checkbox" aria-checked="'+on+'" data-act="robot" data-v="'+k+'"'+aria(k)+'>'+
     (msg?'<span class="rc-msg" role="alert">'+msg+'</span>':'')+'<span class="rc-box">'+(on?tick:'')+'</span><span class="rc-txt">I’m not a robot</span>'+
     '<span class="rc-logo">'+logo+'<span>CAPTCHA</span><span class="rc-legal">Privacy · Terms</span></span></button>'+errHTML(k)+'</div></div>';
@@ -1237,7 +1235,8 @@ render();
     ['Try it',[
       ['walk','Fill-in','Auto-fill sample data so Next / Confirm just work',[['false','Manual'],['true','Auto-fill']],'false'],
       ['showErrors','Errors','Show every validation error at once',[['false','Off'],['true','Show all']],'false'],
-      ['demoResult','Login result','Which message appears',[['error','Error'],['success','Success']],'error','login']]],
+      ['demoResult','Login result','Which message appears',[['error','Error'],['success','Success']],'error','login'],
+      ['capResult','CAPTCHA result','What the checkbox does when tapped (CAPTCHA → Checkbox)',[['pass','Pass'],['fail','Fail'],['expire','Expires']],'pass']]],
     ['Header',[
       ['banner','Banner','',[['true','On'],['false','Off']],'false'],
       ['bannerPos','Banner position','',[['top','Top'],['bottom','Bottom']],'top'],
@@ -1275,8 +1274,7 @@ render();
       ['pinStyle','PIN input','',[['boxes','6 boxes'],['underline','Underline'],['plain','Field']],'boxes'],
       ['pinEye','PIN eye','Show / hide the digits',[['true','Show'],['false','Hide']],'false',null,'true']]],
     ['Security',[
-      ['captcha','CAPTCHA','Image code or an “I’m not a robot” check',[['off','Off'],['image','Image code'],['robot','Checkbox']],'off'],
-      ['capResult','CAPTCHA result','What the checkbox does when tapped',[['pass','Pass'],['fail','Fail'],['expire','Expires']],'pass']]],
+      ['captcha','CAPTCHA','Image code or an “I’m not a robot” check',[['off','Off'],['image','Image code'],['robot','Checkbox']],'off']]],
     ['Button',[
       ['btnIcon','Button icon','Icon before the text',[['false','Off'],['true','On']],'false'],
       ['btnCase','Button text','',[['normal','Login'],['upper','LOGIN']],'normal']]]
