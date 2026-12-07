@@ -57,6 +57,8 @@ button:focus-visible{outline:2px solid #84CC16;outline-offset:2px}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#F4F4F5;font-size:13px}
 .head-row .seg{display:flex;width:220px}
 .head-row .seg button{flex:1;justify-content:center;height:28px;padding:0 6px;font-size:12px}
+.head-row.tpl{flex-direction:column;align-items:stretch;gap:6px}
+.head-row.tpl .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px}
 .opt-tools{display:flex;gap:8px;margin-top:10px}
 .opt-find{position:relative;flex:1}
 .opt-find svg{position:absolute;left:10px;top:9px;pointer-events:none}
@@ -536,6 +538,73 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
   .gj-title{font-size:30px;line-height:36px}
   body.gj .close{top:20px}
 }
+/* ===== shared layouts (BO: Layout) ===== */
+.logo-name{display:flex;align-items:center;justify-content:center;width:150px;height:50px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);font:600 12px var(--font);letter-spacing:.15em;text-decoration:none}
+.ul-tab{position:relative}
+.ul-tab .badge{top:-8px;right:8px}
+body.fs-round .f-box,body.fs-round .f-codebox,body.fs-round .pin-box{border-radius:999px}
+body.fs-round .f-box{padding-left:18px}
+body.fs-round .f-box.no-icon{padding-left:20px}
+body.fs-round .f-codebox{padding:0 14px}
+/* card */
+body.lay-card .auth{max-width:480px;margin-top:24px;padding:8px 24px 28px;background:var(--popover);border:1px solid var(--divider);border-radius:16px}
+/* hero + sheet */
+body.lay-hero .page{padding-top:24px}
+body.lay-hero .logo{display:none}
+.hero{position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;max-width:520px;height:240px;padding-top:28px;border-radius:20px 20px 0 0;overflow:hidden;
+  background:radial-gradient(circle at 70% 70%,rgba(132,204,22,.45),transparent 38%),radial-gradient(circle at 25% 35%,rgba(4,120,87,.6),transparent 42%),linear-gradient(160deg,#0B2A1F 0%,#064E3B 45%,#02140E 100%)}
+.hero .bn-tag{position:absolute;left:12px;bottom:36px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
+.hero .logo-name{border-color:rgba(255,255,255,.75);color:#FFFFFF}
+body.lay-hero .auth{max-width:520px;margin-top:-24px;padding:8px 24px 28px;background:var(--popover);border-radius:24px;position:relative}
+.sheet-foot{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:16px;color:var(--muted);font-size:14px}
+.sheet-foot button{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* popup over the site */
+.site-bg{position:fixed;inset:0;z-index:0;overflow:hidden;filter:blur(3px);opacity:.55;pointer-events:none}
+.site-bg .sb-head{height:64px;background:#101012;border-bottom:1px solid #26262B}
+.site-bg .sb-hero{height:220px;margin:16px;border-radius:14px;background:linear-gradient(120deg,#064E3B,#84CC16 60%,#047857)}
+.site-bg .sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:0 16px}
+.site-bg .sb-grid i{display:block;height:150px;border-radius:12px;background:#2B2B31}
+body.light .site-bg .sb-head{background:#F3F3F3;border-color:#E4E4E7}
+body.light .site-bg .sb-grid i{background:#E4E4E7}
+body.lay-modal{background:var(--bg-desktop)}
+body.lay-modal .page{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:32px 16px;background:rgba(0,0,0,.6)}
+body.light.lay-modal .page{background:rgba(0,0,0,.35)}
+body.lay-modal .page-inner{width:100%;max-width:500px;margin:0;padding:24px 28px 28px;background:var(--popover);border:1px solid var(--divider);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+body.lay-modal .close{top:16px;right:16px}
+body.lay-modal .logo{margin-top:4px}
+body.lay-modal .auth{margin-top:8px;padding-bottom:0}
+/* inside the site (header kept) */
+.site-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;height:60px;padding:0 24px;background:var(--popover);border-bottom:1px solid var(--divider)}
+.site-head .logo-name{width:110px;height:36px;font-size:11px}
+.site-head .sh-btns{display:flex;gap:8px;margin-left:auto}
+.site-head .sh-btns button{height:34px;padding:0 16px;border:1px solid var(--lime);border-radius:8px;background:none;color:var(--ink);font:600 13px var(--font);cursor:pointer}
+.site-head .sh-btns button.on{background:var(--grad);border-color:transparent;color:#FFFFFF}
+.site-nav{display:flex;gap:24px;height:44px;align-items:center;padding:0 24px;background:var(--raised);border-bottom:1px solid var(--divider);color:var(--muted);font-size:14px;font-weight:600}
+.site-nav span:first-child{color:var(--ink)}
+body.lay-inpage .page{padding-top:8px}
+body.lay-inpage .close,body.lay-inpage .logo{display:none}
+body.lay-inpage .auth{margin-top:8px}
+/* two-step login: account summary */
+.acc-sum{display:flex;align-items:center;gap:10px;height:44px;margin-top:12px;padding:0 6px 0 14px;background:var(--raised);border:1px solid var(--divider);border-radius:6px;font-size:14px}
+body.fs-round .acc-sum{border-radius:999px;padding-left:18px}
+.acc-sum .acc-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.acc-sum .acc-ico{display:flex;color:var(--muted)}
+.acc-sum button{height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--lime);font:600 13px var(--font);cursor:pointer;text-decoration:underline}
+.otp-note{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:20px;text-align:center}
+.otp-note b{color:var(--ink)}
+.otp-note button{padding:0;border:0;background:none;color:var(--lime);font:600 14px var(--font);text-decoration:underline;cursor:pointer}
+.sec-label{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--divider);font-size:15px;font-weight:700}
+@media (max-width:767px){
+  body.lay-card .auth{margin-top:16px;padding:4px 16px 24px;border-radius:12px;width:calc(100% - 0px)}
+  body.lay-hero .page{padding:0}
+  body.lay-hero .page-inner{padding:0}
+  .hero{max-width:none;height:220px;border-radius:0}
+  body.lay-hero .auth{max-width:none;border-radius:24px 24px 0 0;padding:4px 16px 24px;min-height:calc(100vh - 196px)}
+  body.lay-modal .page{padding:16px 12px}
+  body.lay-modal .page-inner{padding:20px 16px 24px}
+  .site-head{padding:0 12px;height:56px}
+  .site-nav{gap:16px;padding:0 12px;overflow:hidden;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -547,7 +616,7 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',capResult:'pass',v3Result:'pass',v3Fallback:'image',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',capResult:'pass',v3Result:'pass',v3Fallback:'image',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false,layout:'page',tabBadge:true,fieldShape:'rect',loginFlow:'one',suFlow:'form',bankStep:'step',lStep:1}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -563,21 +632,34 @@ FLAGS.AU='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><re
 var CURFLAG={USD:'US',KHR:'KH',THB:'TH',AUD:'AU',MYR:'MY',VND:'VN',PHP:'PH',IDR:'ID'};
 var LANGS=[['GB','English'],['TH','ภาษาไทย'],['KH','ខ្មែរ'],['VN','Tiếng Việt'],['CN','中文']];
 var GJ=CFG.template==='gojudi', EW=CFG.template==='ew8';
+var TNAMES={speedau:'SPEEDAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'JOLIBET'}, TN=TNAMES[CFG.template]||'';
+var LAY=GJ?'page':(CFG.layout||'page'), TWO=CFG.loginFlow==='two', OTP=CFG.suFlow==='otp', BSAME=CFG.bankStep==='same';
 if(!CFG.showAuthToggle) CFG.curAuth='';
 var SUF=String(CFG.suFields||'u,m').split(',').map(function(x){return {u:'username',m:'mobile',e:'email'}[x];}).filter(Boolean); if(!SUF.length) SUF=['username'];
 var SU_TABS=CFG.suMethod==='tabs'&&SUF.length>1;
 var TT=CFG.topTabs===true||CFG.topTabs==='underline';
 var ACC=String(CFG.accTypes||'u,m,e').split(',').map(function(x){return {u:'username',m:'mobile',e:'email'}[x];}).filter(Boolean); if(!ACC.length) ACC=['username'];
-var COUNTRIES=[['KH','Cambodia','+855'],['TH','Thailand','+66'],['VN','Vietnam','+84'],['MY','Malaysia','+60'],['ID','Indonesia','+62'],['PH','Philippines','+63']];
+var COUNTRIES=[['KH','Cambodia','+855'],['TH','Thailand','+66'],['VN','Vietnam','+84'],['MY','Malaysia','+60'],['ID','Indonesia','+62'],['PH','Philippines','+63'],['AU','Australia','+61']];
 var FOCUS=CFG.focus||'';
 if(CFG.theme==='light') document.body.classList.add('light');
 if(EW) document.body.classList.add('ew8');
 var BTOP=GJ||CFG.banner&&CFG.bannerPos!=='bottom', BBOT=GJ?!!CFG.bannerBottom:CFG.banner&&CFG.bannerPos==='bottom';
 if(GJ){ document.body.classList.add('gj'); if(BTOP) document.body.classList.add('has-banner'); }
+if(LAY==='hero'&&!GJ){ BTOP=false; BBOT=!!CFG.banner; }
+document.body.classList.add('lay-'+LAY); if(CFG.fieldShape==='round') document.body.classList.add('fs-round');
+(function(){
+  var lg=document.querySelector('.logo'), pi=document.querySelector('.page-inner'), pg=document.querySelector('.page');
+  if(TN&&lg){ lg.innerHTML='<span class="logo-name">'+TN+' LOGO</span>'; lg.style.lineHeight='normal'; }
+  var nm='<span class="logo-name">'+(TN||(EW?'EW8':'22FUN'))+' LOGO</span>';
+  if(LAY==='hero') pi.insertAdjacentHTML('afterbegin','<div class="hero">'+nm+'<span class="bn-tag">Hero image</span></div>');
+  if(LAY==='modal') document.body.insertAdjacentHTML('afterbegin','<div class="site-bg" aria-hidden="true"><div class="sb-head"></div><div class="sb-hero"></div><div class="sb-grid">'+new Array(13).join('<i></i>')+'</div></div>');
+  if(LAY==='inpage'){ pg.insertAdjacentHTML('beforebegin','<header class="site-head">'+nm+'<div class="sh-btns"><button type="button" data-sh="login">Login</button><button type="button" data-sh="signup">Sign Up</button></div></header><nav class="site-nav" aria-label="Site"><span>Home</span><span>Slots</span><span>Live Casino</span><span>Promotions</span></nav>');
+    document.querySelector('.sh-btns').addEventListener('click',function(e){ var b=e.target.closest('[data-sh]'); if(!b) return; S.tab=b.dataset.sh; S.suStep=1; S.fpStep=1; S.lStep=1; S.otp=0; S.err={}; render(); }); }
+})();
 var S = {tab:CFG.page, method:CFG.curMethod||(CFG.accountSwitch==='link'?'mobile':'username'), accMode:CFG.curAccMode||'username', auth:CFG.curAuth||CFG.defaultAuth, show:false, remember:true, agree:true, refOpen:false,
   id:'', pwd:'', pin:'', su_user:'', su_phone:'', su_pwd:'', su_pwd2:'', su_pin:'', su_pin2:'', su_ref:'',
   fpStep:+(CFG.fpStep||1), fp_id:'', fp_code:'', fp_pwd:'', fp_pwd2:'', fp_pin:'', fp_pin2:'',
-  suStep:+(CFG.suStep||1), su_bank:'', su_acc:'', su_name:'',
+  suStep:+(CFG.suStep||1), su_bank:'', su_acc:'', su_name:'', lStep:TWO?+(CFG.lStep||1):1, otp:0,
   timer:0, err:{}, shake:false, loading:false, country:CFG.country, ccOpen:null, tipOpen:null, su_cur:'USD', capCode:'58210', rbBusy:null, rbMsg:{}, v3Need:{}, capFails:0, capLock:0, langOpen:false, lang:'GB', socOpen:false, su_sms:'', su_email:'', su_ecode:''};
 var IC = {user:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>', lock:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M804 371L771 371L771 243Q771 190 751 142Q731 95 695.5 60Q660 25 613 4Q566 -16 512 -16Q458 -16 411 4Q364 25 328.5 60Q293 95 273 142Q253 190 253 243L253 371L220 371Q180 371 151.5 399Q123 427 123 467L123 915Q123 955 151.5 983Q180 1011 220 1011L804 1011Q844 1011 872.5 983Q901 955 901 915L901 467Q901 427 872.5 399Q844 371 804 371ZM339 243Q339 172 389.5 121Q440 70 512 70Q584 70 634.5 121Q685 172 685 243L685 371L339 371L339 243ZM555 701L555 798Q555 816 542.5 828.5Q530 841 512 841Q494 841 481.5 828.5Q469 816 469 798L469 701Q449 690 437.5 670.5Q426 651 426 627Q426 591 451 566Q476 541 512 541Q548 541 573 566Q598 591 598 627Q598 651 586.5 670.5Q575 690 556 700L555 701Z" fill="#FFFFFF"></path></svg>', user14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 -13Q565 -13 612 7Q658 27 693 62Q728 97 748 144Q768 190 768 243Q768 296 748 343Q728 389 693 424Q658 459 612 479Q565 499 512 499Q459 499 412 479Q366 459 331 424Q296 389 276 343Q256 296 256 243L256 243Q256 190 276 144Q296 97 331 62Q366 27 412 7Q459 -13 512 -13L512 -13ZM512 627Q618 627 711 647Q805 667 874.5 702Q944 737 984 784Q1024 830 1024 883L1024 1011L0 1011L0 883Q0 830 40 784Q80 737 149.5 702Q219 667 313 647Q406 627 512 627Z" fill="#FFFFFF"></path></svg>', mobile14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M745 825L279 825L279 173L745 173L745 825ZM745 -13L279 -13Q241 -13 213.5 14.5Q186 42 186 80L186 918Q186 957 213.5 984Q241 1011 279 1011L745 1011Q783 1011 810.5 984Q838 957 838 918L838 80Q838 42 810.5 14.5Q783 -13 745 -13Z" fill="#FFFFFF"></path></svg>', email14:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 1024 1024" style="display: block; flex-shrink: 0"><path d="M512 466L996 182Q975 152 942 133.5Q909 115 870 115L154 115Q114 115 81 133Q48 151 27 181L27 182L512 466ZM563 554Q552 561 538.5 564.5Q525 568 511 568Q497 568 484 564.5Q471 561 460 554L460 555L0 285L0 780Q0 843 45 888Q90 933 154 933L870 933Q934 933 978.5 888Q1023 843 1023 780L1023 285L563 554Z" fill="#FFFFFF"></path></svg>',
   coin:'<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FFFFFF"/><path d="M14.8 8.6c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2.1 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.5-.6-3-1.6M12 5.5v13" fill="none" stroke="#2B2B31" stroke-width="1.8" stroke-linecap="round"/></svg>',
@@ -587,7 +669,10 @@ IC.bank='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><pat
 IC.card='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="2.2" fill="#FFFFFF"/><rect x="1.5" y="7.8" width="21" height="3" fill="#2B2B31"/><rect x="4.5" y="14" width="6" height="2" rx="1" fill="#2B2B31"/></svg>';
 var BANKS={
   KH:[['ABA','ABA Bank','#005D7A'],['ACL','ACLEDA Bank','#1B3F94'],['WNG','Wing Bank','#6E9B1F'],['CAN','Canadia Bank','#C8102E'],['PRB','Prince Bank','#7A1F5C']],
-  TH:[['BBL','Bangkok Bank','#1E4598'],['KBK','Kasikorn Bank','#138F2D'],['SCB','Siam Commercial Bank','#4E2E7F'],['KTB','Krungthai Bank','#0091C8']]
+  TH:[['BBL','Bangkok Bank','#1E4598'],['KBK','Kasikorn Bank','#138F2D'],['SCB','Siam Commercial Bank','#4E2E7F'],['KTB','Krungthai Bank','#0091C8']],
+  MY:[['MBB','Maybank','#E5A600'],['CIMB','CIMB Bank','#C8102E'],['PBB','Public Bank','#D6001C'],['RHB','RHB Bank','#0A4595']],
+  PH:[['BDO','BDO Unibank','#0033A0'],['BPI','BPI','#B11116'],['GCASH','GCash','#007DFE'],['MAYA','Maya','#00A651']],
+  AU:[['CBA','CommBank','#F5C400'],['WBC','Westpac','#D5002B'],['NAB','NAB','#C20000'],['ANZ','ANZ','#007DBA']]
 };
 var CURRENCIES=[['USD','US Dollar'],['KHR','Cambodian Riel'],['THB','Thai Baht'],['AUD','Australian Dollar'],['MYR','Malaysian Ringgit'],['VND','Vietnamese Dong'],['PHP','Philippine Peso'],['IDR','Indonesian Rupiah']];
 function curName(c){for(var i=0;i<CURRENCIES.length;i++) if(CURRENCIES[i][0]===c) return CURRENCIES[i][1]; return c;}
@@ -759,10 +844,10 @@ function field(o){
 }
 
 function tabs2(){
-  if(CFG.topTabs==='underline') return '<div class="ul-tabs" role="tablist" aria-label="Login or sign up"><button type="button" role="tab" class="ul-tab'+(S.tab==='login'?' on':'')+'" aria-selected="'+(S.tab==='login')+'" data-act="goLogin">Login</button><button type="button" role="tab" class="ul-tab'+(S.tab==='signup'?' on':'')+'" aria-selected="'+(S.tab==='signup')+'" data-act="goSignup">'+(GJ?'Register':'Sign Up')+'</button></div>';
+  if(CFG.topTabs==='underline') return '<div class="ul-tabs" role="tablist" aria-label="Login or sign up"><button type="button" role="tab" class="ul-tab'+(S.tab==='login'?' on':'')+'" aria-selected="'+(S.tab==='login')+'" data-act="goLogin">Login</button><button type="button" role="tab" class="ul-tab'+(S.tab==='signup'?' on':'')+'" aria-selected="'+(S.tab==='signup')+'" data-act="goSignup">'+(GJ?'Register':'Sign Up')+(CFG.tabBadge?'<span class="badge">New User</span>':'')+'</button></div>';
   return '<div class="seg seg-2" role="tablist" aria-label="Login or sign up">'+
     '<button type="button" role="tab" class="seg-btn'+(S.tab==='login'?' on':'')+'" aria-selected="'+(S.tab==='login')+'" data-act="goLogin">Login</button>'+
-    '<button type="button" role="tab" class="seg-btn'+(S.tab==='signup'?' on':'')+'" aria-selected="'+(S.tab==='signup')+'" data-act="goSignup">Sign Up<span class="badge">New User</span></button></div>';
+    '<button type="button" role="tab" class="seg-btn'+(S.tab==='signup'?' on':'')+'" aria-selected="'+(S.tab==='signup')+'" data-act="goSignup">Sign Up'+(CFG.tabBadge?'<span class="badge">New User</span>':'')+'</button></div>';
 }
 var MLAB={username:['Username','user14'],mobile:['Mobile','mobile14'],email:['Email','email14']};
 function methodsPill(lst,sk){
@@ -816,7 +901,7 @@ function capSVG(code){
   return '<svg aria-hidden="true" viewBox="0 0 96 36" preserveAspectRatio="none">'+g+'</svg>';
 }
 function capMode(t){ return CFG.captcha==='v3'?(S.v3Need[t]?CFG.v3Fallback:''):CFG.captcha; }
-function capPage(){ return S.tab==='login'||(S.tab==='signup'&&S.suStep===1)||(S.tab==='forgot'&&S.fpStep===1); }
+function capPage(){ return (S.tab==='login'&&!(TWO&&S.lStep===1))||(S.tab==='signup'&&S.suStep===1&&!(OTP&&S.otp))||(S.tab==='forgot'&&S.fpStep===1); }
 function v3Note(){ return CFG.captcha==='v3'?'<p class="v3-note">This site is protected by reCAPTCHA and the Google <a>Privacy Policy</a> and <a>Terms of Service</a> apply.</p>':''; }
 function capHTML(t){
   if(CFG.captcha==='v3'&&S.v3Need[t]) return '<p class="v3-ask" role="alert"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2 1 21h22z" fill="#F4B408"/><path d="M12 9v5m0 3v.5" stroke="#121212" stroke-width="2.2" stroke-linecap="round"/></svg><span>Please complete one more check to continue.</span></p>'+capInner(t);
@@ -871,7 +956,33 @@ function ewLoginHTML(){
   h+=socialHTML('bottom');
   return h;
 }
+function accSum(){
+  var m=CFG.accountSwitch==='inline'?S.accMode:S.method, v=m==='mobile'?dial()+' '+S.id:S.id;
+  return '<div class="acc-sum" data-f="accsum"><span class="acc-ico">'+IC[m==='mobile'?'mobile':m==='email'?'email':'user']+'</span><span class="acc-v">'+esc(v||'—')+'</span><button type="button" data-act="lBack">Change</button></div>';
+}
+function twoLoginHTML(){
+  var h=head('Login');
+  if(S.lStep===1){
+    h+=socialHTML('top');
+    h+=methodsAny();
+    h+='<div class="mt12">'+accountField('id')+'</div>';
+    h+=cta('Next','Checking…');
+    h+=langHTML();
+    if(!TT) h+='<div class="foot"><span>Don’t have an account?</span><button type="button" class="link" data-act="goSignup">Create an account</button></div>';
+    h+=socialHTML('bottom');
+    return h;
+  }
+  h+=accSum();
+  h+=authToggle();
+  h+=S.auth==='password'?'<div class="mt16">'+field({kind:'password',label:'Password',ph:'Password *',phOut:'Enter your password',bind:'pwd'})+'</div>':pinHTML('pin','PIN');
+  h+=capHTML('login');
+  h+='<div class="row">'+checkBtn('remember',S.remember,'Remember Me')+'<button type="button" class="plain-btn" data-act="goForgot">Forgot Password?</button></div>';
+  h+=cta('Login','Logging in…','login')+v3Note();
+  return h;
+}
+function sheetFoot(){ return LAY==='hero'&&S.tab==='login'?'<div class="sheet-foot"><button type="button" data-act="ewHelp">Explore</button><span aria-hidden="true">|</span><button type="button" data-act="goForgot">Forgot Password</button></div>':''; }
 function loginHTML(){
+  if(TWO) return twoLoginHTML();
   if(EW) return ewLoginHTML();
   var h=head('Login');
   h+=socialHTML('top');
@@ -892,6 +1003,7 @@ function signupHTML(){
   if(st===2) return bankHTML();
   if(st===3) return GJ?bankHTML(true)+confirmModal():confirmHTML();
   if(st===4) return EU?euDone():GJ?bankHTML(true)+doneModal():doneHTML();
+  if(OTP) return otpHTML();
   var h=head(GJ?'Register':'Sign Up');
   h+=socialHTML('top');
   var F={su_user:function(){return field({kind:'text',icon:'user',label:'Username',ph:'Please Enter Username *',phOut:'Enter your username',bind:'su_user'});},
@@ -915,12 +1027,52 @@ function signupHTML(){
   } else h+=pinHTML('su_pin','Create your 6-digit PIN')+pinHTML('su_pin2','Confirm PIN');
   h+='<button type="button" class="ref-toggle'+(S.refOpen?' open':'')+'" aria-expanded="'+S.refOpen+'" data-act="ref">Referral Code (Optional)<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="#9C9A9E"/></svg></button>';
   if(S.refOpen){ var lo=CFG.labelOutside; CFG.labelOutside=false; h+='<div style="margin-top:8px">'+field({kind:'text',icon:'gift',label:'Referral Code',ph:'Referral Code',phOut:'Referral Code',bind:'su_ref',required:false})+'</div>'; CFG.labelOutside=lo; }
+  h+=bankInline();
   h+=capHTML('signup');
-  h+='<div class="terms-wrap'+(S.err.agree?' has-err':'')+'" data-f="agree">'+checkBtn('agree',S.agree,'I am over 18 years old and agree to the <u>Terms &amp; Conditions</u>',' terms')+errHTML('agree')+'</div>';
-  h+=cta('Next','Checking…')+v3Note();
+  h+=termsHTML();
+  h+=cta(BSAME?'Sign Up':'Next','Checking…',BSAME?'signup':'next')+v3Note();
   h+=langHTML();
   if(!TT) h+='<div class="foot"><span>Already have an account?</span><button type="button" class="link" data-act="goLogin">'+(GJ?'Login Now':'Login')+'</button></div>';
   h+=socialHTML('bottom');
+  return h;
+}
+function termsHTML(){ return '<div class="terms-wrap'+(S.err.agree?' has-err':'')+'" data-f="agree">'+checkBtn('agree',S.agree,'I am over 18 years old and agree to the <u>Terms &amp; Conditions</u>',' terms')+errHTML('agree')+'</div>'; }
+function bankFields(){
+  return '<div class="mt12">'+field({kind:'bank',label:'Bank',ph:'Select your bank *',phOut:'Select your bank',bind:'su_bank'})+'</div>'+
+    '<div class="mt16">'+field({kind:'text',icon:'card',label:'Bank Account Number',ph:'Bank Account Number *',phOut:'Enter your account number',bind:'su_acc',digits:true,valid:true})+'</div>'+
+    '<div class="mt16">'+field({kind:'text',icon:'user',label:'Account Holder Name',ph:'Account Holder Name *',phOut:'Name as shown on your bank account',bind:'su_name',valid:true})+'</div>';
+}
+function bankInline(){ return BSAME?'<div class="sec-label">Bank details</div>'+bankFields():''; }
+function refHTML(){
+  var h='<button type="button" class="ref-toggle'+(S.refOpen?' open':'')+'" aria-expanded="'+S.refOpen+'" data-act="ref">Referral Code (Optional)<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="#9C9A9E"/></svg></button>';
+  if(S.refOpen){ var lo=CFG.labelOutside; CFG.labelOutside=false; h+='<div style="margin-top:8px">'+field({kind:'text',icon:'gift',label:'Referral Code',ph:'Referral Code',phOut:'Referral Code',bind:'su_ref',required:false})+'</div>'; CFG.labelOutside=lo; }
+  return h;
+}
+function otpHTML(){
+  var h=head(GJ?'Register':'Sign Up');
+  if(!S.otp){
+    h+=socialHTML('top');
+    h+='<p class="otp-note">Enter your mobile number. We will send you a 6-digit code.</p>';
+    if(CFG.curShow) h+='<div class="mt12">'+field({kind:'currency',label:'Preferred Currency',bind:'su_cur',required:true})+'</div>';
+    h+='<div class="mt12">'+field({kind:'phone',label:'Mobile No',ph:'Mobile No *',phOut:'Enter your mobile number',bind:'su_phone'})+'</div>';
+    h+=capHTML('signup');
+    h+=termsHTML();
+    h+=cta('Send code','Sending code…')+v3Note();
+    h+=langHTML();
+    if(!TT) h+='<div class="foot"><span>Already have an account?</span><button type="button" class="link" data-act="goLogin">Login</button></div>';
+    h+=socialHTML('bottom');
+    return h;
+  }
+  h+='<p class="otp-note">Code sent to <b>'+esc(dial()+' '+S.su_phone)+'</b> · <button type="button" data-act="otpBack">Change</button></p>';
+  h+='<div class="mt12">'+field({kind:'code',icon:'shield',label:'SMS code',ph:'6-digit code *',phOut:'Enter the 6-digit code',bind:'su_sms'})+'</div>';
+  h+=authToggle();
+  if(S.auth==='password'){
+    h+='<div class="mt16">'+field({kind:'password',label:'Password',ph:'Create Password *',phOut:'Create your password',bind:'su_pwd'})+'</div>';
+    h+='<div class="mt16">'+field({kind:'password',label:'Confirm Password',ph:'Confirm Password *',phOut:'Enter confirm password',bind:'su_pwd2'})+'</div>';
+  } else h+=pinHTML('su_pin','Create your 6-digit PIN')+pinHTML('su_pin2','Confirm PIN');
+  h+=refHTML();
+  h+=bankInline();
+  h+=cta(BSAME?'Sign Up':'Next','Checking…',BSAME?'signup':'next');
   return h;
 }
 function bankHTML(behind){
@@ -1000,6 +1152,7 @@ function forgotHTML(){
   return h;
 }
 function suNeed(){
+  if(OTP) return ['su_phone','su_sms'];
   var sms=CFG.smsCode?['su_sms']:[];
   if(SU_TABS){ var m=S.suMethod; return m==='email'?['su_email','su_ecode']:m==='mobile'?['su_phone'].concat(sms):['su_user','su_phone'].concat(sms); }
   var out=[]; SUF.forEach(function(x){ if(x==='username') out.push('su_user'); if(x==='mobile') out=out.concat(['su_phone'],sms); if(x==='email') out.push('su_email'); }); return out;
@@ -1022,7 +1175,9 @@ function idCheck(v){ var m=CFG.accountSwitch==='inline'?S.accMode:S.method; retu
 function validate(){
   var e={}; function put(k,m){ if(m) e[k]=m; }
   var ce=null;
-  if(S.tab==='login'){
+  if(S.tab==='login'&&TWO&&S.lStep===1){
+    put('id',idCheck(S.id));
+  } else if(S.tab==='login'){
     ce=capErr('login');
     put('id',idCheck(S.id));
     if(S.auth==='password') put('pwd',S.pwd?null:'Please enter your password'); else put('pin',vPin(S.pin));
@@ -1030,7 +1185,16 @@ function validate(){
     put('su_bank',S.su_bank?null:'Please select your bank');
     put('su_acc',vAcc(S.su_acc)); put('su_name',vName(S.su_name));
   } else if(S.tab==='signup'&&S.suStep>2){
+  } else if(S.tab==='signup'&&OTP&&!S.otp){
+    put('su_phone',vPhone(S.su_phone)); ce=capErr('signup');
+    if(!S.agree) e.agree='Please accept the Terms & Conditions to continue';
+  } else if(S.tab==='signup'&&OTP){
+    put('su_sms',/^\d{6}$/.test(S.su_sms)?null:'Enter the 6-digit SMS code');
+    if(S.auth==='password'){ put('su_pwd',vNewPwd(S.su_pwd)); put('su_pwd2',vMatch(S.su_pwd,S.su_pwd2,'password')); }
+    else { put('su_pin',vPin(S.su_pin)); put('su_pin2',vMatch(S.su_pin,S.su_pin2,'PIN')); }
+    if(BSAME){ put('su_bank',S.su_bank?null:'Please select your bank'); put('su_acc',vAcc(S.su_acc)); put('su_name',vName(S.su_name)); }
   } else if(S.tab==='signup'){
+    if(BSAME){ put('su_bank',S.su_bank?null:'Please select your bank'); put('su_acc',vAcc(S.su_acc)); put('su_name',vName(S.su_name)); }
     suNeed().forEach(function(b){ var v=S[b]; put(b, b==='su_user'?vUser(v):b==='su_phone'?vPhone(v):b==='su_email'?vEmail(v):b==='su_sms'?(/^\d{6}$/.test(v)?null:'Enter the 6-digit SMS code'):(/^\d{6}$/.test(v)?null:'Enter the 6-digit email code')); });
     if(S.auth==='password'){ put('su_pwd',vNewPwd(S.su_pwd)); put('su_pwd2',vMatch(S.su_pwd,S.su_pwd2,'password')); }
     else { put('su_pin',vPin(S.su_pin)); put('su_pin2',vMatch(S.su_pin,S.su_pin2,'PIN')); }
@@ -1097,9 +1261,10 @@ function render(){
   app.classList.toggle('btn-upper',CFG.btnCase==='upper');
   app.dataset.tab=S.tab;
   var body=S.tab==='login'?loginHTML():S.tab==='forgot'?forgotHTML():signupHTML();
-  app.innerHTML=GJ?bannerHTML()+'<div class="gj-card">'+body+bannerBox('bottom')+'</div>':bannerBox()+body+bannerBox('bottom');
+  app.innerHTML=GJ?bannerHTML()+'<div class="gj-card">'+body+bannerBox('bottom')+'</div>':bannerBox()+body+sheetFoot()+bannerBox('bottom');
+  document.querySelectorAll('[data-sh]').forEach(function(b){ b.classList.toggle('on',b.dataset.sh===S.tab); });
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
-  try{ parent.postMessage({__pv:1,tab:S.tab,suStep:S.suStep,fpStep:S.fpStep,auth:S.auth,method:S.method,accMode:S.accMode,suMethod:S.suMethod},'*'); }catch(e){}
+  try{ parent.postMessage({__pv:1,tab:S.tab,suStep:S.suStep,fpStep:S.fpStep,lStep:S.lStep,auth:S.auth,method:S.method,accMode:S.accMode,suMethod:S.suMethod},'*'); }catch(e){}
 }
 function startTimer(){
   S.timer=60;
@@ -1126,11 +1291,13 @@ function submit(){
   setTimeout(function(){
     S.loading=false;
     if(CFG.captcha==='v3'&&CFG.v3Result==='low'&&capPage()&&!S.v3Need[S.tab]){ S.v3Need[S.tab]=true; render(); var fc=app.querySelector('[data-bind^="cap_"],[data-act="robot"]'); if(fc) fc.focus(); return; }
+    if(S.tab==='login'&&TWO&&S.lStep===1){ S.lStep=2; render(); var pf=app.querySelector('[data-bind="pwd"],.pin-input'); if(pf) pf.focus(); return; }
+    if(S.tab==='signup'&&OTP&&!S.otp){ S.otp=1; startTimer(); toast('success','Code sent to '+dial()+' '+S.su_phone+'.'); render(); var sf=app.querySelector('[data-bind="su_sms"]'); if(sf) sf.focus(); return; }
     if(S.tab==='login'){
       if(CFG.demoResult==='success') toast('success','Login successful. Welcome back!');
       else toast('error','Incorrect username or password. Please try again.');
     } else if(S.tab==='signup'){
-      S.suStep=Math.min(4,S.suStep+1); if(SKIPC&&S.suStep===3) S.suStep=4;
+      S.suStep=Math.min(4,S.suStep+(BSAME&&S.suStep===1?2:1)); if(SKIPC&&S.suStep===3) S.suStep=4;
     } else if(S.fpStep===1){
       S.fpStep=2; startTimer(); toast('success','Verification code sent to your '+via()+'.');
     } else if(S.fpStep===2){
@@ -1149,8 +1316,8 @@ app.addEventListener('click',function(e){
   else if(a==='cycle'){var sk2=b.dataset.s||'method'; S[sk2]=nextMethod(listOf(sk2),sk2); if(sk2==='method'){S.id='';S.fp_id='';} S.err={};}
   else if(a==='accSwitch'){var sk3=b.dataset.s||'accMode', l3=listOf(sk3); S[sk3]=l3[(l3.indexOf(S[sk3])+1)%l3.length]; if(sk3==='accMode'){S.id='';S.fp_id='';} S.err={};}
   else if(a==='auth'){S.auth=v;S.err={};}
-  else if(a==='goSignup'){S.tab='signup';S.suStep=1;S.err={};}
-  else if(a==='goLogin'){S.tab='login';S.fpStep=1;S.err={};}
+  else if(a==='goSignup'){S.tab='signup';S.suStep=1;S.otp=0;S.err={};}
+  else if(a==='goLogin'){S.tab='login';S.fpStep=1;S.lStep=1;S.err={};}
   else if(a==='goForgot'){S.tab='forgot';S.fpStep=1;S.err={};}
   else if(a==='remember') S.remember=!S.remember;
   else if(a==='capRefresh'){ S.capCode=newCode(); S[v]=''; clearErr(v); focusSel='[data-bind="'+v+'"]'; }
@@ -1163,7 +1330,9 @@ app.addEventListener('click',function(e){
   else if(a==='cc'){S.ccOpen=S.ccOpen===v?null:v; S.tipOpen=null; focusSel='.cc-search';}
   else if(a==='curPick'){S.su_cur=v; S.ccOpen=null; focusSel='[data-act="cc"][data-v="su_cur"]';}
   else if(a==='bankPick'){S.su_bank=v; S.ccOpen=null; delete S.err.su_bank; focusSel='[data-bind="su_acc"]';}
-  else if(a==='suBack'){S.suStep=Math.max(1,S.suStep-1);S.err={};}
+  else if(a==='suBack'){S.suStep=Math.max(1,S.suStep-(BSAME&&S.suStep===3?2:1));S.err={};}
+  else if(a==='lBack'){S.lStep=1;S.err={};}
+  else if(a==='otpBack'){S.otp=0;S.err={};}
   else if(a==='suDone'){var sid=suId();S.tab='login';S.suStep=1;S.method=ACC.indexOf(sid[2])>=0?sid[2]:ACC[0];S.accMode=S.method;S.id=sid[2]==='username'?S.su_user:sid[2]==='mobile'?S.su_phone:S.su_email;S.err={};toast('success','Welcome! You can now log in.');}
   else if(a==='copy'){ try{navigator.clipboard.writeText(v);}catch(x){} toast('success','Copied to clipboard'); return; }
   else if(a==='ccPick'){S.country=v; S.ccOpen=null; focusSel='[data-f] input[type="tel"]';}
@@ -1222,6 +1391,9 @@ app.addEventListener('submit',function(e){e.preventDefault();submit();});
   if(FOCUS==='accTypes'&&S.tab==='signup') S.tab='login';
   if(FOCUS==='showTip' && S.tab==='forgot' && S.fpStep===1) S.fpStep=2;
   if(FOCUS==='demoResult') S.tab='login';
+  if((FOCUS==='suFlow'||FOCUS==='bankStep')&&S.tab==='signup'&&OTP) S.otp=FOCUS==='bankStep'?1:0;
+  if(FOCUS==='showTip'&&S.tab==='login'&&TWO) S.lStep=2;
+  if(pinKeys.concat(['pwdStyle','defaultAuth','showAuthToggle']).indexOf(FOCUS)>=0&&S.tab==='login'&&TWO) S.lStep=2;
 })();
 if(CFG.walk){
   S.id='player01'; S.pwd='abc123'; S.pin='123456';
@@ -1232,6 +1404,8 @@ if(CFG.walk){
 }
 if(S.suStep>=2&&!S.su_user){ S.su_sms='123456'; S.su_email='player01@mail.com'; S.su_ecode='123456'; S.su_user='player01'; S.su_phone='0926888080'; S.su_pwd='abc123'; S.su_pwd2='abc123'; S.su_pin='123456'; S.su_pin2='123456'; }
 if(SKIPC&&S.suStep===3) S.suStep=4;
+if(BSAME&&S.suStep===2) S.suStep=1;
+if(OTP&&S.suStep>=2) S.otp=1;
 if(S.suStep>=3){ S.su_bank=banks()[0][0]; S.su_acc='28384858688'; S.su_name='Micheal Eng'; }
 if(CFG.showErrors) S.err=validate();
 render();
@@ -1242,7 +1416,7 @@ render();
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
     captcha:['[data-f^="cap_"]','[data-f^="rb_"]','#cta'],capResult:['[data-f^="rb_"]'],v3Result:['.v3-note','#cta'],v3Fallback:['.v3-ask','.v3-note'],btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
-    banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],bannerBottom:['.bn-box','.gj-card'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]']};
+    banner:['.gj-banner','.bn-box','.title','.ew-head','.gj-card'],bannerPos:['.gj-banner','.bn-box'],bannerBottom:['.bn-box','.gj-card'],social:['.soc'],socialPos:['.soc'],socialCount:['.soc'],lang:['.lang'],smsCode:['[data-f="su_sms"]','[data-f="su_phone"]'],layout:['.seg-2','.ul-tabs','.title','.f'],tabBadge:['.badge','.seg-2','.ul-tabs'],fieldShape:['.f-box'],loginFlow:['.acc-sum','[data-f="id"]','#cta'],suFlow:['.otp-note','[data-f="su_phone"]','[data-f="su_sms"]'],bankStep:['.sec-label','[data-f="su_bank"]']};
   var list=map[FOCUS]; if(!list) return;
   var el=null; for(var i=0;i<list.length&&!el;i++) el=app.querySelector(list[i]);
   if(!el) return;
@@ -1260,7 +1434,7 @@ render();
   /* [key, name, hint, choices, liveSiteValue, pages(optional), defaultIfDifferent] */
   var GROUPS=[
     ['Template',[
-      ['template','Template','',[['ibs','22FUN'],['gojudi','GOJUDI'],['ew8','EW8']],'ibs']]],
+      ['template','Template','',[['ibs','22FUN'],['gojudi','GOJUDI'],['ew8','EW8'],['speedau','SpeedAU2'],['nex191','NEX191'],['uq3','UQ3'],['mt88','MT88'],['rui66','RUI66'],['jolibet','Jolibet']],'ibs']]],
     ['Theme',[
       ['theme','Colour mode','',[['dark','Dark'],['light','Light']],'dark']]],
     ['Try it',[
@@ -1269,27 +1443,35 @@ render();
       ['demoResult','Login result','Which message appears',[['error','Error'],['success','Success']],'error','login'],
       ['v3Result','reCAPTCHA v3 score','What v3 returns when the button is tapped',[['pass','High'],['low','Low']],'pass'],
       ['capResult','CAPTCHA result','What the checkbox does when tapped (CAPTCHA → Checkbox)',[['pass','Pass'],['fail','Fail'],['expire','Expires']],'pass']]],
+    ['Layout',[
+      ['layout','Layout','Where the form sits',[['page','Full page'],['card','Card'],['hero','Hero + sheet'],['modal','Popup'],['inpage','In site']],'page']]],
     ['Header',[
       ['banner','Banner','',[['true','On'],['false','Off']],'false'],
       ['bannerPos','Banner position','',[['top','Top'],['bottom','Bottom']],'top'],
       ['bannerBottom','Bottom banner','GOJUDI keeps its top banner; this adds one more at the bottom',[['true','On'],['false','Off']],'false'],
       ['topTabs','Form top','Title only, or Login / Sign Up tabs',[['none','None'],['false','Title'],['true','Pill tabs'],['underline','Underline']],'false','login signup forgot'],
+      ['tabBadge','“New User” tag','Small tag on the Sign Up tab',[['true','On'],['false','Off']],'true','login signup'],
       ['accTypes','Account types','Pick one or more — tabs only show with 2+',[['u','Username'],['m','Mobile'],['e','Email']],'u,m,e','login forgot'],
       ['accountSwitch','Tab style','How users switch account type',[['pill','Pill'],['underline','Underline'],['link','Link'],['inline','In field ⇄']],'pill','login signup forgot']]],
+    ['Login',[
+      ['loginFlow','Login steps','One page, or account first then password',[['one','One page'],['two','Account → Next']],'one','login']]],
     ['Result pages',[
       ['resultStyle','Result style','Sign-up success and password changed',[['eu','EU'],['asian','Asian']],'eu','signup forgot'],
       ['confirmStep','Confirm step','Confirm Membership before success',[['show','Show'],['skip','Skip']],'show','signup']]],
     ['Sign up',[
       ['suFields','Fields','',[['u','Username'],['m','Mobile'],['e','Email']],'u,m','signup'],
-      ['suMethod','Method','',[['none','No method'],['tabs','Tabs']],'none','signup']]],
+      ['suMethod','Method','',[['none','No method'],['tabs','Tabs']],'none','signup'],
+      ['suFlow','Sign-up flow','Full form, or mobile first then a code',[['form','Full form'],['otp','Mobile → OTP']],'form','signup'],
+      ['bankStep','Bank details','Own step after sign up, or on the same form',[['step','Own step'],['same','Same page']],'step','signup']]],
     ['Input field',[
       ['showIcon','Field icon','Icon at the left of each field',[['true','Show'],['false','Hide']],'true'],
+      ['fieldShape','Field shape','Rounded corners or pill',[['rect','Rounded'],['round','Pill']],'rect'],
       ['labelOutside','Field label','Placeholder only, or a label above the box',[['false','Inside'],['true','Above']],'false'],
       ['phoneLayout','Mobile number','Country code in its own box, or inside the field',[['split','Separate'],['inline','In field']],'split','login signup forgot'],
       ['phoneStyle','Mobile input','Field, or one underline per digit',[['field','Field'],['underline','Underline']],'field','login signup forgot'],
       ['phoneIcon','Code icon','Phone icon or country flag',[['mobile','Phone'],['flag','Flag']],'mobile','login signup forgot'],
       ['codeDropdown','Country picker','Tap the code to choose a country (▼)',[['false','Off'],['true','On']],'false','login signup forgot'],
-      ['country','Country','Code and flag shown',[['KH','KH +855'],['TH','TH +66']],'KH','login signup forgot'],
+      ['country','Country','Code and flag shown',[['KH','KH +855'],['TH','TH +66'],['MY','MY +60'],['PH','PH +63'],['AU','AU +61']],'KH','login signup forgot'],
       ['showTip','Rules tooltip','(!) next to password / PIN',[['true','Show'],['false','Hide']],'true'],
       ['curShow','Preferred currency','Show or hide the Preferred Currency field',[['true','Show'],['false','Hide']],'true','signup'],
       ['curFlag','Currency flag','Flag next to the preferred currency',[['true','On'],['false','Off']],'true','signup'],
@@ -1318,20 +1500,32 @@ render();
     ['esite','EW8 design','EW8 form style, 22FUN green',{},'ew8'],
     ['eplus','EW8 + more','Language, icon social, PIN',{lang:'true',social:'icon',pinEye:'true'},'ew8'],
     ['gsite','GOJUDI design','GOJUDI layout, 22FUN green',{},'gojudi'],
-    ['gplus','GOJUDI + more','Language, icon social on top, PIN',{lang:'true',social:'icon',socialPos:'top',showAuthToggle:'true',pinEye:'true'},'gojudi']
+    ['gplus','GOJUDI + more','Language, icon social on top, PIN',{lang:'true',social:'icon',socialPos:'top',showAuthToggle:'true',pinEye:'true'},'gojudi'],
+    ['s_speedau','SpeedAU2 design','Mobile only, OTP sign up, pill fields',{},'speedau'],['p_speedau','SpeedAU2 + more','PIN, image code, icon social',{showAuthToggle:'true',captcha:'image',social:'icon'},'speedau'],
+    ['s_nex191','NEX191 design','Mobile first → Next, labels above',{},'nex191'],['p_nex191','NEX191 + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'nex191'],
+    ['s_uq3','UQ3 design','Hero image + sheet, 3 login types',{},'uq3'],['p_uq3','UQ3 + more','PIN, image code, icon social',{showAuthToggle:'true',captcha:'image',social:'icon'},'uq3'],
+    ['s_mt88','MT88 design','Popup, Username / Mobile, SMS code',{},'mt88'],['p_mt88','MT88 + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'mt88'],
+    ['s_rui66','RUI66 design','Card, bank details on sign up',{},'rui66'],['p_rui66','RUI66 + more','PIN, image code, icon social',{showAuthToggle:'true',captcha:'image',social:'icon'},'rui66'],
+    ['s_jolibet','Jolibet design','Inside the site, Google login',{},'jolibet'],['p_jolibet','Jolibet + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'jolibet']
   ];
-  var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true'}};
+  var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true',tabBadge:'false'},
+    speedau:{pinEye:'true',layout:'page',topTabs:'underline',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
+    nex191:{pinEye:'true',layout:'page',topTabs:'true',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
+    uq3:{pinEye:'true',layout:'hero',topTabs:'true',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
+    mt88:{pinEye:'true',layout:'modal',topTabs:'none',accTypes:'u,m',accountSwitch:'pill',suFields:'u,m',smsCode:'true',social:'icon',socialCount:'2',country:'MY',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false'},
+    rui66:{pinEye:'true',layout:'card',topTabs:'underline',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
+    jolibet:{pinEye:'true',layout:'inpage',topTabs:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'u,m',social:'icon',socialCount:'2',country:'PH',phoneLayout:'split',phoneIcon:'flag',showIcon:'false',curShow:'false',showAuthToggle:'false'}};
   function siteOf(k){var t=TPL[V.template]||TPL.ibs;return (k in t)?t[k]:SITE[k];}
   var NODESIGN=['template'], MULTI=['accTypes','suFields'], TNAME={u:'Username',m:'Mobile',e:'Email'};
   var PAGES=[['login','Login'],['signup','Sign Up'],['forgot','Forgot Password']];
   var MON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
   var PHN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>';
   var WIDTHS=[['1920',MON+'1920'],['1440',MON+'1440'],['440',PHN+'440'],['375',PHN+'375'],['fit','Fit']];
-  var STEPS={signup:['suStep',['Info','Bank','Confirm','Done']],forgot:['fpStep',['Account','Reset','Done']]};
+  var STEPS={login:['lStep',['Account','Password']],signup:['suStep',['Info','Bank','Confirm','Done']],forgot:['fpStep',['Account','Reset','Done']]};
   var DEMO=['walk','showErrors','demoResult','capResult','v3Result'];
   var FOCUS='', HINT='';
   var HINTS={
-    template:{ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
+    template:{speedau:'SpeedAU2 layout in 22FUN green — mobile only, OTP sign up, pill fields, bottom banner',nex191:'NEX191 layout in 22FUN green — pill tabs, mobile first then Next, language',uq3:'UQ3 layout in 22FUN green — hero image, sheet, Username / Mobile / Email',mt88:'MT88 layout in 22FUN green — popup over the site, SMS code, Google',rui66:'RUI66 layout in 22FUN green — card, labels above, bank details on sign up',jolibet:'Jolibet layout in 22FUN green — inside the site, Username / Mobile / Email, Google',ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
     theme:{dark:'Dark theme',light:'Light theme (GHero light colours, brand colour kept)'},
     bannerBottom:{'true':'Extra banner at the very bottom (top banner stays)','false':'Top banner only'},
     bannerPos:{top:'Banner at the top of the form',bottom:'Banner at the very bottom, below everything'},
@@ -1369,9 +1563,16 @@ render();
     v3Result:{pass:'High score: tapping the button just continues, nothing extra shown',low:'Low score: tapping the button brings up the fallback check (tip: Fill-in → Auto-fill)'},
     v3Fallback:{image:'Low-score users get the image code',robot:'Low-score users get the checkbox'},
     capResult:{pass:'Tap the checkbox: spinner → green tick',fail:'Tap the checkbox: spinner → “Verification failed”, tap again to retry',expire:'Verified, then 4s later “Verification expired” and it unticks'},
-    btnCase:{normal:'Button text: Login',upper:'Button text: LOGIN'}
+    btnCase:{normal:'Button text: Login',upper:'Button text: LOGIN'},
+    layout:{page:'Full page — form in the middle of the page',card:'Card — form inside a box',hero:'Hero + sheet — big image on top, form slides over it',modal:'Popup — form over the site (site blurred behind)',inpage:'In site — site header and menu stay, form below'},
+    tabBadge:{'true':'“New User” tag on the Sign Up tab','false':'No tag on the Sign Up tab'},
+    fieldShape:{rect:'Fields with rounded corners',round:'Pill-shaped fields'},
+    loginFlow:{one:'Account and password on one page',two:'Step 1: account → Next. Step 2: password / PIN'},
+    suFlow:{form:'Full sign-up form',otp:'Step 1: mobile → Send code. Step 2: code + password'},
+    bankStep:{step:'Bank details on their own step',same:'Bank details on the sign-up form — one Sign Up button'},
+    country:{KH:'Switched to Mobile — Cambodia +855',TH:'Switched to Mobile — Thailand +66',MY:'Switched to Mobile — Malaysia +60',PH:'Switched to Mobile — Philippines +63',AU:'Switched to Mobile — Australia +61'}
   };
-  var DEF={page:'login',w:'1920',suStep:'1',fpStep:'1'}, SITE={}, ALL=[];
+  var DEF={page:'login',w:'1920',suStep:'1',fpStep:'1',lStep:'1'}, SITE={}, ALL=[];
   GROUPS.forEach(function(g){g[1].forEach(function(o){DEF[o[0]]=o[6]||o[4];SITE[o[0]]=o[4];ALL.push(o);});});
   var SRC=document.getElementById('pageSrc').textContent.replace(/<\\\/script>/g,'<'+'/script>');
   var q=new URLSearchParams(location.search), V={};
@@ -1385,7 +1586,7 @@ render();
   function matchQ(o,g){ if(!FINDQ) return true; var t=(g+' '+o[1]+' '+o[2]+' '+o[3].map(function(c){return c[1];}).join(' ')).toLowerCase(); return FINDQ.toLowerCase().split(/\s+/).every(function(w){return t.indexOf(w)>=0;}); }
   function mark(t){ if(!FINDQ) return t; var i=t.toLowerCase().indexOf(FINDQ.toLowerCase()); return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+FINDQ.length)+'</mark>'+t.slice(i+FINDQ.length); }
 
-  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos')&&V.template==='gojudi') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='capResult'&&!(V.captcha==='robot'||(V.captcha==='v3'&&V.v3Fallback==='robot'))) return false; if((o[0]==='v3Result'||o[0]==='v3Fallback')&&V.captcha!=='v3') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
+  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos'||o[0]==='layout')&&V.template==='gojudi') return false; if(o[0]==='bannerPos'&&V.layout==='hero') return false; if(o[0]==='tabBadge'&&!(V.topTabs==='true'||V.topTabs==='underline')) return false; if(o[0]==='smsCode'&&V.suFlow==='otp') return false; if(o[0]==='suMethod'&&V.suFlow==='otp') return false; if(o[0]==='suFields'&&V.suFlow==='otp') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='capResult'&&!(V.captcha==='robot'||(V.captcha==='v3'&&V.v3Fallback==='robot'))) return false; if((o[0]==='v3Result'||o[0]==='v3Fallback')&&V.captcha!=='v3') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
   function seg(key,choices,site){
     if(MULTI.indexOf(key)>=0){ var cur=V[key].split(','), st=(site||'').split(',');
       return '<div class="seg multi" role="group">'+choices.map(function(c){ var on=cur.indexOf(c[0])>=0, sd=st.indexOf(c[0])>=0;
@@ -1399,13 +1600,14 @@ render();
   function changes(){return ALL.filter(function(o){return isDesign(o[0])&&applies(o)&&V[o[0]]!==siteOf(o[0]);}).length;}
   function presetOn(p){return ALL.filter(function(o){return isDesign(o[0]);}).every(function(o){return V[o[0]]===(p[3][o[0]]||siteOf(o[0]));});}
   function suWarn(){ var miss=V.suFields.split(',').filter(function(x){return V.accTypes.split(',').indexOf(x)<0;}); return miss.length?'<div class="opt-warn">⚠ Login can’t use '+miss.map(function(x){return TNAME[x];}).join(' / ')+' — add it in Header → Account types</div>':''; }
-  function refName(){return V.template==='gojudi'?'GOJUDI design':V.template==='ew8'?'EW8 design':'live site';}
+  var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
+  function refName(){return TLBL[V.template]?TLBL[V.template]+' design':'live site';}
   function draw(){
     $('pageSeg').innerHTML=PAGES.map(function(p){var on=V.page===p[0];return '<button type="button" data-k="page" data-v="'+p[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+p[1]+'</button>';}).join('');
     $('widthSeg').innerHTML=WIDTHS.map(function(p){var on=V.w===p[0];return '<button type="button" data-k="w" data-v="'+p[0]+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+p[1]+'</button>';}).join('');
-    var st=STEPS[V.page], sn=$('steps');
+    var st=STEPS[V.page], sn=$('steps'); if(V.page==='login'&&V.loginFlow!=='two') st=null;
     if(st){ var cur=+V[st[0]]; sn.hidden=false;
-      var lbls=st[1].map(function(n,i){return [n,i+1];}); if(V.page==='signup'&&V.confirmStep==='skip') lbls=lbls.filter(function(x){return x[1]!==3;});
+      var lbls=st[1].map(function(n,i){return [n,i+1];}); if(V.page==='signup'&&V.confirmStep==='skip') lbls=lbls.filter(function(x){return x[1]!==3;}); if(V.page==='signup'&&V.bankStep==='same') lbls=lbls.filter(function(x){return x[1]!==2;});
       sn.innerHTML='<span class="lbl">Jump to step</span>'+lbls.map(function(x,i){var n=x[0],k=x[1];return (i?'<span class="arrow" aria-hidden="true">›</span>':'')+'<button type="button" class="step'+(k===cur?' on':k<cur?' done':'')+'" data-k="'+st[0]+'" data-v="'+k+'" aria-current="'+(k===cur?'step':'false')+'"><b>'+(i+1)+'</b>'+n+'</button>';}).join('');
     } else sn.hidden=true;
     var n=changes();
@@ -1413,7 +1615,7 @@ render();
     var dirty=ALL.some(function(o){return o[0]!=='template'&&V[o[0]]!==(isDesign(o[0])?siteOf(o[0]):DEF[o[0]]);});
     var h='<div class="side-head"><div class="side-title"><h2>Options</h2><button type="button" class="reset-all" id="resetAll"'+(dirty?'':' disabled')+' title="Put every option back to the '+refName()+' look">↺ Reset all</button></div><p><span class="site-dot"></span> = '+refName()+'</p><div class="presets">'+
       PRESETS.filter(function(p){return p[4]===V.template;}).map(function(p){var on=presetOn(p);return '<button type="button" class="preset'+(on?' on':'')+'" data-preset="'+p[0]+'" aria-pressed="'+on+'"><strong>'+p[1]+'</strong><span>'+p[2]+'</span></button>';}).join('')+'</div>'+
-      '<div class="head-rows">'+GROUPS.filter(function(g){return HEADG.indexOf(g[0])>=0;}).map(function(g){var o=g[1][0];return '<div class="head-row"><span>'+o[1]+'</span>'+seg(o[0],o[3],isDesign(o[0])?siteOf(o[0]):null)+'</div>';}).join('')+'</div>'+
+      '<div class="head-rows">'+GROUPS.filter(function(g){return HEADG.indexOf(g[0])>=0;}).map(function(g){var o=g[1][0];return '<div class="head-row'+(o[0]==='template'?' tpl':'')+'"><span>'+o[1]+'</span>'+seg(o[0],o[3],isDesign(o[0])?siteOf(o[0]):null)+'</div>';}).join('')+'</div>'+
       '<div class="opt-tools"><label class="opt-find"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B8B94" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><input id="optFind" type="search" placeholder="Search options…  ( / )" aria-label="Search options" value="'+FINDQ.replace(/"/g,'&quot;')+'"></label>'+
       '<button type="button" class="chip'+(ONLYCH?' on':'')+'" id="onlyCh" aria-pressed="'+ONLYCH+'"'+(n||ONLYCH?'':' disabled')+' title="Show only options that differ from the '+refName()+'">Changed'+(n?' <span class="badge">'+n+'</span>':'')+'</button></div></div><div class="side-body">';
     var filt=!!FINDQ||ONLYCH, shown=0;
@@ -1437,8 +1639,8 @@ render();
   var RT={};
   window.addEventListener('message',function(e){ var d=e.data; if(!d||!d.__pv||e.source!==pv.contentWindow) return;
     RT={auth:d.auth,method:d.method,accMode:d.accMode,suMethod:d.suMethod};
-    var np=d.tab, ns=String(d.suStep||1), nf=String(d.fpStep||1);
-    if(np!==V.page||ns!==V.suStep||nf!==V.fpStep){ V.page=np; V.suStep=ns; V.fpStep=nf; sync(); draw(); }
+    var np=d.tab, ns=String(d.suStep||1), nf=String(d.fpStep||1), nl=String(d.lStep||1);
+    if(np!==V.page||ns!==V.suStep||nf!==V.fpStep||nl!==V.lStep){ V.page=np; V.suStep=ns; V.fpStep=nf; V.lStep=nl; sync(); draw(); }
   });
   function cfg(){var o={};Object.keys(V).forEach(function(k){if(k==='w')return;var v=V[k];o[k]=v==='true'?true:v==='false'?false:v;});o.focus=FOCUS;if(RT.suMethod)o.curSuMethod=RT.suMethod;if(RT.auth)o.curAuth=RT.auth;if(RT.method)o.curMethod=RT.method;if(RT.accMode)o.curAccMode=RT.accMode;return o;}
   function doc(){return SRC.replace('/*CFG*/{}',JSON.stringify(cfg()));}
@@ -1463,23 +1665,26 @@ render();
   }
   function load(){ sync(); draw(); write(doc()); size(); }
   document.addEventListener('click',function(e){
-    if(e.target.closest('#resetAll')){ ALL.forEach(function(o){ if(o[0]==='template') return; V[o[0]]=isDesign(o[0])?siteOf(o[0]):DEF[o[0]]; }); V.suStep='1'; V.fpStep='1'; RT={}; FOCUS=''; HINT='Everything reset to the '+refName()+' look'; load(); return; }
+    if(e.target.closest('#resetAll')){ ALL.forEach(function(o){ if(o[0]==='template') return; V[o[0]]=isDesign(o[0])?siteOf(o[0]):DEF[o[0]]; }); V.suStep='1'; V.fpStep='1'; V.lStep='1'; RT={}; FOCUS=''; HINT='Everything reset to the '+refName()+' look'; load(); return; }
     var p=e.target.closest('[data-preset]');
-    if(p){ var pr=PRESETS.filter(function(x){return x[0]===p.dataset.preset;})[0]; ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=pr[3][o[0]]||siteOf(o[0]); }); HINT={site:'Back to the live site look',new:'New design applied — try Mobile and PIN',esite:'EW8 form style in 22FUN green',eplus:'EW8 with language, icon social and PIN',gsite:'GOJUDI design (22FUN green)',gplus:'GOJUDI with language, icon social on top and PIN'}[pr[0]]; load(); return; }
+    if(p){ var pr=PRESETS.filter(function(x){return x[0]===p.dataset.preset;})[0]; ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=pr[3][o[0]]||siteOf(o[0]); }); HINT=pr[0].indexOf('_')>0?pr[1]+' applied':{site:'Back to the live site look',new:'New design applied — try Mobile and PIN',esite:'EW8 form style in 22FUN green',eplus:'EW8 with language, icon social and PIN',gsite:'GOJUDI design (22FUN green)',gplus:'GOJUDI with language, icon social on top and PIN'}[pr[0]]; load(); return; }
     var b=e.target.closest('button[data-k]'); if(!b) return;
     var k=b.dataset.k;
     if(MULTI.indexOf(k)>=0&&b.dataset.t){ var cur=V[k].split(','), t=b.dataset.t, i=cur.indexOf(t); if(i>=0){ if(cur.length===1){ HINT='Keep at least one'; draw(); return; } cur.splice(i,1); } else cur.push(t); V[k]=['u','m','e'].filter(function(x){return cur.indexOf(x)>=0;}).join(','); }
     else V[k]=b.dataset.v;
     if(k==='template'){ ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=siteOf(o[0]); }); }
-    if(k==='page'){ V.suStep='1'; V.fpStep='1'; }
-    var STEP1=['captcha','capResult','v3Result','v3Fallback','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
+    if(k==='page'){ V.suStep='1'; V.fpStep='1'; V.lStep='1'; }
+    var STEP1=['suFlow','tabBadge','fieldShape','captcha','capResult','v3Result','v3Fallback','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
     if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
     if(k==='resultStyle'){ if(V.page==='forgot') V.fpStep='3'; else { V.page='signup'; V.suStep='4'; } }
     if(k==='confirmStep'&&V.confirmStep==='skip'&&V.suStep==='3') V.suStep='4';
+    if(k==='bankStep'){ V.page='signup'; V.suStep='1'; }
+    if(k==='loginFlow'){ V.page='login'; V.lStep='1'; }
+    if(k==='template'){ V.lStep='1'; }
     if(k==='template'||k==='accountSwitch'||k==='accTypes'){ delete RT.method; delete RT.accMode; }
     if(k==='template'||k==='suFields'||k==='suMethod') delete RT.suMethod;
     if(k==='showAuthToggle'||k==='defaultAuth') delete RT.auth;
-    FOCUS=(k==='page'||k==='w'||k==='suStep'||k==='fpStep')?'':k;
+    FOCUS=(k==='page'||k==='w'||k==='suStep'||k==='fpStep'||k==='lStep')?'':k;
     HINT=k==='accTypes'?(V.accTypes.split(',').length<2?'One account type — no tabs on Login and Forgot Password':'Login with: '+V.accTypes.split(',').map(function(x){return TNAME[x];}).join(' / ')):k==='suFields'?('Sign up with: '+V.suFields.split(',').map(function(x){return TNAME[x];}).join(' + ')+(V.suFields.split(',').length<2?' — no tabs':'')):((HINTS[k]&&HINTS[k][V[k]])||'');
     if(k==='w'){ sync(); draw(); size(); } else load();
     FOCUS='';
@@ -1499,7 +1704,7 @@ render();
   $('open').addEventListener('click',function(){ window.open(URL.createObjectURL(new Blob([doc()],{type:'text/html'})),'_blank'); });
   $('dl').addEventListener('click',function(){
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([doc()],{type:'text/html'}));
-    a.download=(V.template==='gojudi'?'gojudi-':V.template==='ew8'?'ew8-':'22fun-')+V.page+(location.search?'-'+location.search.slice(1).replace(/[^a-z0-9]+/gi,'-').slice(0,60):'-site')+'.html'; a.click();
+    a.download=(V.template==='ibs'?'22fun':V.template)+'-'+V.page+(location.search?'-'+location.search.slice(1).replace(/[^a-z0-9]+/gi,'-').slice(0,60):'-site')+'.html'; a.click();
   });
   load();
 })();
