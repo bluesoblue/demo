@@ -133,6 +133,7 @@ details[open] summary::after{transform:rotate(-135deg)}
   --pill-bg:#222121; --grad:linear-gradient(rgb(132,204,22),rgb(4,120,87));
   --green:#047857; --error:#FF0B0B; --success:#0BB212; --warning:#F4B408; --info:#0093FF;
   --ink:#FFFFFF; --muted-2:rgba(255,255,255,.5); --popover:#1E1E22; --divider:#3A3A40; --raised:#1C1C1F; --btn-grey:#4A4A50; --hover:#2B2B31; --lime:#84CC16; --toggle-border:#5F5F5F; --muted:#C6C6C6; --required:var(--error);
+  --hero:radial-gradient(circle at 18% 70%,rgba(132,204,22,.5),transparent 32%),radial-gradient(circle at 28% 30%,rgba(4,120,87,.6),transparent 40%),linear-gradient(100deg,#02140E 0%,#064E3B 40%,#010A07 100%); --sel:rgba(4,120,87,.22); --on-brand:#FFFFFF;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--bg-desktop);color:var(--ink);font-family:var(--font)}
@@ -295,7 +296,7 @@ body.light .v3-ask{color:#7A5600;background:#FFF7DB}
 .cc-item{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink);font-size:14px;text-align:left;cursor:pointer}
 .cc-item[hidden]{display:none}
 .cc-item:hover,.cc-item:focus-visible{background:var(--hover);outline:none}
-.cc-item.on{background:rgba(4,120,87,.22)}
+.cc-item.on{background:var(--sel)}
 .cc-name{flex:1}
 .cc-dial{color:var(--muted)}
 .cc-empty{padding:10px;color:var(--muted);font-size:13px}
@@ -474,11 +475,11 @@ body.gj.has-banner .logo{display:none}
 body.gj .auth{max-width:574px;margin-top:20px}
 body.gj.has-banner .auth{margin-top:0}
 .gj-banner{position:relative;display:flex;align-items:center;justify-content:flex-end;height:162px;padding:0 60px 0 0;overflow:hidden;
-  background:radial-gradient(circle at 18% 70%,rgba(132,204,22,.5),transparent 32%),radial-gradient(circle at 28% 30%,rgba(4,120,87,.6),transparent 40%),linear-gradient(100deg,#02140E 0%,#064E3B 40%,#010A07 100%)}
+  background:var(--hero)}
 .gj-banner img.bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gj-banner .bn-tag{position:absolute;left:12px;top:10px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
 .bn-box{position:relative;width:100%;aspect-ratio:3/1;margin:0 0 8px;border-radius:12px;overflow:hidden;
-  background:radial-gradient(circle at 18% 70%,rgba(132,204,22,.5),transparent 32%),radial-gradient(circle at 28% 30%,rgba(4,120,87,.6),transparent 40%),linear-gradient(100deg,#02140E 0%,#064E3B 40%,#010A07 100%)}
+  background:var(--hero)}
 .bn-box img.bn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bn-box .bn-tag{position:absolute;left:12px;top:10px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
 .bn-box .bn-size{position:absolute;right:12px;bottom:10px;color:rgba(255,255,255,.4);font:500 11px var(--font)}
@@ -538,6 +539,53 @@ body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
   .gj-title{font-size:30px;line-height:36px}
   body.gj .close{top:20px}
 }
+
+/* ===== site colours per template ===== */
+.btn-primary svg [stroke="#047857"]{stroke:var(--green)}
+body[class*="tpl-"]{--tab-on:var(--lime)}
+body[class*="tpl-"] .seg-btn.on,body[class*="tpl-"] .toggle-btn.on,body[class*="tpl-"] .btn-primary,body[class*="tpl-"] .f-btn,body[class*="tpl-"] .site-head .sh-btns button.on{color:var(--on-brand)}
+/* SpeedAU2 — white, royal blue */
+body.tpl-speedau{--grad:linear-gradient(180deg,#4466F2,#1E36A8);--green:#2B48C8;--lime:#3557E6;--field-focus:#3557E6;--sel:rgba(53,87,230,.14);
+  --hero:radial-gradient(circle at 75% 40%,rgba(255,214,102,.5),transparent 30%),linear-gradient(110deg,#0E1E6B 0%,#2B48C8 55%,#6C8CFF 100%)}
+body.tpl-speedau.light{--bg-desktop:#FFFFFF;--bg-mobile:#FFFFFF;--field-border:#C9D2F2;--pill-bg:#EEF1FC}
+body.tpl-speedau .ul-tab{color:#6B6B76;border-bottom-width:2px;font-weight:600}
+body.tpl-speedau.light .ul-tab:not(.on){color:#313030;border-bottom-color:transparent}
+/* NEX191 — charcoal, bronze gold */
+body.tpl-nex191{--grad:linear-gradient(180deg,#A38A5A,#5C4B2E);--green:#8C7447;--lime:#D8B677;--field-focus:#B89A62;--sel:rgba(216,182,119,.16);
+  --hero:radial-gradient(circle at 70% 40%,rgba(216,182,119,.45),transparent 35%),linear-gradient(110deg,#141210 0%,#3A2F1C 55%,#141210 100%)}
+body.tpl-nex191:not(.light){--bg-desktop:#222222;--bg-mobile:#222222;--field-bg:#222222;--field-border:#5A5A5A;--pill-bg:#2E2E2E;--popover:#2A2A2A;--raised:#2A2A2A;--divider:#3C3C3C}
+body.tpl-nex191 .seg-2{border-radius:6px}body.tpl-nex191 .seg-2 .seg-btn{border-radius:4px}
+body.tpl-nex191 .btn-primary{border-radius:4px}
+/* UQ3 — pale blue-white, bright blue */
+body.tpl-uq3{--grad:linear-gradient(180deg,#4C78F7,#3A63EE);--green:#3E6AF4;--lime:#3E6AF4;--field-focus:#3E6AF4;--sel:rgba(62,106,244,.12);
+  --hero:radial-gradient(circle at 65% 60%,rgba(255,255,255,.7),transparent 35%),linear-gradient(170deg,#E7F0FF 0%,#CFE0FA 60%,#BCD3F6 100%)}
+body.tpl-uq3.light{--bg-desktop:#F2F6FD;--bg-mobile:#F2F6FD;--field-bg:#EEEFF3;--field-border:#EEEFF3;--pill-bg:#EEEFF3}
+body.tpl-uq3.light .hero .logo-name{border-color:#1A1A1A;color:#1A1A1A}
+body.tpl-uq3.light .hero .bn-tag{color:rgba(0,0,0,.45)}
+body.tpl-uq3 .btn-primary{border-radius:999px}
+/* MT88 — deep navy, electric blue, yellow accents */
+body.tpl-mt88{--grad:linear-gradient(180deg,#3A63FF,#0A1FC2);--green:#1F3BFF;--lime:#F5C518;--field-focus:#3A63FF;--sel:rgba(58,99,255,.2);
+  --hero:radial-gradient(circle at 70% 50%,rgba(80,140,255,.55),transparent 38%),radial-gradient(circle at 20% 30%,rgba(245,197,24,.3),transparent 30%),linear-gradient(120deg,#060B26 0%,#10237A 55%,#060B26 100%)}
+body.tpl-mt88:not(.light){--bg-desktop:#070D2A;--bg-mobile:#070D2A;--popover:#0E1846;--field-bg:#16225A;--field-border:#24337A;--pill-bg:#0A1240;--raised:#121D52;--divider:#24337A}
+body.tpl-mt88 .check.on{background:var(--lime);border-color:var(--lime)}
+body.tpl-mt88 .link{color:var(--lime)}
+body.tpl-mt88 .btn-primary{border-radius:999px;box-shadow:0 0 18px rgba(58,99,255,.55)}
+body.tpl-mt88 .seg-3{border-radius:999px}
+/* RUI66 — near-black, crimson */
+body.tpl-rui66{--grad:linear-gradient(180deg,#B8261F,#6E1210);--green:#B3241F;--lime:#E0342B;--field-focus:#E0342B;--sel:rgba(224,52,43,.16);
+  --hero:radial-gradient(circle at 70% 50%,rgba(224,52,43,.45),transparent 38%),linear-gradient(120deg,#120606 0%,#4A0D0B 55%,#120606 100%)}
+body.tpl-rui66:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B;--popover:#2A2A2A;--field-bg:#161616;--field-border:#161616;--pill-bg:#222222;--raised:#222222;--divider:#3A3A3A}
+body.tpl-rui66 .ul-tab{border-bottom-width:3px;color:#8E8E8E}
+body.tpl-rui66 .ul-tab.on,body.tpl-speedau .ul-tab.on{color:var(--lime)}
+body.tpl-rui66 .link,body.tpl-rui66 .ref-toggle{color:var(--lime)}
+/* Jolibet — black, golden yellow */
+body.tpl-jolibet{--grad:linear-gradient(180deg,#FACB3A,#E6AA0E);--green:#E6AE14;--lime:#F5C02A;--field-focus:#F5C02A;--sel:rgba(245,192,42,.16);--on-brand:#1A1A1A;
+  --hero:radial-gradient(circle at 70% 50%,rgba(245,192,42,.5),transparent 38%),linear-gradient(120deg,#0A0A0A 0%,#3A2C05 55%,#0A0A0A 100%)}
+body.tpl-jolibet:not(.light){--bg-desktop:#000000;--bg-mobile:#000000;--popover:#1A1A1A;--field-bg:#0E0E0E;--field-border:#2A2A2A;--pill-bg:#1A1A1A;--raised:#141414;--divider:#2E2E2E}
+body.tpl-jolibet .check.on svg [stroke="#FFFFFF"],body.tpl-jolibet .btn-primary svg [stroke="#FFFFFF"]{stroke:#1A1A1A}
+body.tpl-jolibet .btn-primary svg [fill="#FFFFFF"]{fill:#1A1A1A}
+body.tpl-jolibet .link{color:var(--lime)}
+body.tpl-jolibet .badge{color:#FFFFFF}
 /* ===== shared layouts (BO: Layout) ===== */
 .logo-name{display:flex;align-items:center;justify-content:center;width:150px;height:50px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);font:600 12px var(--font);letter-spacing:.15em;text-decoration:none}
 .ul-tab{position:relative}
@@ -552,7 +600,7 @@ body.lay-card .auth{max-width:480px;margin-top:24px;padding:8px 24px 28px;backgr
 body.lay-hero .page{padding-top:24px}
 body.lay-hero .logo{display:none}
 .hero{position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;max-width:520px;height:240px;padding-top:28px;border-radius:20px 20px 0 0;overflow:hidden;
-  background:radial-gradient(circle at 70% 70%,rgba(132,204,22,.45),transparent 38%),radial-gradient(circle at 25% 35%,rgba(4,120,87,.6),transparent 42%),linear-gradient(160deg,#0B2A1F 0%,#064E3B 45%,#02140E 100%)}
+  background:var(--hero)}
 .hero .bn-tag{position:absolute;left:12px;bottom:36px;color:rgba(255,255,255,.55);font:500 11px var(--font);letter-spacing:.04em}
 .hero .logo-name{border-color:rgba(255,255,255,.75);color:#FFFFFF}
 body.lay-hero .auth{max-width:520px;margin-top:-24px;padding:8px 24px 28px;background:var(--popover);border-radius:24px;position:relative}
@@ -561,7 +609,7 @@ body.lay-hero .auth{max-width:520px;margin-top:-24px;padding:8px 24px 28px;backg
 /* popup over the site */
 .site-bg{position:fixed;inset:0;z-index:0;overflow:hidden;filter:blur(3px);opacity:.55;pointer-events:none}
 .site-bg .sb-head{height:64px;background:#101012;border-bottom:1px solid #26262B}
-.site-bg .sb-hero{height:220px;margin:16px;border-radius:14px;background:linear-gradient(120deg,#064E3B,#84CC16 60%,#047857)}
+.site-bg .sb-hero{height:220px;margin:16px;border-radius:14px;background:var(--hero)}
 .site-bg .sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:0 16px}
 .site-bg .sb-grid i{display:block;height:150px;border-radius:12px;background:#2B2B31}
 body.light .site-bg .sb-head{background:#F3F3F3;border-color:#E4E4E7}
@@ -646,7 +694,7 @@ if(EW) document.body.classList.add('ew8');
 var BTOP=GJ||CFG.banner&&CFG.bannerPos!=='bottom', BBOT=GJ?!!CFG.bannerBottom:CFG.banner&&CFG.bannerPos==='bottom';
 if(GJ){ document.body.classList.add('gj'); if(BTOP) document.body.classList.add('has-banner'); }
 if(LAY==='hero'&&!GJ){ BTOP=false; BBOT=!!CFG.banner; }
-document.body.classList.add('lay-'+LAY); if(CFG.fieldShape==='round') document.body.classList.add('fs-round');
+document.body.classList.add('lay-'+LAY); if(TN) document.body.classList.add('tpl-'+CFG.template); if(CFG.fieldShape==='round') document.body.classList.add('fs-round');
 (function(){
   var lg=document.querySelector('.logo'), pi=document.querySelector('.page-inner'), pg=document.querySelector('.page');
   if(TN&&lg){ lg.innerHTML='<span class="logo-name">'+TN+' LOGO</span>'; lg.style.lineHeight='normal'; }
@@ -1509,9 +1557,9 @@ render();
     ['s_jolibet','Jolibet design','Inside the site, Google login',{},'jolibet'],['p_jolibet','Jolibet + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'jolibet']
   ];
   var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true',tabBadge:'false'},
-    speedau:{pinEye:'true',layout:'page',topTabs:'underline',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
+    speedau:{theme:'light',pinEye:'true',layout:'page',topTabs:'underline',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
     nex191:{pinEye:'true',layout:'page',topTabs:'true',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
-    uq3:{pinEye:'true',layout:'hero',topTabs:'true',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
+    uq3:{theme:'light',pinEye:'true',layout:'hero',topTabs:'true',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
     mt88:{pinEye:'true',layout:'modal',topTabs:'none',accTypes:'u,m',accountSwitch:'pill',suFields:'u,m',smsCode:'true',social:'icon',socialCount:'2',country:'MY',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false'},
     rui66:{pinEye:'true',layout:'card',topTabs:'underline',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
     jolibet:{pinEye:'true',layout:'inpage',topTabs:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'u,m',social:'icon',socialCount:'2',country:'PH',phoneLayout:'split',phoneIcon:'flag',showIcon:'false',curShow:'false',showAuthToggle:'false'}};
@@ -1525,7 +1573,7 @@ render();
   var DEMO=['walk','showErrors','demoResult','capResult','v3Result'];
   var FOCUS='', HINT='';
   var HINTS={
-    template:{speedau:'SpeedAU2 layout in 22FUN green — mobile only, OTP sign up, pill fields, bottom banner',nex191:'NEX191 layout in 22FUN green — pill tabs, mobile first then Next, language',uq3:'UQ3 layout in 22FUN green — hero image, sheet, Username / Mobile / Email',mt88:'MT88 layout in 22FUN green — popup over the site, SMS code, Google',rui66:'RUI66 layout in 22FUN green — card, labels above, bank details on sign up',jolibet:'Jolibet layout in 22FUN green — inside the site, Username / Mobile / Email, Google',ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI layout in 22FUN green — banner, underline tabs, 16px fields, social login'},
+    template:{speedau:'SpeedAU2 look — mobile only, OTP sign up, pill fields, bottom banner',nex191:'NEX191 look — pill tabs, mobile first then Next, language',uq3:'UQ3 look — hero image, sheet, Username / Mobile / Email',mt88:'MT88 look — popup over the site, SMS code, Google',rui66:'RUI66 look — card, labels above, bank details on sign up',jolibet:'Jolibet look — inside the site, Username / Mobile / Email, Google',ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI look — banner, underline tabs, 16px fields, social login'},
     theme:{dark:'Dark theme',light:'Light theme (GHero light colours, brand colour kept)'},
     bannerBottom:{'true':'Extra banner at the very bottom (top banner stays)','false':'Top banner only'},
     bannerPos:{top:'Banner at the top of the form',bottom:'Banner at the very bottom, below everything'},
