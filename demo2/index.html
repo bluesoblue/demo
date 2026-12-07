@@ -121,7 +121,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 </head>
 <body>
 <header class="tb">
-<h1>22FUN preview</h1>
+<h1 id="ttl">22FUN preview</h1>
 <div class="seg" id="pageSeg" role="group" aria-label="Page"></div>
 <div class="seg" id="widthSeg" role="group" aria-label="Screen size"></div>
 <span class="spacer"></span>
@@ -542,7 +542,7 @@ body.gj .seg-btn.on{background:var(--grad)}
 body.gj .check-btn,body.gj .ref-toggle{font-size:14px}
 @media (max-width:767px){
   body.gj{--card:var(--bg-mobile)}
-  .soc-pill{font-size:14px;gap:5px}
+  .soc-pill{justify-content:center;padding:0 6px;font-size:13px;gap:4px;letter-spacing:-.1px}
   .soc-pill svg{width:17px;height:17px}
   body.gj .page{padding:0}
   body.gj .page-inner{padding:0}
@@ -612,7 +612,7 @@ body.tpl-mt88.lay-modal .page-inner{background:linear-gradient(rgba(0,20,80,.55)
 /* RUI66 — near-black, crimson */
 body.tpl-rui66{--grad:linear-gradient(180deg,#B8261F,#6E1210);--green:#B3241F;--lime:#E0342B;--field-focus:#E0342B;--sel:rgba(224,52,43,.16);
   --hero:radial-gradient(circle at 70% 50%,rgba(224,52,43,.45),transparent 38%),linear-gradient(120deg,#120606 0%,#4A0D0B 55%,#120606 100%)}
-body.tpl-rui66:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B;--popover:#2A2A2A;--field-bg:#161616;--field-border:#161616;--pill-bg:#222222;--raised:#222222;--divider:#3A3A3A}
+body.tpl-rui66:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B;--popover:#2A2A2A;--field-bg:#161616;--field-border:#161616;--pill-bg:#222222;--raised:#222222;--divider:#3A3A3A;--placeholder:#8E8E8E}
 body.tpl-rui66 .ul-tab{border-bottom-width:3px;color:#8E8E8E}
 body.tpl-rui66 .ul-tab.on,body.tpl-speedau .ul-tab.on{color:var(--lime)}
 body.tpl-rui66 .link,body.tpl-rui66 .ref-toggle{color:var(--lime)}
@@ -746,7 +746,7 @@ body.tpl-uq3 .f-box,body.tpl-uq3 .f-codebox{height:40px}
   html body.lay-hero .sheet-foot.m-only{display:none}
   html body.lay-hero .auth .seg{width:100%}
 }
-@media (max-width:767px){ body.lay-hero .sheet-help{margin-top:12px} html body.lay-hero .hero-person{right:50%;transform:translateX(50%);height:52%;bottom:24px} }
+@media (max-width:767px){ body.lay-hero .sheet-help{margin-top:12px} html body.lay-hero .hero-person{right:50%;transform:translateX(50%);top:88px;bottom:32px;height:auto;width:120px} html body.lay-hero .hero .bn-tag{top:10px;left:12px;bottom:auto} }
 /* ===== shared layouts (BO: Layout) ===== */
 .logo-name{display:flex;align-items:center;justify-content:center;width:150px;height:50px;border:1.5px dashed var(--muted);border-radius:8px;color:var(--muted);font:600 12px var(--font);letter-spacing:.15em;text-decoration:none}
 .ul-tab{position:relative}
@@ -1486,6 +1486,7 @@ function suNeed(){
 }
 function suId(){ var n=suNeed(); return n.indexOf('su_user')>=0?['Username',S.su_user,'username']:n.indexOf('su_phone')>=0?['Mobile',dial()+' '+S.su_phone,'mobile']:['Email',S.su_email,'email']; }
 function suRows(withUser){ var n=suNeed(), r=[]; if(withUser&&n.indexOf('su_user')>=0) r.push(['Username',S.su_user]); if(n.indexOf('su_phone')>=0) r.push(['Phone Number',dial()+' '+S.su_phone]); if(n.indexOf('su_email')>=0) r.push(['Email',S.su_email]); return r; }
+function sampleId(){ var m=CFG.accountSwitch==='inline'?S.accMode:S.method; return m==='mobile'?'0926888080':m==='email'?'player01@mail.com':'player01'; }
 function via(){var m=CFG.accountSwitch==='inline'?S.accMode:S.method;return m==='email'?'email':'mobile number';}
 
 /* ---------- validation ---------- */
@@ -1645,9 +1646,9 @@ app.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]'); if(!b) return;
   var a=b.dataset.act, v=b.dataset.v, focusSel=null;
   if(a==='eye') S.show=!S.show;
-  else if(a==='method'){var sk=b.dataset.s||'method'; S[sk]=v; if(sk==='method'){S.id='';S.fp_id='';} S.err={};}
-  else if(a==='cycle'){var sk2=b.dataset.s||'method'; S[sk2]=nextMethod(listOf(sk2),sk2); if(sk2==='method'){S.id='';S.fp_id='';} S.err={};}
-  else if(a==='accSwitch'){var sk3=b.dataset.s||'accMode', l3=listOf(sk3); S[sk3]=l3[(l3.indexOf(S[sk3])+1)%l3.length]; if(sk3==='accMode'){S.id='';S.fp_id='';} S.err={};}
+  else if(a==='method'){var sk=b.dataset.s||'method'; S[sk]=v; if(sk==='method'){S.id=S.fp_id=CFG.walk?sampleId():'';} S.err={};}
+  else if(a==='cycle'){var sk2=b.dataset.s||'method'; S[sk2]=nextMethod(listOf(sk2),sk2); if(sk2==='method'){S.id=S.fp_id=CFG.walk?sampleId():'';} S.err={};}
+  else if(a==='accSwitch'){var sk3=b.dataset.s||'accMode', l3=listOf(sk3); S[sk3]=l3[(l3.indexOf(S[sk3])+1)%l3.length]; if(sk3==='accMode'){S.id=S.fp_id=CFG.walk?sampleId():'';} S.err={};}
   else if(a==='auth'){S.auth=v;S.err={};}
   else if(a==='goSignup'){S.tab='signup';S.suStep=1;S.otp=0;S.err={};}
   else if(a==='goLogin'){S.tab='login';S.fpStep=1;S.lStep=1;S.err={};}
@@ -1729,11 +1730,11 @@ app.addEventListener('submit',function(e){e.preventDefault();submit();});
   if(pinKeys.concat(['pwdStyle','defaultAuth','showAuthToggle']).indexOf(FOCUS)>=0&&S.tab==='login'&&TWO) S.lStep=2;
 })();
 if(CFG.walk){
-  S.id='player01'; S.pwd='abc123'; S.pin='123456';
+  S.id=sampleId(); S.pwd='abc123'; S.pin='123456';
   S.su_user='player01'; S.su_phone='0926888080'; S.su_pwd='abc123'; S.su_pwd2='abc123'; S.su_pin='123456'; S.su_pin2='123456'; S.su_sms='123456'; S.su_email='player01@mail.com'; S.su_ecode='123456';
   S.su_bank=banks()[0][0]; S.su_acc='28384858688'; S.su_name='Micheal Eng';
   S.cap_login=S.cap_signup=S.cap_forgot=S.capCode; S.rb_login=S.rb_signup=S.rb_forgot=true;
-  S.fp_id='player01'; S.fp_code='123456'; S.fp_pwd='newpass1'; S.fp_pwd2='newpass1'; S.fp_pin='654321'; S.fp_pin2='654321';
+  S.fp_id=sampleId(); S.fp_code='123456'; S.fp_pwd='newpass1'; S.fp_pwd2='newpass1'; S.fp_pin='654321'; S.fp_pin2='654321';
 }
 if(S.suStep>=2&&!S.su_user){ S.su_sms='123456'; S.su_email='player01@mail.com'; S.su_ecode='123456'; S.su_user='player01'; S.su_phone='0926888080'; S.su_pwd='abc123'; S.su_pwd2='abc123'; S.su_pin='123456'; S.su_pin2='123456'; }
 if(SKIPC&&S.suStep===3) S.suStep=4;
@@ -1960,6 +1961,7 @@ render();
       sn.innerHTML='<span class="lbl">Jump to step</span>'+lbls.map(function(x,i){var n=x[0],k=x[1];return (i?'<span class="arrow" aria-hidden="true">›</span>':'')+'<button type="button" class="step'+(k===cur?' on':k<cur?' done':'')+'" data-k="'+st[0]+'" data-v="'+k+'" aria-current="'+(k===cur?'step':'false')+'"><b>'+(i+1)+'</b>'+n+'</button>';}).join('');
     } else sn.hidden=true;
     var n=changes();
+    (function(){var t=$('ttl'),c=GROUPS[0][1][0][3].filter(function(x){return x[0]===V.template})[0];if(t&&c)t.textContent=c[1]+' preview';})();
     $('count').innerHTML=n?'<span class="badge">'+n+'</span> vs '+refName():'<span class="site-dot"></span> Same as '+refName();
     var dirty=ALL.some(function(o){return o[0]!=='template'&&V[o[0]]!==(isDesign(o[0])?siteOf(o[0]):DEF[o[0]]);});
     var h='<div class="side-head"><div class="side-title"><h2>Options</h2><button type="button" class="reset-all" id="resetAll"'+(dirty?'':' disabled')+' title="Put every option back to the '+refName()+' look">↺ Reset all</button></div><p><span class="site-dot"></span> = '+refName()+'</p><div class="presets">'+
