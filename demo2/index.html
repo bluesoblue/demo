@@ -882,6 +882,48 @@ body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 html body.tpl-jolibet .split>.auth{margin-top:0;margin-bottom:0;align-self:stretch}
 html body.tpl-jolibet:not(.show-side) .split{justify-content:center}
 html body.tpl-jolibet:not(.show-side) .split>.auth{margin-left:auto;margin-right:auto}
+/* BETA191 (Figma 109_BETA191 Login / Sign Up) */
+body.tpl-beta191{--font:"Montserrat",-apple-system,"Helvetica Neue",Arial,sans-serif;--grad:#FFDD00;--green:#FFDD00;--lime:#FFDD00;--field-focus:#FFDD00;--sel:rgba(255,221,0,.14)}
+body.tpl-beta191:not(.light){--bg-desktop:#121212;--bg-mobile:#121212;--field-bg:#2A2931;--field-border:#2A2931;--pill-bg:#2A2931;--popover:#2A2931;--raised:#222121;--divider:#2F2F2F;--placeholder:#8E8C96}
+body.tpl-beta191.light{--bg-desktop:#F4F4F6;--bg-mobile:#F4F4F6;--field-bg:#FFFFFF;--field-border:#E2E2E8;--pill-bg:#EDEDF1;--lime:#8A7400;--field-focus:#C9A800;--sel:rgba(201,168,0,.14)}
+html body.tpl-beta191 #app{max-width:530px}
+html body.tpl-beta191 .page-inner>.logo{display:none}
+html body.tpl-beta191 .f-box{height:60px;border-radius:6px;padding:0 16px}
+html body.tpl-beta191 .f-input{font-size:15px}
+html body.tpl-beta191 .btn-primary{height:60px;border-radius:6px;background:#FFDD00;color:#000000;font-size:18px;font-weight:700;letter-spacing:0;opacity:1}
+html body.tpl-beta191 .btn-primary:disabled{opacity:.5}
+html body.tpl-beta191 .btn-primary svg [stroke="#FFFFFF"]{stroke:#000000}
+html body.tpl-beta191 .ul-tab{color:#8E8C96;border-bottom:3px solid #1E1D24;font-weight:600;font-size:15px}
+html body.tpl-beta191 .ul-tab.on{color:#FFDD00;border-bottom-color:#FFDD00}
+html body.tpl-beta191 .ul-tabs{margin:0 14px}
+html body.tpl-beta191 .row{justify-content:flex-end}
+html body.tpl-beta191 .row .plain-btn{color:#FFDD00;text-decoration:underline;font-weight:500}
+html body.tpl-beta191 .foot .link,html body.tpl-beta191 .link{color:#FFDD00}
+html body.tpl-beta191 .soc-ico{flex:0 0 80px;width:80px;height:60px;border-radius:30px;background:#222121;border:1px solid #3A3939}
+html body.tpl-beta191 .soc-div{color:#FFFFFF;font-weight:400}
+html body.tpl-beta191 .row{gap:16px}
+html body.tpl-beta191 .f-box:has(.f-btn){padding-right:0;overflow:hidden}
+html body.tpl-beta191 .f-btn{align-self:stretch;height:auto;min-width:124px;margin:0;border-radius:6px;background:#FFDD00;color:#000000;font:600 15px var(--font)}
+html body.tpl-beta191 .f-btn:disabled{background:#3A3940;color:#9795A1}
+.b191-hero{position:relative;height:150px;margin-bottom:16px;overflow:hidden;background:linear-gradient(100deg,#B9512E 0%,#D9733F 55%,#C65A31 100%);display:flex;flex-direction:column;justify-content:center;padding:0 30px;gap:18px}
+.b191-hero>b{position:relative;z-index:1;align-self:flex-start;color:#FFFFFF;font:700 30px var(--font)}
+.b191-logo{position:relative;z-index:1;align-self:flex-start;display:flex;align-items:center;justify-content:center;width:180px;height:40px;border:1.5px dashed #FFD24A;border-radius:6px;color:#FFE27A;font:700 12px var(--font);letter-spacing:1.5px}
+.b191-mascot{position:absolute!important;right:24px;top:0;bottom:0;width:170px;height:auto!important;border-color:rgba(255,255,255,.55)!important;color:#FFFFFF!important}
+.b191-tag{position:absolute;left:12px;bottom:6px;font:500 10px var(--font);color:rgba(255,255,255,.75)}
+.b191-steps{display:flex;align-items:center;justify-content:center;margin:4px 0 20px}
+.b191-steps i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#9795A1;color:#121212;font:700 12px var(--font);font-style:normal}
+.b191-steps i.on,.b191-steps i.done{background:#FFDD00;color:#000000}
+.b191-steps span{width:36px;height:3px;background:#2A2931}.b191-steps span.on{background:#FFDD00}
+body.tpl-beta191.b191-fp:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B}
+@media (min-width:768px){html body.tpl-beta191.b191-fp #app{max-width:680px;background:#0D0C10;border-radius:6px;padding:30px 75px 40px}
+html body.tpl-beta191.b191-fp.light #app{background:#FFFFFF}
+html body.tpl-beta191.b191-fp #app>.title{font-size:16px;font-weight:600;text-align:center}}
+html body.tpl-beta191.light .ul-tab{color:#6B6B76;border-bottom-color:#E2E2E8}
+html body.tpl-beta191.light .ul-tab.on{color:#8A7400;border-bottom-color:#FFDD00}
+html body.tpl-beta191.light .row .plain-btn,html body.tpl-beta191.light .foot .link,html body.tpl-beta191.light .link{color:#8A7400}
+html body.tpl-beta191.light .soc-ico{background:#FFFFFF;border-color:#E2E2E8}
+html body.tpl-beta191.light .soc-div{color:#1A1A1A}
+@media (max-width:767px){html body.tpl-beta191 .f-box{height:48px}html body.tpl-beta191 .btn-primary{height:48px;font-size:16px}.b191-hero{height:120px;padding:0 20px;gap:12px}.b191-hero>b{font-size:24px}.b191-mascot{width:120px;right:12px}.b191-logo{width:140px;height:34px}}
 /* Jolibet desktop login / forgot (joliph5.com/tl-ph/login) */
 @media (min-width:768px){
 html body.tpl-jolibet .auth.jb-d>.title{text-transform:uppercase;font-size:18px;font-weight:700;padding:16px 0 0;text-align:center}
@@ -972,10 +1014,10 @@ FLAGS.AU='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><re
 var CURFLAG={USD:'US',KHR:'KH',THB:'TH',AUD:'AU',MYR:'MY',VND:'VN',PHP:'PH',IDR:'ID'};
 var LANGS=[['GB','English'],['TH','ภาษาไทย'],['KH','ខ្មែរ'],['VN','Tiếng Việt'],['CN','中文']];
 var GJ=CFG.template==='gojudi', EW=CFG.template==='ew8';
-var TNAMES={speedau:'SPEEDAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'JOLIBET'}, TN=TNAMES[CFG.template]||'';
+var TNAMES={speedau:'SPEEDAU2',nex191:'NEX191',beta191:'BETA191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'JOLIBET'}, TN=TNAMES[CFG.template]||'';
 var S0PW='Password';
 var TX=Object.assign({ref:'Referral Code (Optional)',terms:'I am over 18 years old and agree to the <u>Terms &amp; Conditions</u>',forgot:'Forgot Password?',remember:'Remember Me',noAcc:'Don’t have an account?',noAccL:'Create an account',haveAcc:'Already have an account?',haveAccL:'Login',orJoin:'Or Connect With',suBtn:'Sign Up',suTitle:GJ?'Register':'Sign Up'},
-  {mt88:{forgot:'Forgot Password',cleanPh:1,remember:'Remember',noAcc:'Don’t Have an Account Yet?',noAccL:'Register',orJoin:'Or Join With',suBtn:'Confirm'},speedau:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},nex191:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},rui66:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},uq3:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now',cleanPh:1,terms:'By registering, I agree to the Terms &amp; Service and Privacy Policy',suBtn:'Sign Up'},jolibet:{phMap:{'Enter your username':'Username','Enter your password':S0PW,'Enter your mobile number':'Mobile Number','Enter confirm password':'Confirm password','Referral Code':'Referral code'},ref:'Referral/Affiliate',noAcc:'No account yet?',noAccL:'Sign Up',orJoin:'Or Join With',haveAccL:'Log In',suTitle:'Create account'}}[CFG.template]||{});
+  {mt88:{forgot:'Forgot Password',cleanPh:1,remember:'Remember',noAcc:'Don’t Have an Account Yet?',noAccL:'Register',orJoin:'Or Join With',suBtn:'Confirm'},speedau:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},nex191:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},rui66:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},uq3:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now',cleanPh:1,terms:'By registering, I agree to the Terms &amp; Service and Privacy Policy',suBtn:'Sign Up'},beta191:{phMap:{'Enter the 6-digit SMS code':'Enter OTP code'},noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now',forgot:'Forget Password',orJoin:'Or Join With',suBtn:'Submit'},jolibet:{phMap:{'Enter your username':'Username','Enter your password':S0PW,'Enter your mobile number':'Mobile Number','Enter confirm password':'Confirm password','Referral Code':'Referral code'},ref:'Referral/Affiliate',noAcc:'No account yet?',noAccL:'Sign Up',orJoin:'Or Join With',haveAccL:'Log In',suTitle:'Create account'}}[CFG.template]||{});
 var CPW=!(CFG.confirmPwd===false||CFG.confirmPwd==='false'), BOFF=CFG.bankStep==='off', SIDE=CFG.sidePanel==='on'||CFG.sidePanel===true, TTEXT=CFG.termsStyle==='text';
 var LAY=GJ?'page':(CFG.layout||'page'), TWO=CFG.loginFlow==='two', OTP=CFG.suFlow==='otp', BSAME=CFG.bankStep==='same';
 if(!CFG.showAuthToggle) CFG.curAuth='';
@@ -1066,7 +1108,7 @@ function platIcon(p,mode,sz){
 }
 function socialHTML(pos){
   if(!CFG.social||CFG.social==='off'||(CFG.socialPos||'bottom')!==pos) return '';
-  var list=+CFG.socialCount===1?PLAT.filter(function(p){return p[0]==='google';}):PLAT.slice(0,Math.min(6,+CFG.socialCount||3)), icon=CFG.social==='icon', rows=[];
+  var list=+CFG.socialCount===1?PLAT.filter(function(p){return p[0]==='google';}):CFG.template==='beta191'&&(+CFG.socialCount||3)===3?['telegram','line','google'].map(function(k){return PLAT.filter(function(p){return p[0]===k;})[0];}):PLAT.slice(0,Math.min(6,+CFG.socialCount||3)), icon=CFG.social==='icon', rows=[];
   for(var i=0;i<list.length;i+=3) rows.push(list.slice(i,i+3));
   var row=rows.map(function(r){
     var items=r.map(function(p){
@@ -1156,7 +1198,7 @@ function rulesHTML(k){
 function field(o){
   var uPh=CFG.phoneStyle==='underline', uPw=CFG.pwdStyle==='underline';
   var fl=CFG.labelOutside||o.kind==='currency'||(S.tab!=='login'&&((o.kind==='phone'&&uPh)||(o.kind==='password'&&uPw)));
-  var k=o.bind, req=o.required!==false, star=req&&!fl, ph=CFG.labelOutside?o.phOut:o.ph;
+  var k=o.bind, req=o.required!==false, star=req&&!fl, ph=(CFG.labelOutside||CFG.template==='beta191')?o.phOut:o.ph;
   function slots(n,mask){ return '<span class="slot-mid" data-slots="'+k+'" data-n="'+n+'" data-mask="'+(mask?1:0)+'"><span class="slot-row" aria-hidden="true"></span><input class="slot-input"'+(mask?'':' data-num="1" inputmode="numeric"')+' type="'+(mask&&!S.show?'password':'text')+'" maxlength="'+(mask?16:12)+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'></span>'; }
   var val=k?esc(S[k]):'', bind=k?' data-bind="'+k+'"':'', er=k&&S.err[k], bc=boxCls();
   function input(t,extra,im){return '<input class="f-input'+(extra||'')+'" type="'+t+'"'+(im?' inputmode="'+im+'"':'')+' placeholder="'+ph+'" aria-label="'+o.label+'" value="'+val+'"'+bind+aria(k)+'>';}
@@ -1619,6 +1661,17 @@ function clearErr(k){
   var m=f.querySelector('.f-err'); if(m) m.remove();
   var i=f.querySelector('[aria-invalid]'); if(i){ i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
 }
+function b191(){
+  document.body.classList.toggle('b191-fp',S.tab==='forgot');
+  if(S.tab==='forgot'){ var ft=app.querySelector(':scope>.foot'), c=document.getElementById('cta'); if(ft&&c) c.insertAdjacentElement('afterend',ft); return; }
+  if((S.tab==='signup'&&S.suStep>2)) return;
+  var t=app.querySelector('.title'); var tt=S.tab==='login'?'Login':'Sign Up'; if(t) t.remove();
+  var h='<div class="b191-hero"><span class="b191-logo">BETA191 LOGO</span><b>'+tt+'</b><span class="ph-img b191-mascot">Mascot image</span><span class="b191-tag">Banner image · BO upload</span></div>';
+  if(S.tab==='signup'){ var n=S.suStep; h+='<div class="b191-steps" aria-label="Step '+n+' of 2"><i class="'+(n>1?'done':'on')+'">'+(n>1?'✓':'1')+'</i><span class="'+(n>1?'on':'')+'"></span><i class="'+(n===2?'on':'')+'">2</i></div>'; }
+  app.insertAdjacentHTML('afterbegin',h);
+  var g=document.getElementById('getcode'); if(g&&!S.timer) g.textContent='Request OTP';
+  if(S.tab==='signup'&&S.suStep===2&&!S.loading){ var cs=app.querySelector('#cta span'); if(cs) cs.textContent='Submit'; }
+}
 window.addEventListener('resize',function(){ if(CFG.template==='jolibet'&&(innerWidth>=768)!==window.__jbW) render(); });
 function jbDesk(){
   app.classList.add('jb-d');
@@ -1641,6 +1694,7 @@ function render(){
   var h1=document.querySelector('.hero-t1'); if(h1){ h1.textContent=S.tab==='login'?'LOG IN':S.tab==='forgot'?'RESET':'SIGN UP'; document.querySelector('.hero-t2').innerHTML=S.tab==='login'?'LOGIN<br>ACCOUNT':S.tab==='forgot'?'FORGOT<br>PASSWORD':'REGISTER<br>ACCOUNT'; }
   if(SIDE){ var st=document.querySelector('.sp-top'), sb=document.querySelector('.sp-bot'); if(st){ st.innerHTML=bannerBox(); sb.innerHTML=bannerBox('bottom'); } }
   if(CFG.template==='jolibet'&&S.tab==='signup'&&S.suStep<4&&!app.querySelector('.lic-foot')) app.insertAdjacentHTML('beforeend','<div class="lic-foot"><span class="sp-badge ph-ico">Badge</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div>');
+  if(CFG.template==='beta191') b191();
   window.__jbW=innerWidth>=768;
   if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep<3))) jbDesk();
   if(TX.phMap) app.querySelectorAll('input[placeholder]').forEach(function(i){ var m=TX.phMap[i.placeholder]; if(m) i.placeholder=(m==='Password'&&S.tab==='signup')?'Create password':m; });
@@ -1650,7 +1704,7 @@ function render(){
 }
 function startTimer(){
   S.timer=60;
-  var t=setInterval(function(){ S.timer--; var g=document.getElementById('getcode'); if(g){ g.disabled=!!S.timer; g.textContent=S.timer?'Resend ('+S.timer+'s)':'Get code'; } if(!S.timer) clearInterval(t); },1000);
+  var t=setInterval(function(){ S.timer--; var g=document.getElementById('getcode'); if(g){ g.disabled=!!S.timer; g.textContent=S.timer?'Resend ('+S.timer+'s)':(CFG.template==='beta191'?'Request OTP':'Get code'); } if(!S.timer) clearInterval(t); },1000);
 }
 function submit(){
   if(S.loading) return;
@@ -1817,7 +1871,7 @@ render();
   /* [key, name, hint, choices, liveSiteValue, pages(optional), defaultIfDifferent] */
   var GROUPS=[
     ['Template',[
-      ['template','Template','',[['ibs','22FUN'],['gojudi','GOJUDI'],['ew8','EW8'],['speedau','SpeedAU2'],['nex191','NEX191'],['uq3','UQ3'],['mt88','MT88'],['rui66','RUI66'],['jolibet','Jolibet']],'ibs']]],
+      ['template','Template','',[['ibs','22FUN'],['gojudi','GOJUDI'],['ew8','EW8'],['speedau','SpeedAU2'],['nex191','NEX191'],['beta191','BETA191'],['uq3','UQ3'],['mt88','MT88'],['rui66','RUI66'],['jolibet','Jolibet']],'ibs']]],
     ['Theme',[
       ['theme','Colour mode','',[['dark','Dark'],['light','Light']],'dark']]],
     ['Try it',[
@@ -1893,6 +1947,7 @@ render();
     ['s_uq3','UQ3 design','Hero image + sheet, 3 login types',{},'uq3'],['p_uq3','UQ3 + more','PIN, image code, icon social',{showAuthToggle:'true',captcha:'image',social:'icon'},'uq3'],
     ['s_mt88','MT88 design','Popup, Username / Mobile, SMS code',{},'mt88'],['p_mt88','MT88 + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'mt88'],
     ['s_rui66','RUI66 design','Card, bank details on sign up',{},'rui66'],['p_rui66','RUI66 + more','PIN, image code, icon social',{showAuthToggle:'true',captcha:'image',social:'icon'},'rui66'],
+    ['s_beta191','BETA191 design','Banner header, 3 login types, Line login',{},'beta191'],['p_beta191','BETA191 + more','PIN, image code',{showAuthToggle:'true',captcha:'image'},'beta191'],
     ['s_jolibet','Jolibet design','Inside the site, Google login',{},'jolibet'],['p_jolibet','Jolibet + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'jolibet']
   ];
   var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true',tabBadge:'false'},
@@ -1901,6 +1956,7 @@ render();
     uq3:{showTip:'false',bankStep:'off',resultStyle:'asian',theme:'light',pinEye:'true',layout:'hero',topTabs:'false',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
     mt88:{showTip:'false',pwdPos:'user',suMethod:'tabs',bankStep:'off',resultStyle:'asian',pinEye:'true',layout:'modal',topTabs:'none',accTypes:'u,m',accountSwitch:'pill',suFields:'u,m',smsCode:'true',social:'icon',socialCount:'1',country:'MY',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false'},
     rui66:{pinEye:'true',layout:'card',topTabs:'false',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
+    beta191:{resultStyle:'asian',pinEye:'true',layout:'page',topTabs:'false',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',smsCode:'true',social:'icon',socialCount:'3',country:'TH',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false',btnCase:'upper',showTip:'false',bankStep:'step',confirmStep:'skip'},
     jolibet:{showTip:'false',confirmPwd:'false',pwdPos:'user',sidePanel:'on',termsStyle:'text',labelOutside:'true',bankStep:'off',pinEye:'true',layout:'inpage',topTabs:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'u,m',social:'icon',socialCount:'1',country:'PH',phoneLayout:'split',phoneIcon:'flag',showIcon:'false',curShow:'false',showAuthToggle:'false'}};
   function siteOf(k){var t=TPL[V.template]||TPL.ibs;return (k in t)?t[k]:SITE[k];}
   var NODESIGN=['template'], MULTI=['accTypes','suFields'], TNAME={u:'Username',m:'Mobile',e:'Email'};
@@ -1912,7 +1968,7 @@ render();
   var DEMO=['walk','showErrors','demoResult','capResult','v3Result'];
   var FOCUS='', HINT='';
   var HINTS={
-    template:{speedau:'SpeedAU2 look — mobile only, OTP sign up, pill fields, bottom banner',nex191:'NEX191 look — pill tabs, mobile first then Next, language',uq3:'UQ3 look — hero image, sheet, Username / Mobile / Email',mt88:'MT88 look — popup over the site, SMS code, Google',rui66:'RUI66 look — card, labels above, bank details on sign up',jolibet:'Jolibet look — inside the site, Username / Mobile / Email, Google',ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI look — banner, underline tabs, 16px fields, social login'},
+    template:{speedau:'SpeedAU2 look — mobile only, OTP sign up, pill fields, bottom banner',nex191:'NEX191 look — pill tabs, mobile first then Next, language',beta191:'BETA191 look — banner header with title, Username / Mobile / Email, Telegram / LINE / Google',uq3:'UQ3 look — hero image, sheet, Username / Mobile / Email',mt88:'MT88 look — popup over the site, SMS code, Google',rui66:'RUI66 look — card, labels above, bank details on sign up',jolibet:'Jolibet look — inside the site, Username / Mobile / Email, Google',ibs:'22FUN template (live site)',ew8:'EW8 form style in 22FUN green — labels above, no icons, step bar',gojudi:'GOJUDI look — banner, underline tabs, 16px fields, social login'},
     theme:{dark:'Dark theme',light:'Light theme (GHero light colours, brand colour kept)'},
     bannerBottom:{'true':'Extra banner at the very bottom (top banner stays)','false':'Top banner only'},
     bannerPos:{top:'Banner at the top of the form',bottom:'Banner at the very bottom, below everything'},
@@ -1992,9 +2048,9 @@ render();
   function presetOn(p){return ALL.filter(function(o){return isDesign(o[0]);}).every(function(o){return V[o[0]]===(p[3][o[0]]||siteOf(o[0]));});}
   var TABNOTE='<div class="opt-note"><b>Decided (UIUX-740)</b>Login / Sign Up tabs are removed on all templates. Users switch with one sentence under the main button.<br>Templates that already have a sentence keep their own wording. The rest use GOJUDI’s: “No account yet? <u>Sign Up</u>” and “Already have an account? <u>Login Now</u>”.<br>Pill tabs / Underline in Form top are kept only to compare.</div>';
   function suWarn(){ var miss=V.suFields.split(',').filter(function(x){return V.accTypes.split(',').indexOf(x)<0;}); return miss.length?'<div class="opt-warn">⚠ Login can’t use '+miss.map(function(x){return TNAME[x];}).join(' / ')+' — add it in Header → Account types</div>':''; }
-  var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
+  var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',beta191:'BETA191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
   function refName(){return TLBL[V.template]?TLBL[V.template]+' design':'live site';}
-  var SW={ibs:'#84CC16',gojudi:'#84CC16',ew8:'#84CC16',speedau:'#3557E6',nex191:'#B89A62',uq3:'#3066FF',mt88:'#0022DD',rui66:'#C8261F',jolibet:'#F5C02A'};
+  var SW={ibs:'#84CC16',gojudi:'#84CC16',ew8:'#84CC16',speedau:'#3557E6',nex191:'#B89A62',beta191:'#FFDD00',uq3:'#3066FF',mt88:'#0022DD',rui66:'#C8261F',jolibet:'#F5C02A'};
   function gnav(){ return '<nav class="g-nav" aria-label="Option groups">'+GROUPS.filter(function(g){return HEADG.indexOf(g[0])<0;}).map(function(g){ var rows=g[1].filter(applies); if(!rows.length) return ''; var gc=rows.filter(function(o){return isDesign(o[0])&&V[o[0]]!==siteOf(o[0]);}).length; var on=!!openGroups[g[0]]&&!ALLOPEN;
     return '<button type="button" class="g-chip'+(on?' on':'')+'" data-gnav="'+g[0]+'">'+g[0]+(gc?'<span class="badge">'+gc+'</span>':'')+'</button>'; }).join('')+'</nav>'; }
   function tplPicker(){ var all=GROUPS[0][1][0][3]; function btn(c){ var on=V.template===c[0]; return '<button type="button" data-k="template" data-v="'+c[0]+'" class="tp'+(on?' on':'')+'" aria-pressed="'+on+'"><i style="background:'+SW[c[0]]+'"></i>'+c[1]+'</button>'; }
