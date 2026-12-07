@@ -1639,7 +1639,7 @@ function render(){
   if(SIDE){ var st=document.querySelector('.sp-top'), sb=document.querySelector('.sp-bot'); if(st){ st.innerHTML=bannerBox(); sb.innerHTML=bannerBox('bottom'); } }
   if(CFG.template==='jolibet'&&S.tab==='signup'&&S.suStep<4&&!app.querySelector('.lic-foot')) app.insertAdjacentHTML('beforeend','<div class="lic-foot"><span class="sp-badge ph-ico">Badge</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div>');
   window.__jbW=innerWidth>=768;
-  if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep===1))) jbDesk();
+  if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep<3))) jbDesk();
   if(TX.phMap) app.querySelectorAll('input[placeholder]').forEach(function(i){ var m=TX.phMap[i.placeholder]; if(m) i.placeholder=(m==='Password'&&S.tab==='signup')?'Create password':m; });
   if(TX.cleanPh) app.querySelectorAll('input[placeholder]').forEach(function(i){ var p=i.placeholder.replace(/^Please Enter /,'').replace(/ \*$/,''); if(p==='Mobile No') p=CFG.template==='uq3'?'Phone Number':'Mobile Number'; if(p==='Confirm Password') p='Confirm password'; if(p==='SMS') p='SMS'; i.placeholder=p; });
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
