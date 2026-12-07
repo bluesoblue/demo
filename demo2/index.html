@@ -896,12 +896,16 @@ html body.tpl-beta191 .btn-primary svg [stroke="#FFFFFF"]{stroke:#000000}
 html body.tpl-beta191 .ul-tab{color:#8E8C96;border-bottom:3px solid #1E1D24;font-weight:600;font-size:15px}
 html body.tpl-beta191 .ul-tab.on{color:#FFDD00;border-bottom-color:#FFDD00}
 html body.tpl-beta191 .ul-tabs{margin:0 14px}
-html body.tpl-beta191 .row{justify-content:flex-end}
 html body.tpl-beta191 .row .plain-btn{color:#FFDD00;text-decoration:underline;font-weight:500}
 html body.tpl-beta191 .foot .link,html body.tpl-beta191 .link{color:#FFDD00}
 html body.tpl-beta191 .soc-ico{flex:0 0 80px;width:80px;height:60px;border-radius:30px;background:#222121;border:1px solid #3A3939}
 html body.tpl-beta191 .soc-div{color:#FFFFFF;font-weight:400}
-html body.tpl-beta191 .row{gap:16px}
+html body.tpl-beta191 .row{gap:16px;justify-content:space-between}
+html body.tpl-beta191 .row .plain-btn{margin-left:auto}
+body.tpl-beta191 .bi{fill:#8E8C96}body.tpl-beta191 .bh{fill:var(--field-bg)}body.tpl-beta191 .bhs{stroke:var(--field-bg)}body.tpl-beta191 .bu{fill:#4E4D56}body.tpl-beta191 .bs{stroke:#8E8C96}
+body.tpl-beta191.light .bu{fill:#D9D8E0}body.tpl-beta191.light .bi{fill:#8E8C96}
+html body.tpl-beta191 .b191-ico{display:flex;align-items:center;gap:10px;width:auto}
+html body.tpl-beta191 .b191-ico .flag{display:flex}
 html body.tpl-beta191 .f-box:has(.f-btn){padding-right:0;overflow:hidden}
 html body.tpl-beta191 .f-btn{align-self:stretch;height:auto;min-width:124px;margin:0;border-radius:6px;background:#FFDD00;color:#000000;font:600 15px var(--font)}
 html body.tpl-beta191 .f-btn:disabled{background:#3A3940;color:#9795A1}
@@ -911,9 +915,9 @@ html body.tpl-beta191 .f-btn:disabled{background:#3A3940;color:#9795A1}
 .b191-mascot{position:absolute!important;right:24px;top:0;bottom:0;width:170px;height:auto!important;border-color:rgba(255,255,255,.55)!important;color:#FFFFFF!important}
 .b191-tag{position:absolute;left:12px;bottom:6px;font:500 10px var(--font);color:rgba(255,255,255,.75)}
 .b191-steps{display:flex;align-items:center;justify-content:center;margin:4px 0 20px}
-.b191-steps i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#9795A1;color:#121212;font:700 12px var(--font);font-style:normal}
-.b191-steps i.on,.b191-steps i.done{background:#FFDD00;color:#000000}
-.b191-steps span{width:36px;height:3px;background:#2A2931}.b191-steps span.on{background:#FFDD00}
+.b191-steps .bd{display:flex;flex:0 0 24px;align-items:center;justify-content:center;width:24px;height:24px;margin:0;border-radius:50%;background:#9795A1;color:#121212;font:700 12px/1 var(--font)}
+.b191-steps .bd.b-on,.b191-steps .bd.b-ok{background:#FFDD00;color:#000000}
+.b191-steps .bl{flex:0 0 36px;width:36px;height:3px;background:#2A2931}.b191-steps .bl.b-on{background:#FFDD00}
 body.tpl-beta191.b191-fp:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B}
 @media (min-width:768px){html body.tpl-beta191.b191-fp #app{max-width:680px;background:#0D0C10;border-radius:6px;padding:30px 75px 40px}
 html body.tpl-beta191.b191-fp.light #app{background:#FFFFFF}
@@ -1163,8 +1167,18 @@ var app = document.getElementById('app');
 /* ---------- helpers ---------- */
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function dial(){for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i][0]===S.country) return COUNTRIES[i][2]; return '+855';}
-function eye(){return '<button type="button" class="icon-btn" data-act="eye" aria-label="'+(S.show?'Hide':'Show')+' characters" aria-pressed="'+S.show+'">'+(S.show?EYEON:EYEOFF)+'</button>';}
-function ico(name,star){var fl=name==='mobile'&&CFG.phoneIcon==='flag';return CFG.showIcon?'<span class="f-ico'+(fl?' is-flag':'')+'">'+(fl?'<span class="flag">'+FLAGS[S.country]+'</span>':IC[name])+(star?'<span class="star" aria-hidden="true">*</span>':'')+'</span>':'';}
+var B191IC=(function(){var g='class="bi"',h='class="bh"',S=function(p){return '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">'+p+'</svg>';};
+ var bank=S('<path '+g+' d="M12 2.5l9.5 5v2h-19v-2z"/><rect '+g+' x="4.3" y="10.6" width="2.6" height="7.4"/><rect '+g+' x="8.5" y="10.6" width="2.6" height="7.4"/><rect '+g+' x="12.9" y="10.6" width="2.6" height="7.4"/><rect '+g+' x="17.1" y="10.6" width="2.6" height="7.4"/><rect '+g+' x="2.5" y="19" width="19" height="2.5" rx=".4"/>');
+ var key=S('<circle '+g+' cx="15" cy="8.5" r="5.6"/><circle '+h+' cx="16.5" cy="7.1" r="1.5"/><path '+g+' d="M11.4 11.9L3.6 19.7V22h2.8v-1.9h1.9v-1.9h1.9l3-3z"/>');
+ return {user:S('<circle class="bu" cx="12" cy="12" r="11"/><circle '+g+' cx="12" cy="9.6" r="3.6"/><path '+g+' d="M5.4 18.4c1.4-2.6 3.8-3.9 6.6-3.9s5.2 1.3 6.6 3.9A9.4 9.4 0 0 1 12 21.4a9.4 9.4 0 0 1-6.6-3z"/>'),
+  lock:S('<path d="M7.6 10.4V7.6a4.4 4.4 0 0 1 8.8 0v2.8" stroke="#8E8C96" class="bs" stroke-width="2.2"/><rect '+g+' x="4.6" y="10" width="14.8" height="11.6" rx="2"/><circle '+h+' cx="12" cy="15" r="1.6"/><rect '+h+' x="11.2" y="15.4" width="1.6" height="3.2" rx=".8"/>'),
+  email:S('<path '+g+' d="M2.8 6.4A1.6 1.6 0 0 1 4.4 4.8h15.2a1.6 1.6 0 0 1 1.6 1.6v.7L12 12.6 2.8 7.1z"/><path '+g+' d="M2.8 9.3l9.2 5.5 9.2-5.5v8.3a1.6 1.6 0 0 1-1.6 1.6H4.4a1.6 1.6 0 0 1-1.6-1.6z"/>'),
+  mobile:S('<rect x="6.4" y="2.4" width="11.2" height="19.2" rx="2.2" stroke="#8E8C96" class="bs" stroke-width="1.6"/><circle cx="12" cy="12" r="1.9" stroke="#8E8C96" class="bs" stroke-width="1.4"/><path d="M10.6 4.8h2.8" stroke="#8E8C96" class="bs" stroke-width="1.4" stroke-linecap="round"/>'),
+  shield:key, code:key, bank:bank, card:bank, gift:S('<rect '+g+' x="3" y="8" width="18" height="4" rx="1"/><rect '+g+' x="4.5" y="13" width="15" height="8.5" rx="1"/><rect '+h+' x="11.2" y="8" width="1.6" height="13.5"/><path d="M12 8c-1.5-3.5-5-4-5-1.6C7 8 12 8 12 8zm0 0c1.5-3.5 5-4 5-1.6C17 8 12 8 12 8z" stroke="#8E8C96" class="bs" stroke-width="1.5"/>'),
+  eyeOff:S('<path '+g+' d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12z"/><circle '+h+' cx="12" cy="12" r="3.6"/><circle '+g+' cx="12" cy="12" r="1.9"/><path d="M4.5 20.5L19.5 3.5" class="bhs" stroke-width="3.4"/><path d="M4.5 20.5L19.5 3.5" stroke="#8E8C96" class="bs" stroke-width="1.6" stroke-linecap="round"/>'),
+  eyeOn:S('<path '+g+' d="M1.8 12S5.5 5.4 12 5.4 22.2 12 22.2 12 18.5 18.6 12 18.6 1.8 12 1.8 12z"/><circle '+h+' cx="12" cy="12" r="3.6"/><circle '+g+' cx="12" cy="12" r="1.9"/>')};})();
+function eye(){var B=CFG.template==='beta191';return '<button type="button" class="icon-btn" data-act="eye" aria-label="'+(S.show?'Hide':'Show')+' characters" aria-pressed="'+S.show+'">'+(S.show?(B?B191IC.eyeOn:EYEON):(B?B191IC.eyeOff:EYEOFF))+'</button>';}
+function ico(name,star){var fl=name==='mobile'&&CFG.phoneIcon==='flag';if(CFG.template==='beta191'&&CFG.showIcon&&B191IC[name]) return '<span class="f-ico b191-ico'+(fl?' is-flag':'')+'">'+B191IC[name]+(fl?'<span class="flag">'+FLAGS[S.country]+'</span>':'')+'</span>';return CFG.showIcon?'<span class="f-ico'+(fl?' is-flag':'')+'">'+(fl?'<span class="flag">'+FLAGS[S.country]+'</span>':IC[name])+(star?'<span class="star" aria-hidden="true">*</span>':'')+'</span>':'';}
 function lab(text,req){return CFG.labelOutside?'<div class="f-label">'+text+(req?'<span class="req"> *</span>':'')+'</div>':'';}
 function boxCls(){return 'f-box'+(CFG.showIcon?'':' no-icon');}
 function errHTML(k){var m=S.err[k];return m?'<div class="f-err" id="err-'+k+'" role="alert">'+ERR+'<span>'+m+'</span></div>':'';}
@@ -1667,9 +1681,10 @@ function b191(){
   if((S.tab==='signup'&&S.suStep>2)) return;
   var t=app.querySelector('.title'); var tt=S.tab==='login'?'Login':'Sign Up'; if(t) t.remove();
   var h='<div class="b191-hero"><span class="b191-logo">BETA191 LOGO</span><b>'+tt+'</b><span class="ph-img b191-mascot">Mascot image</span><span class="b191-tag">Banner image · BO upload</span></div>';
-  if(S.tab==='signup'){ var n=S.suStep; h+='<div class="b191-steps" aria-label="Step '+n+' of 2"><i class="'+(n>1?'done':'on')+'">'+(n>1?'✓':'1')+'</i><span class="'+(n>1?'on':'')+'"></span><i class="'+(n===2?'on':'')+'">2</i></div>'; }
+  if(S.tab==='signup'){ var n=S.suStep; h+='<div class="b191-steps" aria-label="Step '+n+' of 2"><b class="bd'+(n>1?' b-ok':' b-on')+'">'+(n>1?'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'1')+'</b><span class="bl'+(n>1?' b-on':'')+'"></span><b class="bd'+(n===2?' b-on':'')+'">2</b></div>'; }
   app.insertAdjacentHTML('afterbegin',h);
   var g=document.getElementById('getcode'); if(g&&!S.timer) g.textContent='Request OTP';
+  app.querySelectorAll('[data-bind="su_sms"],[data-bind="fp_code"]').forEach(function(i){ var b=i.closest('.f-box'), c=b&&b.querySelector('.b191-ico'); if(c) c.innerHTML=B191IC.code; });
   if(S.tab==='signup'&&S.suStep===2&&!S.loading){ var cs=app.querySelector('#cta span'); if(cs) cs.textContent='Submit'; }
 }
 window.addEventListener('resize',function(){ if(CFG.template==='jolibet'&&(innerWidth>=768)!==window.__jbW) render(); });
