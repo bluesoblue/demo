@@ -853,6 +853,9 @@ body.tpl-mt88.light.lay-modal .page-inner{background:linear-gradient(90deg,rgba(
 body.tpl-uq3.light .hero-person.ph-img{color:rgba(48,102,255,.6);background:rgba(48,102,255,.05)}
 .ph-ico{width:72px;height:72px;margin-bottom:14px;color:var(--muted)}
 .cheers-ph{width:112px;height:76px;color:var(--muted)}
+.behind{pointer-events:none}
+.modal-ico{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--grad)}
+.modal-p{margin:8px 0 0;text-align:center;color:var(--muted);font-size:15px;line-height:22px}
 .sp-badge.ph-ico{width:64px;height:64px;margin:0;border-radius:50%;background:none;color:var(--muted);font-size:9px}
 </style>
 </head>
@@ -1261,8 +1264,8 @@ function loginHTML(){
 function signupHTML(){
   var st=S.suStep;
   if(st===2) return bankHTML();
-  if(st===3) return GJ?bankHTML(true)+confirmModal():confirmHTML();
-  if(st===4) return EU?euDone():GJ?bankHTML(true)+doneModal():doneHTML();
+  if(st===3) return EU?confirmHTML():suBehind()+confirmModal();
+  if(st===4) return EU?euDone():suBehind()+doneModal();
   if(OTP) return otpHTML();
   var h=head(TX.suTitle);
   h+=socialHTML('top');
@@ -1338,6 +1341,11 @@ function otpHTML(){
   h+=cta(BSAME||BOFF?TX.suBtn:'Next','Checking…',BSAME||BOFF?'signup':'next');
   return h;
 }
+function inert(h){ return '<div class="behind" inert aria-hidden="true">'+h.replace(/ id="cta"/g,'').replace(/ id="getcode"/g,'')+'</div>'; }
+function suBehind(){ if(!BSAME&&!BOFF) return bankHTML(true); var k=S.suStep, o=S.otp; S.suStep=1; if(OTP) S.otp=1; var h=signupHTML(); S.suStep=k; S.otp=o; return inert(h); }
+function fpModal(){ var w=S.auth==='pin'?'PIN':'Password';
+  return '<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ftitle"><span class="done-ico modal-ico"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><h2 id="ftitle" class="modal-title">'+w+' updated</h2>'+
+    '<p class="modal-p">You can now log in with your new '+w.toLowerCase()+'.</p><div class="modal-one"><button type="button" class="btn-primary ready" data-act="goLogin">'+bi('login')+'<span>Back to Login</span></button></div></div></div>'; }
 function bankHTML(behind){
   var h=head('Bank Details')+'<p class="sub">Add the bank account you will use for deposits and withdrawals.</p>';
   h+='<div class="mt12">'+field({kind:'bank',label:'Bank',ph:'Select your bank *',phOut:'Select your bank',bind:'su_bank'})+'</div>';
@@ -1386,6 +1394,7 @@ function doneHTML(){
   return h;
 }
 function forgotHTML(){
+  if(S.fpStep===3&&!EU){ S.fpStep=2; var bh=forgotHTML(); S.fpStep=3; return inert(bh)+fpModal(); }
   var st=S.fpStep, h=head('Forgot Password');
   var back='<div class="foot small"><span>Or return to</span><button type="button" class="link" data-act="goLogin">Login</button></div>';
   if(st===1){
@@ -1812,7 +1821,7 @@ render();
     walk:{'true':'Now press Next / Confirm to go through the steps','false':'Manual — fill the fields yourself'},
     showErrors:{'true':'Every validation error is shown','false':'Errors hidden'},
     demoResult:{error:'Press Login to see the error message (tip: Fill-in → Auto-fill)',success:'Press Login to see the success message (tip: Fill-in → Auto-fill)'},
-    resultStyle:{eu:'EU — Congratulations page / Password Changed Successfully',asian:'Asian — credentials page / Password updated'},
+    resultStyle:{eu:'EU — Congratulations page / Password Changed Successfully',asian:'Asian — pop-ups: Confirm Membership, credentials, Password updated'},
     confirmStep:{show:'Confirm Membership step shown',skip:'Confirm step skipped — Bank goes straight to success'},
     suMethod:{none:'No method — every sign-up field shows in one form',tabs:'Tabs — users pick how to sign up, only that field shows'},
     topTabs:{none:'Nothing above the first field (banner title stays)','true':'Login / Sign Up pill tabs at the top','underline':'Login / Sign Up underline tabs at the top','false':'Title at the top'},
