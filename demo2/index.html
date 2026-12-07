@@ -909,6 +909,13 @@ html body.tpl-beta191 .b191-ico .flag{display:flex}
 html body.tpl-beta191 .f-box:has(.f-btn){padding-right:0;overflow:hidden}
 html body.tpl-beta191 .f-btn{align-self:stretch;height:auto;min-width:124px;margin:0;border-radius:6px;background:#FFDD00;color:#000000;font:600 15px var(--font)}
 html body.tpl-beta191 .f-btn:disabled{background:#3A3940;color:#9795A1}
+html body.tpl-beta191 .modal.b191-done{position:relative;max-width:600px;min-height:460px;padding:80px 40px 60px;background:#0D0C10;border:1px solid #1E1D24;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+html body.tpl-beta191.light .modal.b191-done{background:#FFFFFF;border-color:#E2E2E8}
+.b191-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer}
+.b191-ill{width:250px!important;height:200px!important;flex:0 0 auto}
+.b191-dt{margin:0;text-align:center;font:400 16px/1.6 var(--font);color:#FFFFFF}
+body.tpl-beta191.light .b191-dt{color:#1A1A1A}
+@media (max-width:767px){html body.tpl-beta191 .modal.b191-done{min-height:0;padding:64px 20px 40px;gap:20px}.b191-ill{width:180px!important;height:150px!important}.b191-dt{font-size:14px}}
 .b191-hero{position:relative;height:150px;margin-bottom:16px;overflow:hidden;background:linear-gradient(100deg,#B9512E 0%,#D9733F 55%,#C65A31 100%);display:flex;flex-direction:column;justify-content:center;padding:0 30px;gap:18px}
 .b191-hero>b{position:relative;z-index:1;align-self:flex-start;color:#FFFFFF;font:700 30px var(--font)}
 .b191-logo{position:relative;z-index:1;align-self:flex-start;display:flex;align-items:center;justify-content:center;width:180px;height:40px;border:1.5px dashed #FFD24A;border-radius:6px;color:#FFE27A;font:700 12px var(--font);letter-spacing:1.5px}
@@ -1410,6 +1417,7 @@ function signupHTML(){
   var st=S.suStep;
   if(st===2) return bankHTML();
   if(st===3) return EU?confirmHTML():suBehind()+confirmModal();
+  if(st===4&&CFG.template==='beta191') return suBehind()+b191Done();
   if(st===4) return EU?euDone():suBehind()+doneModal();
   if(OTP) return otpHTML();
   var h=head(TX.suTitle);
@@ -1505,6 +1513,10 @@ function confirmModal(){
     '<dl class="modal-rows">'+rows.map(function(r){return '<div><dt>'+r[0]+':</dt><dd>'+esc(r[1]||'—')+'</dd></div>';}).join('')+'</dl>'+
     '<div class="btn-row"><button type="button" class="btn-grey" data-act="suBack"'+(S.loading?' disabled':'')+'>'+bi('cancel')+'<span>Cancel</span></button>'+
     (S.loading?'<button type="submit" class="btn-primary ready loading" disabled aria-busy="true"><span class="spin" aria-hidden="true"></span>Confirming…</button>':'<button type="submit" class="btn-primary ready" id="cta">'+bi('check')+'<span>Confirm</span></button>')+'</div></div></div>';
+}
+function b191Done(){
+  return '<div class="modal-bg"><div class="modal b191-done" role="dialog" aria-modal="true" aria-label="Sign up successful"><button type="button" class="b191-x" data-act="suDone" aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8C96" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
+    '<span class="ph-img b191-ill">Success illustration</span><p class="b191-dt">Successfully applied for membership!<br>The system is taking you to the homepage</p></div></div>';
 }
 function doneModal(){
   var secret=S.auth==='pin'?S.su_pin:S.su_pwd, secretLabel=S.auth==='pin'?'PIN':'Password';
