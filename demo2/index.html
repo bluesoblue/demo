@@ -913,6 +913,10 @@ html body.tpl-beta191.light .f-btn:disabled{background:#E2E2E8;color:#6B6B76}
 html body.tpl-beta191.light .b191-steps .bl{background:#E2E2E8}html body.tpl-beta191.light .b191-steps .bl.b-on{background:#FFDD00}html body.tpl-beta191.light .b191-steps .bd{background:#D9D8E0;color:#3A3940}html body.tpl-beta191.light .b191-steps .bd.b-on,html body.tpl-beta191.light .b191-steps .bd.b-ok{background:#FFDD00;color:#000000}
 html body.tpl-beta191 .modal.b191-done{position:relative;max-width:600px;min-height:460px;padding:80px 40px 60px;background:#0D0C10;border:1px solid #1E1D24;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
 html body.tpl-beta191.light .modal.b191-done{background:#FFFFFF;border-color:#E2E2E8}
+.b191-dn .page-inner>.close{display:none}
+body.tpl-beta191.b191-dn:not(.light){--bg-desktop:#1B1B1B;--bg-mobile:#1B1B1B}
+html body.tpl-beta191 .modal-bg.b191-bg{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body.tpl-beta191 .modal.b191-done{box-shadow:none}
 .b191-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer}
 .b191-ill{width:250px!important;height:200px!important;flex:0 0 auto}
 .b191-dt{margin:0;text-align:center;font:400 16px/1.6 var(--font);color:#FFFFFF}
@@ -1419,7 +1423,7 @@ function signupHTML(){
   var st=S.suStep;
   if(st===2) return bankHTML();
   if(st===3) return EU?confirmHTML():suBehind()+confirmModal();
-  if(st===4&&CFG.template==='beta191') return suBehind()+b191Done();
+  if(st===4&&CFG.template==='beta191') return b191Done();
   if(st===4) return EU?euDone():suBehind()+doneModal();
   if(OTP) return otpHTML();
   var h=head(TX.suTitle);
@@ -1517,7 +1521,7 @@ function confirmModal(){
     (S.loading?'<button type="submit" class="btn-primary ready loading" disabled aria-busy="true"><span class="spin" aria-hidden="true"></span>Confirming…</button>':'<button type="submit" class="btn-primary ready" id="cta">'+bi('check')+'<span>Confirm</span></button>')+'</div></div></div>';
 }
 function b191Done(){
-  return '<div class="modal-bg"><div class="modal b191-done" role="dialog" aria-modal="true" aria-label="Sign up successful"><button type="button" class="b191-x" data-act="suDone" aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8C96" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
+  return '<div class="modal-bg b191-bg"><div class="modal b191-done" role="dialog" aria-modal="true" aria-label="Sign up successful"><button type="button" class="b191-x" data-act="suDone" aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8C96" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
     '<span class="ph-img b191-ill">Success illustration</span><p class="b191-dt">Successfully applied for membership!<br>The system is taking you to the homepage</p></div></div>';
 }
 function doneModal(){
@@ -1698,6 +1702,7 @@ function clearErr(k){
 }
 function b191(){
   document.body.classList.toggle('b191-fp',S.tab==='forgot');
+  document.body.classList.toggle('b191-dn',S.tab==='signup'&&S.suStep===4);
   if(S.tab==='forgot'){ var ft=app.querySelector(':scope>.foot'), c=document.getElementById('cta'); if(ft&&c) c.insertAdjacentElement('afterend',ft); return; }
   if((S.tab==='signup'&&S.suStep>2)) return;
   var t=app.querySelector('.title'); var tt=S.tab==='login'?'Login':'Sign Up'; if(t) t.remove();
