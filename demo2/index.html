@@ -879,6 +879,37 @@ body.tpl-uq3.light .hero-person.ph-img{color:rgba(48,102,255,.6);background:rgba
 .pb-x{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#FFFFFF;opacity:.85}
 body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 @media (max-width:767px){.promo-bar{padding-right:34px}}
+/* Jolibet desktop login / forgot (joliph5.com/tl-ph/login) */
+@media (min-width:768px){
+html body.tpl-jolibet .auth.jb-d>.title{text-transform:uppercase;font-size:18px;font-weight:700;padding:16px 0 0;text-align:center}
+html body.tpl-jolibet .auth.jb-d .ul-tab:not(.on){border-bottom-color:transparent;color:#FFFFFF}
+html body.tpl-jolibet .auth.jb-d .ul-tab.on{color:#F9BB22;border-bottom-color:#F9BB22}
+html body.tpl-jolibet .jb-card{background:#171717;border:1px solid #171717;border-radius:5px;padding:16px 24px;margin-top:20px}
+html body.tpl-jolibet .jb-card>*{margin-top:0}
+html body.tpl-jolibet .jb-card>*+*{margin-top:16px}
+html body.tpl-jolibet .jb-card .f-label{display:none}
+html body.tpl-jolibet .jb-card .f-box{background:#000000;border:1px solid #171717;border-radius:0;min-height:37px;height:37px}
+html body.tpl-jolibet .jb-card .f-input{font-size:14px}
+html body.tpl-jolibet .auth.jb-d>.row{justify-content:flex-end;margin-top:16px}
+html body.tpl-jolibet .auth.jb-d>.row .plain-btn{display:none}
+html body.tpl-jolibet .auth.jb-d>.row .check-btn span:last-child{font-size:12px;color:#C6C6C6}
+html body.tpl-jolibet .jb-hr{border:0;border-top:1px solid #555555;margin:32px 0 24px;height:0}
+html body.tpl-jolibet .auth.jb-d #cta{display:flex;width:50%;margin:0 auto;height:36px;border-radius:0;font-size:16px;font-weight:400;text-transform:uppercase;background:#F9BB22;color:#000000}
+html body.tpl-jolibet .auth.jb-d .foot{margin-top:16px}
+html body.tpl-jolibet .jb-fg{text-align:center;margin:16px 0}
+html body.tpl-jolibet .jb-fg button{background:none;border:0;padding:0;font:inherit;font-size:12px;color:#F9BB22;text-decoration:underline;cursor:pointer}
+html body.tpl-jolibet .jb-cs{text-align:center;font-size:14px;color:#FFFFFF;margin:12px 0 40px}
+html body.tpl-jolibet .jb-cs a{color:#FFC04A;text-decoration:none}
+html body.tpl-jolibet.light .jb-card{background:#F2F2F2;border-color:#E6E6E6}
+html body.tpl-jolibet.light .jb-card .f-box{background:#FFFFFF;border-color:#DDDDDD}
+html body.tpl-jolibet.light .auth.jb-d .ul-tab:not(.on){color:#1A1A1A}
+html body.tpl-jolibet.light .auth.jb-d .ul-tab.on{color:#8A6400}
+html body.tpl-jolibet.light .auth.jb-d>.row .check-btn span:last-child{color:#555555}
+html body.tpl-jolibet.light .jb-hr{border-top-color:#CCCCCC}
+html body.tpl-jolibet.light .jb-fg button{color:#8A6400}
+html body.tpl-jolibet.light .jb-cs{color:#1A1A1A}
+html body.tpl-jolibet.light .jb-cs a{color:#8A6400}
+}
 /* Jolibet mobile (joliph5.com, 375px) */
 .sh-ico{display:none}
 .sh-flag{display:none}
@@ -1585,6 +1616,18 @@ function clearErr(k){
   var m=f.querySelector('.f-err'); if(m) m.remove();
   var i=f.querySelector('[aria-invalid]'); if(i){ i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }
 }
+window.addEventListener('resize',function(){ if(CFG.template==='jolibet'&&(innerWidth>=768)!==window.__jbW) render(); });
+function jbDesk(){
+  app.classList.add('jb-d');
+  var kids=[].slice.call(app.children), fs=kids.filter(function(c){ return !c.classList.contains('row')&&!c.classList.contains('foot')&&c.id!=='cta'&&c.querySelector&&c.querySelector('.f,.pin-wrap,.cap,[data-act="robot"]'); });
+  if(fs.length){ var card=document.createElement('div'); card.className='jb-card'; app.insertBefore(card,fs[0]); fs.forEach(function(c){ card.appendChild(c); }); }
+  var cta=document.getElementById('cta'); if(!cta) return;
+  cta.insertAdjacentHTML('beforebegin','<hr class="jb-hr">');
+  var ft=app.querySelector(':scope>.foot');
+  if(S.tab==='forgot'&&ft) cta.insertAdjacentElement('afterend',ft);
+  if(S.tab==='login'){ var last=app.querySelector(':scope>.soc')||ft||cta; last.insertAdjacentHTML('afterend','<div class="jb-fg"><button type="button" data-act="goForgot">'+TX.forgot+'</button></div>'); }
+  app.insertAdjacentHTML('beforeend','<div class="jb-cs">Any issues? Please contact our <a href="#" onclick="return false">customer service</a></div>');
+}
 function render(){
   app.classList.toggle('btn-upper',CFG.btnCase==='upper');
   app.dataset.tab=S.tab;
@@ -1595,6 +1638,8 @@ function render(){
   var h1=document.querySelector('.hero-t1'); if(h1){ h1.textContent=S.tab==='login'?'LOG IN':S.tab==='forgot'?'RESET':'SIGN UP'; document.querySelector('.hero-t2').innerHTML=S.tab==='login'?'LOGIN<br>ACCOUNT':S.tab==='forgot'?'FORGOT<br>PASSWORD':'REGISTER<br>ACCOUNT'; }
   if(SIDE){ var st=document.querySelector('.sp-top'), sb=document.querySelector('.sp-bot'); if(st){ st.innerHTML=bannerBox(); sb.innerHTML=bannerBox('bottom'); } }
   if(CFG.template==='jolibet'&&S.tab==='signup'&&S.suStep<4&&!app.querySelector('.lic-foot')) app.insertAdjacentHTML('beforeend','<div class="lic-foot"><span class="sp-badge ph-ico">Badge</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div>');
+  window.__jbW=innerWidth>=768;
+  if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep===1))) jbDesk();
   if(TX.phMap) app.querySelectorAll('input[placeholder]').forEach(function(i){ var m=TX.phMap[i.placeholder]; if(m) i.placeholder=(m==='Password'&&S.tab==='signup')?'Create password':m; });
   if(TX.cleanPh) app.querySelectorAll('input[placeholder]').forEach(function(i){ var p=i.placeholder.replace(/^Please Enter /,'').replace(/ \*$/,''); if(p==='Mobile No') p=CFG.template==='uq3'?'Phone Number':'Mobile Number'; if(p==='Confirm Password') p='Confirm password'; if(p==='SMS') p='SMS'; i.placeholder=p; });
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
