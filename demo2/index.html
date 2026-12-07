@@ -52,6 +52,9 @@ button:focus-visible{outline:2px solid #84CC16;outline-offset:2px}
 .g-chip.on{border-color:#FAFAFA;background:#FAFAFA;color:#18181B;font-weight:600}
 .g-chip .badge{min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px}
 #allTog{width:34px;padding:0;justify-content:center;font-size:15px}
+.opt-note{margin:10px 0 2px;padding:10px 12px;border:1px solid #3F6212;border-radius:8px;background:rgba(132,204,22,.08);color:#D4D4D8;font-size:12px;line-height:18px}
+.opt-note b{display:block;margin-bottom:2px;color:#D9F99D}
+.opt-note u{color:#D9F99D;text-decoration:none}
 .side[hidden]{display:none}
 .side-head{padding:14px 16px 12px;border-bottom:1px solid #2A2A2E}
 .side-head h2{margin:0 0 4px;font-size:14px;font-weight:600}
@@ -900,7 +903,7 @@ var LANGS=[['GB','English'],['TH','ภาษาไทย'],['KH','ខ្មែ�
 var GJ=CFG.template==='gojudi', EW=CFG.template==='ew8';
 var TNAMES={speedau:'SPEEDAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'JOLIBET'}, TN=TNAMES[CFG.template]||'';
 var TX=Object.assign({terms:'I am over 18 years old and agree to the <u>Terms &amp; Conditions</u>',forgot:'Forgot Password?',remember:'Remember Me',noAcc:'Don’t have an account?',noAccL:'Create an account',haveAcc:'Already have an account?',haveAccL:'Login',orJoin:'Or Connect With',suBtn:'Sign Up',suTitle:GJ?'Register':'Sign Up'},
-  {mt88:{forgot:'Forgot Password',cleanPh:1,remember:'Remember',noAcc:'Don’t Have an Account Yet?',noAccL:'Register',orJoin:'Or Join With',suBtn:'Confirm'},uq3:{cleanPh:1,terms:'By registering, I agree to the Terms &amp; Service and Privacy Policy',suBtn:'Sign Up'},jolibet:{orJoin:'Or Join With',haveAccL:'Log In',suTitle:'Create account'}}[CFG.template]||{});
+  {mt88:{forgot:'Forgot Password',cleanPh:1,remember:'Remember',noAcc:'Don’t Have an Account Yet?',noAccL:'Register',orJoin:'Or Join With',suBtn:'Confirm'},speedau:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},nex191:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},rui66:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now'},uq3:{noAcc:'No account yet?',noAccL:'Sign Up',haveAccL:'Login Now',cleanPh:1,terms:'By registering, I agree to the Terms &amp; Service and Privacy Policy',suBtn:'Sign Up'},jolibet:{noAcc:'No account yet?',noAccL:'Sign Up',orJoin:'Or Join With',haveAccL:'Log In',suTitle:'Create account'}}[CFG.template]||{});
 var CPW=!(CFG.confirmPwd===false||CFG.confirmPwd==='false'), BOFF=CFG.bankStep==='off', SIDE=CFG.sidePanel==='on'||CFG.sidePanel===true, TTEXT=CFG.termsStyle==='text';
 var LAY=GJ?'page':(CFG.layout||'page'), TWO=CFG.loginFlow==='two', OTP=CFG.suFlow==='otp', BSAME=CFG.bankStep==='same';
 if(!CFG.showAuthToggle) CFG.curAuth='';
@@ -1804,11 +1807,11 @@ render();
     ['s_jolibet','Jolibet design','Inside the site, Google login',{},'jolibet'],['p_jolibet','Jolibet + more','PIN, image code, banner',{showAuthToggle:'true',captcha:'image',banner:'true'},'jolibet']
   ];
   var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true',tabBadge:'false'},
-    speedau:{theme:'light',pinEye:'true',layout:'page',topTabs:'underline',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
-    nex191:{resultStyle:'asian',pinEye:'true',layout:'page',topTabs:'true',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
-    uq3:{showTip:'false',bankStep:'off',resultStyle:'asian',theme:'light',pinEye:'true',layout:'hero',topTabs:'true',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
+    speedau:{theme:'light',pinEye:'true',layout:'page',topTabs:'false',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
+    nex191:{resultStyle:'asian',pinEye:'true',layout:'page',topTabs:'false',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
+    uq3:{showTip:'false',bankStep:'off',resultStyle:'asian',theme:'light',pinEye:'true',layout:'hero',topTabs:'false',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
     mt88:{showTip:'false',pwdPos:'user',suMethod:'tabs',bankStep:'off',resultStyle:'asian',pinEye:'true',layout:'modal',topTabs:'none',accTypes:'u,m',accountSwitch:'pill',suFields:'u,m',smsCode:'true',social:'icon',socialCount:'1',country:'MY',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false'},
-    rui66:{pinEye:'true',layout:'card',topTabs:'underline',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
+    rui66:{pinEye:'true',layout:'card',topTabs:'false',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
     jolibet:{confirmPwd:'false',pwdPos:'user',sidePanel:'on',termsStyle:'text',labelOutside:'true',bankStep:'off',pinEye:'true',layout:'inpage',topTabs:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'u,m',social:'icon',socialCount:'1',country:'PH',phoneLayout:'split',phoneIcon:'flag',showIcon:'false',curShow:'false',showAuthToggle:'false'}};
   function siteOf(k){var t=TPL[V.template]||TPL.ibs;return (k in t)?t[k]:SITE[k];}
   var NODESIGN=['template'], MULTI=['accTypes','suFields'], TNAME={u:'Username',m:'Mobile',e:'Email'};
@@ -1838,7 +1841,7 @@ render();
     resultStyle:{eu:'EU — Congratulations page / Password Changed Successfully',asian:'Asian — pop-ups: Confirm Membership, credentials, Password updated'},
     confirmStep:{show:'Confirm Membership step shown',skip:'Confirm step skipped — Bank goes straight to success'},
     suMethod:{none:'No method — every sign-up field shows in one form',tabs:'Tabs — users pick how to sign up, only that field shows'},
-    topTabs:{none:'Nothing above the first field (banner title stays)','true':'Login / Sign Up pill tabs at the top','underline':'Login / Sign Up underline tabs at the top','false':'Title at the top'},
+    topTabs:{none:'Nothing above the first field (banner title stays)','true':'Pill tabs — for comparison only, tabs are removed (UIUX-740)','underline':'Underline tabs — for comparison only, tabs are removed (UIUX-740)','false':'Title at the top, switch with the sentence under the button'},
     accountSwitch:{underline:'Username / Mobile underline tabs',pill:'Username / Mobile / Email pill',link:'“Log in with …” link under the title',inline:'Tap ⇄ inside the field to switch'},
     showIcon:{'true':'Icons shown in the fields','false':'Icons removed from the fields'},
     labelOutside:{'true':'Labels now sit above each field','false':'Labels inside the field (placeholder)'},
@@ -1898,6 +1901,7 @@ render();
   function isDesign(k){return DEMO.indexOf(k)<0&&NODESIGN.indexOf(k)<0;}
   function changes(){return ALL.filter(function(o){return isDesign(o[0])&&applies(o)&&V[o[0]]!==siteOf(o[0]);}).length;}
   function presetOn(p){return ALL.filter(function(o){return isDesign(o[0]);}).every(function(o){return V[o[0]]===(p[3][o[0]]||siteOf(o[0]));});}
+  var TABNOTE='<div class="opt-note"><b>Decided (UIUX-740)</b>Login / Sign Up tabs are removed on all templates. Users switch with one sentence under the main button.<br>Templates that already have a sentence keep their own wording. The rest use GOJUDI’s: “No account yet? <u>Sign Up</u>” and “Already have an account? <u>Login Now</u>”.<br>Pill tabs / Underline in Form top are kept only to compare.</div>';
   function suWarn(){ var miss=V.suFields.split(',').filter(function(x){return V.accTypes.split(',').indexOf(x)<0;}); return miss.length?'<div class="opt-warn">⚠ Login can’t use '+miss.map(function(x){return TNAME[x];}).join(' / ')+' — add it in Header → Account types</div>':''; }
   var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
   function refName(){return TLBL[V.template]?TLBL[V.template]+' design':'live site';}
@@ -1932,7 +1936,7 @@ render();
         rows.map(function(o){var ch=isDesign(o[0])&&V[o[0]]!==siteOf(o[0]);
           var wide=MULTI.indexOf(o[0])>=0||o[3].length>3||o[3].some(function(c){return c[1].length>10;});
           return '<div class="opt'+(ch?' changed':'')+(wide?' wide':'')+'"><div class="opt-top"><span class="opt-name">'+mark(o[1])+'</span>'+(ch?'<button type="button" class="undo" data-k="'+o[0]+'" data-v="'+siteOf(o[0])+'" title="Back to '+refName()+'" aria-label="Back to '+refName()+'">↺</button>':'')+'</div>'+seg(o[0],o[3],isDesign(o[0])?siteOf(o[0]):null)+'</div>';
-        }).join('')+(g[0]==='Sign up'?suWarn():'')+'</div></details>';
+        }).join('')+(g[0]==='Sign up'?suWarn():'')+(g[0]==='Header'?TABNOTE:'')+'</div></details>';
     });
     if(filt&&!shown) h+='<div class="no-match">No options match'+(FINDQ?' “'+FINDQ.replace(/</g,'&lt;')+'”':'')+'</div>';
     var sb=panel.querySelector('.side-body'), top=sb?sb.scrollTop:0, fi=document.activeElement&&document.activeElement.id==='optFind', cp=fi?document.activeElement.selectionStart:0;
