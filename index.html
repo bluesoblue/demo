@@ -619,6 +619,11 @@ body.tpl-jolibet .badge{color:#FFFFFF}
   body.show-side .split{display:flex;gap:12px;align-items:stretch;width:100%}
   body.show-side .auth{flex:0 0 500px;max-width:500px;margin:0;padding:22px 32px 48px;background:var(--popover);border-radius:6px}
   body.show-side .auth .title{display:none}
+  body.show-side #app .bn-box{display:none}
+  .sp-bn{width:100%}
+  .sp-bn:empty{display:none}
+  .sp-top .bn-box{margin:-38px 0 40px}
+  .sp-bot .bn-box{margin:48px 0 0}
   body.show-side .side-panel{display:flex;flex:1;flex-direction:column;align-items:center;padding:70px 32px 48px;background:var(--raised);border-radius:6px;text-align:center}
   .side-panel h2{margin:0;font-size:24px;line-height:32px}
   .side-panel .sp-sub{margin:2px 0 0;font-size:19px;font-weight:500}
@@ -806,7 +811,7 @@ if(CFG.template==='mt88') document.head.insertAdjacentHTML('beforeend','<link re
     var F=[['<path d="M6 30 22 14M10 34l16-16M4 22l10-10" stroke-linecap="round"/><circle cx="12" cy="30" r="7"/><path d="M12 26.5v7M10 28.5h3a1.5 1.5 0 0 1 0 3h-2" stroke-linecap="round"/><path d="M28 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>','Unlock Endless Bonus','Maximize your Earnings!'],
       ['<path d="M20 3l4 3.5 5-.5 1 5 4.5 2.5-2 4.5 2 4.5-4.5 2.5-1 5-5-.5L20 37l-4-3.5-5 .5-1-5-4.5-2.5 2-4.5-2-4.5L10 11l1-5 5 .5z"/><path d="M14 26l12-12" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5"/><circle cx="25" cy="25" r="2.5"/>','Get Daily Cashback Rewards','Experience the Thrill!'],
       ['<path d="M4 6h12a4 4 0 0 1 4 4v2H4zM4 12h18l6 3a2.5 2.5 0 0 1-2 4.5l-8-2" stroke-linejoin="round"/><circle cx="24" cy="30" r="7"/><path d="M21 33l6-6" stroke-linecap="round"/><circle cx="21.5" cy="27.5" r="1"/><circle cx="26.5" cy="32.5" r="1"/>','Make your Deposit Now!','Start Winning!']];
-    sp.insertAdjacentHTML('beforeend','<aside class="side-panel" aria-label="Why join"><h2>Welcome to '+BR+'</h2><p class="sp-sub">the Premier and Most Trusted Platform</p><div class="sp-feats">'+F.map(function(f){return '<div class="sp-f"><svg aria-hidden="true" width="72" height="72" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">'+f[0]+'</svg><b>'+f[1]+'</b><span>'+f[2]+'</span></div>';}).join('')+'</div><div class="sp-lic"><span class="sp-badge">GC</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div></aside>'); }
+    sp.insertAdjacentHTML('beforeend','<aside class="side-panel" aria-label="Why join"><div class="sp-bn sp-top"></div><h2>Welcome to '+BR+'</h2><p class="sp-sub">the Premier and Most Trusted Platform</p><div class="sp-feats">'+F.map(function(f){return '<div class="sp-f"><svg aria-hidden="true" width="72" height="72" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">'+f[0]+'</svg><b>'+f[1]+'</b><span>'+f[2]+'</span></div>';}).join('')+'</div><div class="sp-lic"><span class="sp-badge">GC</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div><div class="sp-bn sp-bot"></div></aside>'); }
   if(LAY==='hero') pi.insertAdjacentHTML('afterbegin','<div class="hero">'+nm+'<span class="bn-tag">Hero image</span></div>');
   if(LAY==='modal') document.body.insertAdjacentHTML('afterbegin','<div class="site-bg" aria-hidden="true"><div class="sb-head"></div><div class="sb-hero"></div><div class="sb-grid">'+new Array(13).join('<i></i>')+'</div></div>');
   if(LAY==='inpage'){ pg.insertAdjacentHTML('beforebegin',(CFG.template==='jolibet'?'<div class="promo-bar">Refer a friend and earn 100.00 PHP for each friend you invite <span>Redeem</span></div>':'')+'<header class="site-head">'+nm+'<div class="sh-btns"><button type="button" data-sh="login">Login</button><button type="button" data-sh="signup">Sign Up</button></div></header><nav class="site-nav" aria-label="Site"><span>Home</span><span>Slots</span><span>Live Casino</span><span>Promotions</span></nav>');
@@ -1423,6 +1428,7 @@ function render(){
   app.innerHTML=GJ?bannerHTML()+'<div class="gj-card">'+body+bannerBox('bottom')+'</div>':bannerBox()+body+sheetFoot()+bannerBox('bottom');
   document.querySelectorAll('[data-sh]').forEach(function(b){ b.classList.toggle('on',b.dataset.sh===S.tab); });
   document.body.classList.toggle('show-side',SIDE&&S.tab==='signup'&&S.suStep<4);
+  if(SIDE){ var st=document.querySelector('.sp-top'), sb=document.querySelector('.sp-bot'); if(st){ st.innerHTML=bannerBox(); sb.innerHTML=bannerBox('bottom'); } }
   if(TX.cleanPh) app.querySelectorAll('input[placeholder]').forEach(function(i){ var p=i.placeholder.replace(/^Please Enter /,'').replace(/ \*$/,''); if(p==='Mobile No') p='Mobile Number'; if(p==='Confirm Password') p='Confirm password'; if(p==='SMS') p='SMS'; i.placeholder=p; });
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
   try{ parent.postMessage({__pv:1,tab:S.tab,suStep:S.suStep,fpStep:S.fpStep,lStep:S.lStep,auth:S.auth,method:S.method,accMode:S.accMode,suMethod:S.suMethod},'*'); }catch(e){}
@@ -1738,7 +1744,7 @@ render();
     bankStep:{step:'Bank details on their own step',same:'Bank details on the sign-up form — one Sign Up button',off:'No bank details at sign up — Sign Up goes straight to success'},
     confirmPwd:{'true':'Confirm password / PIN shown','false':'Only one password / PIN field'},
     pwdPos:{end:'Password after username, mobile and code',user:'Password right after username'},
-    sidePanel:{on:'Welcome panel on the right of Sign Up (desktop ≥ 1024px)',off:'No side panel'},
+    sidePanel:{on:'Welcome panel on the right of Sign Up (desktop ≥ 1024px) — banners move into this panel',off:'No side panel'},
     termsStyle:{check:'T&C checkbox above the button',text:'No checkbox — T&C sentence under the button'},
     country:{KH:'Switched to Mobile — Cambodia +855',TH:'Switched to Mobile — Thailand +66',MY:'Switched to Mobile — Malaysia +60',PH:'Switched to Mobile — Philippines +63',AU:'Switched to Mobile — Australia +61'}
   };
