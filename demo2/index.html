@@ -909,6 +909,8 @@ html body.tpl-beta191 .b191-ico .flag{display:flex}
 html body.tpl-beta191 .f-box:has(.f-btn){padding-right:0;overflow:hidden}
 html body.tpl-beta191 .f-btn{align-self:stretch;height:auto;min-width:124px;margin:0;border-radius:6px;background:#FFDD00;color:#000000;font:600 15px var(--font)}
 html body.tpl-beta191 .f-btn:disabled{background:#3A3940;color:#9795A1}
+html body.tpl-beta191.light .f-btn:disabled{background:#E2E2E8;color:#6B6B76}
+html body.tpl-beta191.light .b191-steps .bl{background:#E2E2E8}html body.tpl-beta191.light .b191-steps .bl.b-on{background:#FFDD00}html body.tpl-beta191.light .b191-steps .bd{background:#D9D8E0;color:#3A3940}html body.tpl-beta191.light .b191-steps .bd.b-on,html body.tpl-beta191.light .b191-steps .bd.b-ok{background:#FFDD00;color:#000000}
 html body.tpl-beta191 .modal.b191-done{position:relative;max-width:600px;min-height:460px;padding:80px 40px 60px;background:#0D0C10;border:1px solid #1E1D24;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
 html body.tpl-beta191.light .modal.b191-done{background:#FFFFFF;border-color:#E2E2E8}
 .b191-x{position:absolute;top:18px;right:18px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer}
@@ -1623,6 +1625,13 @@ function validate(){
     if(S.auth==='password'){ put('su_pwd',vNewPwd(S.su_pwd)); if(CPW) put('su_pwd2',vMatch(S.su_pwd,S.su_pwd2,'password')); }
     else { put('su_pin',vPin(S.su_pin)); if(CPW) put('su_pin2',vMatch(S.su_pin,S.su_pin2,'PIN')); }
     if(BSAME){ put('su_bank',S.su_bank?null:'Please select your bank'); put('su_acc',vAcc(S.su_acc)); put('su_name',vName(S.su_name)); }
+  } else if(S.tab==='signup'&&CFG.template==='beta191'&&(S.bs||1)===1){
+    suNeed().forEach(function(b){ var v=S[b]; put(b, b==='su_user'?vUser(v):b==='su_phone'?vPhone(v):b==='su_email'?vEmail(v):b==='su_sms'?(/^\d{6}$/.test(v)?null:'Enter the 6-digit OTP code'):(/^\d{6}$/.test(v)?null:'Enter the 6-digit email code')); });
+    ce=capErr('signup');
+  } else if(S.tab==='signup'&&CFG.template==='beta191'){
+    if(S.auth==='password'){ put('su_pwd',vNewPwd(S.su_pwd)); if(CPW) put('su_pwd2',vMatch(S.su_pwd,S.su_pwd2,'password')); }
+    else { put('su_pin',vPin(S.su_pin)); if(CPW) put('su_pin2',vMatch(S.su_pin,S.su_pin2,'PIN')); }
+    if(!S.agree&&!TTEXT) e.agree='Please accept the Terms & Conditions to continue';
   } else if(S.tab==='signup'){
     if(BSAME){ put('su_bank',S.su_bank?null:'Please select your bank'); put('su_acc',vAcc(S.su_acc)); put('su_name',vName(S.su_name)); }
     suNeed().forEach(function(b){ var v=S[b]; put(b, b==='su_user'?vUser(v):b==='su_phone'?vPhone(v):b==='su_email'?vEmail(v):b==='su_sms'?(/^\d{6}$/.test(v)?null:'Enter the 6-digit SMS code'):(/^\d{6}$/.test(v)?null:'Enter the 6-digit email code')); });
@@ -1693,7 +1702,13 @@ function b191(){
   if((S.tab==='signup'&&S.suStep>2)) return;
   var t=app.querySelector('.title'); var tt=S.tab==='login'?'Login':'Sign Up'; if(t) t.remove();
   var h='<div class="b191-hero"><span class="b191-logo">BETA191 LOGO</span><b>'+tt+'</b><span class="ph-img b191-mascot">Mascot image</span><span class="b191-tag">Banner image · BO upload</span></div>';
-  if(S.tab==='signup'){ var n=S.suStep; h+='<div class="b191-steps" aria-label="Step '+n+' of 2"><b class="bd'+(n>1?' b-ok':' b-on')+'">'+(n>1?'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'1')+'</b><span class="bl'+(n>1?' b-on':'')+'"></span><b class="bd'+(n===2?' b-on':'')+'">2</b></div>'; }
+  if(S.tab!=='signup') S.bs=1;
+  if(S.tab==='signup'){ var bs=S.bs||1, n=S.suStep===1?bs:3;
+    if(S.suStep===1){ [].slice.call(app.children).forEach(function(c){ var two=c.matches('.toggle,.ref-toggle,.terms-wrap,.pin-g')||!!c.querySelector('[data-bind="su_pwd"],[data-bind="su_pwd2"],[data-bind="su_pin"],[data-bind="su_pin2"],[data-bind="su_ref"],.pin-input,[data-act="agree"]');
+      var one=!!c.querySelector('[data-bind="su_phone"],[data-bind="su_sms"],[data-bind="su_user"],[data-bind="su_email"],[data-bind="su_ecode"],[data-bind^="cap_"],[data-act="robot"]');
+      if((bs===1&&two)||(bs===2&&one)) c.style.display='none'; }); }
+    var dot=function(k){ return '<b class="bd'+(n>k?' b-ok':n===k?' b-on':'')+'">'+(n>k?'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':k)+'</b>'; };
+    h+='<div class="b191-steps" aria-label="Step '+n+' of 3">'+dot(1)+'<span class="bl'+(n>1?' b-on':'')+'"></span>'+dot(2)+'<span class="bl'+(n>2?' b-on':'')+'"></span>'+dot(3)+'</div>'; }
   app.insertAdjacentHTML('afterbegin',h);
   var g=document.getElementById('getcode'); if(g&&!S.timer) g.textContent='Request OTP';
   app.querySelectorAll('[data-bind="su_sms"],[data-bind="fp_code"]').forEach(function(i){ var b=i.closest('.f-box'), c=b&&b.querySelector('.b191-ico'); if(c) c.innerHTML=B191IC.code; });
@@ -1753,6 +1768,7 @@ function submit(){
   S.loading=true; render();
   setTimeout(function(){
     S.loading=false;
+    if(S.tab==='signup'&&CFG.template==='beta191'&&S.suStep===1&&(S.bs||1)===1){ S.bs=2; S.err={}; render(); var f2=app.querySelector('[data-bind="su_pwd"],.pin-input'); if(f2) f2.focus(); return; }
     if(CFG.captcha==='v3'&&CFG.v3Result==='low'&&capPage()&&!S.v3Need[S.tab]){ S.v3Need[S.tab]=true; render(); var fc=app.querySelector('[data-bind^="cap_"],[data-act="robot"]'); if(fc) fc.focus(); return; }
     if(S.tab==='login'&&TWO&&S.lStep===1){ S.lStep=2; render(); var pf=app.querySelector('[data-bind="pwd"],.pin-input'); if(pf) pf.focus(); return; }
     if(S.tab==='signup'&&OTP&&!S.otp){ S.otp=1; startTimer(); toast('success','Code sent to '+dial()+' '+S.su_phone+'.'); render(); var sf=app.querySelector('[data-bind="su_sms"]'); if(sf) sf.focus(); return; }
@@ -1793,6 +1809,7 @@ app.addEventListener('click',function(e){
   else if(a==='cc'){S.ccOpen=S.ccOpen===v?null:v; S.tipOpen=null; focusSel='.cc-search';}
   else if(a==='curPick'){S.su_cur=v; S.ccOpen=null; focusSel='[data-act="cc"][data-v="su_cur"]';}
   else if(a==='bankPick'){S.su_bank=v; S.ccOpen=null; delete S.err.su_bank; focusSel='[data-bind="su_acc"]';}
+  else if(a==='suBack'&&CFG.template==='beta191'&&S.suStep===1&&S.bs===2){S.bs=1;S.err={};}
   else if(a==='suBack'){S.suStep=Math.max(1,S.suStep-(BSAME&&S.suStep===3?2:1));S.err={};}
   else if(a==='lBack'){S.lStep=1;S.err={};}
   else if(a==='otpBack'){S.otp=0;S.err={};}
