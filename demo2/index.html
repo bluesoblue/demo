@@ -882,6 +882,23 @@ body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 html body.tpl-jolibet .split>.auth{margin-top:0;margin-bottom:0;align-self:stretch}
 html body.tpl-jolibet:not(.show-side) .split{justify-content:center}
 html body.tpl-jolibet:not(.show-side) .split>.auth{margin-left:auto;margin-right:auto}
+/* NEX191 login step 2 (live: phone field + 6 PIN boxes) */
+html body.tpl-nex191 .nx-lbl{margin-top:4px;font-size:16px;font-weight:500;line-height:24px}
+html body.tpl-nex191 .nx-lbl+.acc-sum{position:relative;height:50px;margin-top:8px;padding:0 16px;background:#4A4A4A;border-color:#4A4A4A;border-radius:6px;font-size:15px}
+html body.tpl-nex191 .nx-lbl+.acc-sum .acc-v{font-weight:400}
+html body.tpl-nex191 .nx-lbl+.acc-sum .acc-ico{color:#FFFFFF}
+html body.tpl-nex191 .nx-lbl+.acc-sum button{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0}
+html body.tpl-nex191 .pin-label{margin-top:24px;font-size:16px;font-weight:500}
+html body.tpl-nex191 .pin-label .req{display:none}
+html body.tpl-nex191 .pin-wrap.full .pin-boxes{flex:none;display:flex;justify-content:center;gap:10px}
+html body.tpl-nex191 .pin-wrap.full .pin-box{width:50px;height:50px;background:transparent;border:1px solid #5A5A5A;border-radius:4px;font-size:18px}
+html body.tpl-nex191 .pin-wrap.full .pin-box.active{border-color:#B89A62}
+html body.tpl-nex191 .nx-row{margin-top:14px}
+html body.tpl-nex191 .nx-row .plain-btn{font-size:13px}
+html body.tpl-nex191.light .nx-lbl+.acc-sum{background:#EDEDED;border-color:#E2E2E2}
+html body.tpl-nex191.light .nx-lbl+.acc-sum .acc-ico{color:#1A1A1A}
+html body.tpl-nex191.light .pin-wrap.full .pin-box{border-color:#C9C9C9}
+@media (max-width:420px){html body.tpl-nex191 .pin-wrap.full .pin-boxes{gap:8px}html body.tpl-nex191 .pin-wrap.full .pin-box{width:44px;height:48px}}
 /* BETA191 (Figma 109_BETA191 Login / Sign Up) */
 body.tpl-beta191{--font:"Montserrat",-apple-system,"Helvetica Neue",Arial,sans-serif;--grad:#FFDD00;--green:#FFDD00;--lime:#FFDD00;--field-focus:#FFDD00;--sel:rgba(255,221,0,.14)}
 body.tpl-beta191:not(.light){--bg-desktop:#121212;--bg-mobile:#121212;--field-bg:#2A2931;--field-border:#2A2931;--pill-bg:#2A2931;--popover:#2A2931;--raised:#222121;--divider:#2F2F2F;--placeholder:#8E8C96}
@@ -1392,6 +1409,16 @@ function twoLoginHTML(){
     h+=socialHTML('bottom');
     return h;
   }
+  if(CFG.template==='nex191'){
+    var mm=CFG.accountSwitch==='inline'?S.accMode:S.method;
+    h+='<div class="nx-lbl">'+(mm==='mobile'?'Phone Number':mm==='email'?'Email':'Username')+'</div>'+accSum();
+    h+=authToggle();
+    h+=S.auth==='password'?'<div class="mt16">'+field({kind:'password',label:'Enter your Login Password',ph:'Password *',phOut:'Enter your password',bind:'pwd'})+'</div>':pinHTML('pin','Enter your Login PIN');
+    h+=capHTML('login');
+    h+=cta('Next','Logging in…','login')+v3Note();
+    h+='<div class="row nx-row">'+checkBtn('remember',S.remember,TX.remember)+'<button type="button" class="plain-btn" data-act="goForgot">Forgot Password</button></div>';
+    return h;
+  }
   h+=accSum();
   h+=authToggle();
   h+=S.auth==='password'?'<div class="mt16">'+field({kind:'password',label:'Password',ph:'Password *',phOut:'Enter your password',bind:'pwd'})+'</div>':pinHTML('pin','PIN');
@@ -1678,7 +1705,7 @@ function paintPin(){
     var v=S[g.dataset.pin]||'', inp=g.querySelector('.pin-input'), ai=document.activeElement===inp?Math.min(v.length,5):-1;
     g.querySelectorAll('.pin-box,.pin-slot').forEach(function(el){
       var i=+el.dataset.i, c=v[i]||'';
-      el.textContent=c?(S.show?c:'•'):'';
+      el.textContent=c?((S.show||(CFG.template==='nex191'&&!CFG.pinEye))?c:'•'):'';
       el.classList.toggle('active',i===ai); el.classList.toggle('filled',!!c);
     });
     var pl=g.querySelector('.pin-plain');
@@ -2003,7 +2030,7 @@ render();
   ];
   var TPL={ibs:{},ew8:{confirmStep:'skip',accountSwitch:'underline',labelOutside:'true',showIcon:'false',btnCase:'upper',phoneIcon:'flag',codeDropdown:'true'},'gojudi':{resultStyle:'asian',accTypes:'u,m',accountSwitch:'underline',topTabs:'false',social:'text',socialPos:'bottom',socialCount:'3',smsCode:'true',phoneLayout:'inline',phoneIcon:'flag',codeDropdown:'true',country:'TH',showAuthToggle:'false',pinEye:'true',tabBadge:'false'},
     speedau:{theme:'light',pinEye:'true',layout:'page',topTabs:'false',tabBadge:'true',accTypes:'m',suFields:'m',suFlow:'otp',fieldShape:'round',country:'AU',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',banner:'true',bannerPos:'bottom',btnCase:'normal'},
-    nex191:{resultStyle:'asian',pinEye:'true',layout:'page',topTabs:'false',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
+    nex191:{resultStyle:'asian',pinEye:'false',layout:'page',topTabs:'false',tabBadge:'true',accTypes:'m',suFields:'m',loginFlow:'two',defaultAuth:'pin',pinStyle:'boxes',labelOutside:'true',lang:'true',country:'TH',phoneLayout:'inline',showAuthToggle:'false',curShow:'false',btnIcon:'true',btnCase:'upper'},
     uq3:{showTip:'false',bankStep:'off',resultStyle:'asian',theme:'light',pinEye:'true',layout:'hero',topTabs:'false',tabBadge:'false',accTypes:'u,m,e',accountSwitch:'underline',suFields:'m',fieldShape:'round',country:'TH',showAuthToggle:'false',curShow:'false'},
     mt88:{showTip:'false',pwdPos:'user',suMethod:'tabs',bankStep:'off',resultStyle:'asian',pinEye:'true',layout:'modal',topTabs:'none',accTypes:'u,m',accountSwitch:'pill',suFields:'u,m',smsCode:'true',social:'icon',socialCount:'1',country:'MY',phoneLayout:'inline',phoneIcon:'flag',showAuthToggle:'false',curShow:'false'},
     rui66:{pinEye:'true',layout:'card',topTabs:'false',tabBadge:'false',accTypes:'m',suFields:'m',labelOutside:'true',showIcon:'false',bankStep:'same',confirmStep:'skip',lang:'true',country:'TH',showAuthToggle:'false',curShow:'false'},
