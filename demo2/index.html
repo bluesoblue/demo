@@ -882,7 +882,7 @@ body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 html body.tpl-jolibet .split>.auth{margin-top:0;margin-bottom:0;align-self:stretch}
 html body.tpl-jolibet:not(.show-side) .split{justify-content:center}
 html body.tpl-jolibet:not(.show-side) .split>.auth{margin-left:auto;margin-right:auto}
-/* Site references: toasts are a white system-style alert (Jolibet live), same in light and dark */
+/* All templates: toasts are a white system-style alert (Jolibet live), same in light and dark */
 .ios-al-bg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45)}
 .ios-al{width:100%;max-width:348px;background:#FFFFFF;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.35)}
 .ios-al-m{margin:0;padding:48px 24px 44px;color:#000000;font:700 17px/24px var(--font);letter-spacing:0;text-transform:none}
@@ -1721,7 +1721,7 @@ function validate(){
 /* ---------- toast ---------- */
 var ALERT_TPL=['speedau','nex191','uq3','mt88','rui66','jolibet','beta191'];
 function toast(type,msg){
-  if(ALERT_TPL.indexOf(CFG.template)>=0){
+  if(true){
     var old=document.querySelector('.ios-al-bg'); if(old) old.remove();
     var back=document.activeElement, bg=document.createElement('div'); bg.className='ios-al-bg';
     bg.innerHTML='<div class="ios-al '+type+'" role="alertdialog" aria-modal="true" aria-labelledby="iosAlM"><p id="iosAlM" class="ios-al-m">'+msg+'</p><button type="button" class="ios-al-ok">Okay</button></div>';
