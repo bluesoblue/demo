@@ -882,6 +882,24 @@ body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 html body.tpl-jolibet .split>.auth{margin-top:0;margin-bottom:0;align-self:stretch}
 html body.tpl-jolibet:not(.show-side) .split{justify-content:center}
 html body.tpl-jolibet:not(.show-side) .split>.auth{margin-left:auto;margin-right:auto}
+/* Jolibet: full name sheet after credentials pop-up */
+.jb-nm-bg .jb-nm{max-width:440px;padding:24px 16px 32px;background:#1E1E1E;border:0;border-radius:0;text-align:center}
+.jb-nm-t{margin:0;font-size:16px;font-weight:500;color:#FFFFFF;line-height:24px}
+.jb-nm-s{margin:20px 0 0;font-size:13px;color:#FFFFFF;line-height:18px}
+.jb-nm-in{display:block;width:100%;height:37px;margin-top:20px;padding:0 13px;background:#141414;border:1px solid #141414;border-radius:0;color:#FFFFFF;font:400 14px var(--font);outline:0}
+.jb-nm-in::placeholder{color:#8C8C8C}
+.jb-nm-bg .jb-nm .jb-nm-in:focus,.jb-nm-bg .jb-nm .jb-nm-in:focus-visible{border-color:#F9BB22;outline:0;box-shadow:none}
+.jb-nm-in.bad{border-color:#FF4D4F}
+.jb-nm-er{margin-top:6px;text-align:left;font-size:12px;color:#FF6B6B}
+.jb-nm-btns{display:flex;gap:16px;margin-top:24px}
+.jb-nm-btns button{flex:1;height:50px;border:0;border-radius:0;font:500 15px var(--font);text-transform:uppercase;cursor:pointer}
+.jb-nm-c{background:#4A4A4A;color:#FFFFFF}
+.jb-nm-ok{background:#F9BB22;color:#000000}
+body.light .jb-nm-bg .jb-nm{background:#FFFFFF}
+body.light .jb-nm-t,body.light .jb-nm-s{color:#1A1A1A}
+body.light .jb-nm-in{background:#F2F2F2;border-color:#E2E2E2;color:#1A1A1A}
+body.light .jb-nm-c{background:#E2E2E2;color:#1A1A1A}
+@media (max-width:767px){.jb-nm-bg{align-items:flex-end;padding:0}.jb-nm-bg .jb-nm{max-width:none}}
 /* Jolibet resend countdown (all widths) */
 html body.tpl-jolibet .f-btn:disabled{background:transparent;border:1px solid rgba(245,192,42,.55);color:#F5C02A;opacity:1}
 html body.tpl-jolibet.light .f-btn:disabled{background:transparent;border-color:rgba(138,100,0,.5);color:#8A6400}
@@ -1455,6 +1473,7 @@ function signupHTML(){
   if(st===2) return bankHTML();
   if(st===3) return EU?confirmHTML():suBehind()+confirmModal();
   if(st===4&&CFG.template==='beta191') return b191Done();
+  if(st===4&&CFG.template==='jolibet'&&!EU&&S.jbName) return suBehind()+jbNameModal();
   if(st===4) return EU?euDone():suBehind()+doneModal();
   if(OTP) return otpHTML();
   var h=head(TX.suTitle);
@@ -1555,6 +1574,13 @@ function b191Done(){
   return '<div class="modal-bg b191-bg"><div class="modal b191-done" role="dialog" aria-modal="true" aria-label="Sign up successful"><button type="button" class="b191-x" data-act="suDone" aria-label="Close"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E8C96" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+
     '<span class="ph-img b191-ill">Success illustration</span><p class="b191-dt">Successfully applied for membership!<br>The system is taking you to the homepage</p></div></div>';
 }
+function jbNameModal(){
+  var er=S.err.su_full;
+  return '<div class="modal-bg jb-nm-bg"><div class="modal jb-nm" role="dialog" aria-modal="true" aria-labelledby="jbnt"><h2 id="jbnt" class="jb-nm-t">Enter your full name</h2><p class="jb-nm-s">Please enter your real name before proceeding.</p>'+
+    '<input class="jb-nm-in'+(er?' bad':'')+'" data-bind="su_full" type="text" placeholder="Full Name" aria-label="Full Name" autocomplete="name" value="'+esc(S.su_full||'')+'"'+(er?' aria-invalid="true"':'')+'>'+
+    (er?'<div class="jb-nm-er" role="alert">'+er+'</div>':'')+
+    '<div class="jb-nm-btns"><button type="button" class="jb-nm-c" data-act="jbNameCancel">Cancel</button><button type="button" class="jb-nm-ok" data-act="jbNameSubmit">Submit</button></div></div></div>';
+}
 function doneModal(){
   var secret=S.auth==='pin'?S.su_pin:S.su_pwd, secretLabel=S.auth==='pin'?'PIN':'Password';
   return '<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dtitle"><h2 id="dtitle" class="modal-title">Successfully Signed Up!</h2>'+
@@ -1562,7 +1588,7 @@ function doneModal(){
     '<div class="creds">'+[[suId()[0],suId()[1]],[secretLabel,secret]].map(function(r){
       return '<div class="cred"><span class="cred-k">'+r[0]+':</span><span class="cred-v">'+esc(r[1]||'—')+'</span><button type="button" class="icon-btn" data-act="copy" data-v="'+esc(r[1]||'')+'" aria-label="Copy '+r[0]+'">'+COPY+'</button></div>';
     }).join('')+'</div>'+
-    '<div class="modal-one"><button type="button" class="btn-primary ready" data-act="suDone">'+bi('check')+'<span>Confirm</span></button></div></div></div>';
+    '<div class="modal-one"><button type="button" class="btn-primary ready" data-act="'+(CFG.template==='jolibet'?'jbName':'suDone')+'">'+bi('check')+'<span>Confirm</span></button></div></div></div>';
 }
 function maskName(){var b=bankBy(S.su_bank);return b?b[1]:'—';}
 function confirmHTML(){
@@ -1764,6 +1790,7 @@ function jbDesk(){
   app.insertAdjacentHTML('beforeend','<div class="jb-cs">Any issues? Please contact our <a href="#" onclick="return false">customer service</a></div>');
 }
 function render(){
+  if(S.tab!=='signup'||S.suStep!==4) S.jbName=false;
   app.classList.toggle('btn-upper',CFG.btnCase==='upper');
   app.dataset.tab=S.tab;
   var body=S.tab==='login'?loginHTML():S.tab==='forgot'?forgotHTML():signupHTML();
@@ -1852,6 +1879,9 @@ app.addEventListener('click',function(e){
   else if(a==='suBack'){S.suStep=Math.max(1,S.suStep-(BSAME&&S.suStep===3?2:1));S.err={};}
   else if(a==='lBack'){S.lStep=1;S.err={};}
   else if(a==='otpBack'){S.otp=0;S.err={};}
+  else if(a==='jbName'){S.jbName=true;S.err={};focusSel='.jb-nm-in';}
+  else if(a==='jbNameCancel'){S.jbName=false;S.err={};}
+  else if(a==='jbNameSubmit'){ if(!(S.su_full||'').trim()){S.err={su_full:'Please enter your full name.'};focusSel='.jb-nm-in';} else {S.jbName=false;S.su_full='';var sid=suId();S.tab='login';S.suStep=1;S.method=ACC.indexOf(sid[2])>=0?sid[2]:ACC[0];S.accMode=S.method;S.id=sid[2]==='username'?S.su_user:sid[2]==='mobile'?S.su_phone:S.su_email;S.err={};toast('success','Registration Successful.');} }
   else if(a==='suDone'){var sid=suId();S.tab='login';S.suStep=1;S.method=ACC.indexOf(sid[2])>=0?sid[2]:ACC[0];S.accMode=S.method;S.id=sid[2]==='username'?S.su_user:sid[2]==='mobile'?S.su_phone:S.su_email;S.err={};toast('success','Welcome! You can now log in.');}
   else if(a==='copy'){ try{navigator.clipboard.writeText(v);}catch(x){} toast('success','Copied to clipboard'); return; }
   else if(a==='ccPick'){S.country=v; S.ccOpen=null; focusSel='[data-f] input[type="tel"]';}
