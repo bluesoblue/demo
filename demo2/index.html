@@ -961,8 +961,8 @@ html body.tpl-beta191.light .row .plain-btn,html body.tpl-beta191.light .foot .l
 html body.tpl-beta191.light .soc-ico{background:#FFFFFF;border-color:#E2E2E8}
 html body.tpl-beta191.light .soc-div{color:#1A1A1A}
 @media (max-width:767px){html body.tpl-beta191 .f-box{height:48px}html body.tpl-beta191 .btn-primary{height:48px;font-size:16px}.b191-hero{height:120px;padding:0 20px;gap:12px}.b191-hero>b{font-size:24px}.b191-mascot{width:120px;right:12px}.b191-logo{width:140px;height:34px}}
-/* Jolibet desktop login / forgot (joliph5.com/tl-ph/login) */
-@media (min-width:768px){
+/* Jolibet desktop login + forgot at all widths (joliph5.com/tl-ph/login) */
+@media all{
 html body.tpl-jolibet .auth.jb-d>.title{text-transform:uppercase;font-size:18px;font-weight:700;padding:16px 0 0;text-align:center}
 html body.tpl-jolibet .auth.jb-d .ul-tab:not(.on){border-bottom-color:transparent;color:#FFFFFF}
 html body.tpl-jolibet .auth.jb-d .ul-tab.on{color:#F9BB22;border-bottom-color:#F9BB22}
@@ -982,6 +982,7 @@ html body.tpl-jolibet .jb-fg{text-align:center;margin:16px 0}
 html body.tpl-jolibet .jb-fg button{background:none;border:0;padding:0;font:inherit;font-size:12px;color:#F9BB22;text-decoration:underline;cursor:pointer}
 html body.tpl-jolibet .jb-cs{text-align:center;font-size:14px;color:#FFFFFF;margin:12px 0 40px}
 html body.tpl-jolibet .jb-cs a{color:#FFC04A;text-decoration:none}
+@media (max-width:767px){html body.tpl-jolibet .jb-card{padding:16px}}
 html body.tpl-jolibet.light .jb-card{background:#F2F2F2;border-color:#E6E6E6}
 html body.tpl-jolibet.light .jb-card .f-box{background:#FFFFFF;border-color:#DDDDDD}
 html body.tpl-jolibet.light .auth.jb-d .ul-tab:not(.on){color:#1A1A1A}
@@ -1594,7 +1595,7 @@ function forgotHTML(){
     h+=methodsAny();
     h+='<div class="mt12">'+accountField('fp_id')+'</div>';
     h+=capHTML('forgot');
-    h+=back+cta('Next','Sending code…')+v3Note();
+    h+=(CFG.template==='jolibet'?'<div class="foot small"><span>Already have an account?</span><button type="button" class="link" data-act="goLogin">Login Now</button></div>'+cta('Get OTP','Sending code…'):back+cta('Next','Sending code…'))+v3Note();
     h+=langHTML();
   } else if(st===2){
     h+='<p class="sub">Enter the verification code sent to your '+via()+', then set a new '+(S.auth==='pin'?'6-digit PIN':'password')+'.</p>';
@@ -1758,6 +1759,7 @@ function jbDesk(){
   cta.insertAdjacentHTML('beforebegin','<hr class="jb-hr">');
   var ft=app.querySelector(':scope>.foot');
   if(S.tab==='forgot'&&ft) cta.insertAdjacentElement('afterend',ft);
+  if(S.tab==='forgot'&&S.fpStep===1) app.querySelectorAll('.jb-card input[placeholder]').forEach(function(i){ var p=i.placeholder; if(/^Enter your /i.test(p)) i.placeholder=p.replace(/\b[a-z]/g,function(c){return c.toUpperCase();}); });
   if(S.tab==='login'){ var last=app.querySelector(':scope>.soc')||ft||cta; last.insertAdjacentHTML('afterend','<div class="jb-fg"><button type="button" data-act="goForgot">'+TX.forgot+'</button></div>'); }
   app.insertAdjacentHTML('beforeend','<div class="jb-cs">Any issues? Please contact our <a href="#" onclick="return false">customer service</a></div>');
 }
@@ -1775,7 +1777,7 @@ function render(){
   document.body.classList.remove('b191-fp','b191-dn');
   if(CFG.template==='beta191') b191();
   window.__jbW=innerWidth>=768;
-  if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep<3))) jbDesk();
+  if(CFG.template==='jolibet'&&((S.tab==='login'&&innerWidth>=768)||(S.tab==='forgot'&&S.fpStep<3))) jbDesk();
   if(TX.phMap) app.querySelectorAll('input[placeholder]').forEach(function(i){ var m=TX.phMap[i.placeholder]; if(m) i.placeholder=(m==='Password'&&S.tab==='signup')?'Create password':m; });
   if(TX.cleanPh) app.querySelectorAll('input[placeholder]').forEach(function(i){ var p=i.placeholder.replace(/^Please Enter /,'').replace(/ \*$/,''); if(p==='Mobile No') p=CFG.template==='uq3'?'Phone Number':'Mobile Number'; if(p==='Confirm Password') p='Confirm password'; if(p==='SMS') p='SMS'; i.placeholder=p; });
   paintPin(); app.querySelectorAll('[data-rules]').forEach(function(r){ paintRules(r.dataset.rules); });
