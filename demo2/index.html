@@ -882,6 +882,13 @@ body.tpl-jolibet [data-f="su_pwd"] [data-act="eye"]{display:none}
 html body.tpl-jolibet .split>.auth{margin-top:0;margin-bottom:0;align-self:stretch}
 html body.tpl-jolibet:not(.show-side) .split{justify-content:center}
 html body.tpl-jolibet:not(.show-side) .split>.auth{margin-left:auto;margin-right:auto}
+/* Site references: toasts are a white system-style alert (Jolibet live), same in light and dark */
+.ios-al-bg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.45)}
+.ios-al{width:100%;max-width:348px;background:#FFFFFF;border-radius:12px;overflow:hidden;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+.ios-al-m{margin:0;padding:48px 24px 44px;color:#000000;font:700 17px/24px var(--font);letter-spacing:0;text-transform:none}
+.ios-al-ok{display:block;width:100%;height:60px;margin:0;padding:0;background:#FFFFFF;border:0;border-top:1px solid #DCDCDC;border-radius:0;color:#1A73E8;font:700 17px var(--font);text-transform:uppercase;letter-spacing:0;cursor:pointer}
+.ios-al-ok:hover{background:#F5F5F5}
+.ios-al-ok:focus,.ios-al-ok:focus-visible{outline:none}
 /* Jolibet: full name sheet after credentials pop-up */
 .jb-nm-bg .jb-nm{max-width:440px;padding:24px 16px 32px;background:#1E1E1E;border:0;border-radius:0;text-align:center}
 .jb-nm-t{margin:0;font-size:16px;font-weight:500;color:#FFFFFF;line-height:24px}
@@ -1712,7 +1719,17 @@ function validate(){
 }
 
 /* ---------- toast ---------- */
+var ALERT_TPL=['speedau','nex191','uq3','mt88','rui66','jolibet','beta191'];
 function toast(type,msg){
+  if(ALERT_TPL.indexOf(CFG.template)>=0){
+    var old=document.querySelector('.ios-al-bg'); if(old) old.remove();
+    var back=document.activeElement, bg=document.createElement('div'); bg.className='ios-al-bg';
+    bg.innerHTML='<div class="ios-al '+type+'" role="alertdialog" aria-modal="true" aria-labelledby="iosAlM"><p id="iosAlM" class="ios-al-m">'+msg+'</p><button type="button" class="ios-al-ok">Okay</button></div>';
+    var close=function(){ bg.remove(); document.removeEventListener('keydown',kd); if(back&&back.focus&&document.contains(back)) back.focus(); };
+    var kd=function(e){ if(e.key==='Escape'||e.key==='Enter'){ e.preventDefault(); close(); } };
+    bg.querySelector('button').onclick=close; document.addEventListener('keydown',kd);
+    document.body.appendChild(bg); bg.querySelector('button').focus(); return;
+  }
   var box=document.getElementById('toasts'), t=document.createElement('div');
   t.className='toast '+type; t.setAttribute('role',type==='error'?'alert':'status');
   t.innerHTML='<span class="t-ico">'+(type==='error'?BADI:OKI)+'</span><span>'+msg+'</span><button type="button" aria-label="Dismiss">×</button>';
