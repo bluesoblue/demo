@@ -1741,6 +1741,7 @@ function render(){
   var h1=document.querySelector('.hero-t1'); if(h1){ h1.textContent=S.tab==='login'?'LOG IN':S.tab==='forgot'?'RESET':'SIGN UP'; document.querySelector('.hero-t2').innerHTML=S.tab==='login'?'LOGIN<br>ACCOUNT':S.tab==='forgot'?'FORGOT<br>PASSWORD':'REGISTER<br>ACCOUNT'; }
   if(SIDE){ var st=document.querySelector('.sp-top'), sb=document.querySelector('.sp-bot'); if(st){ st.innerHTML=bannerBox(); sb.innerHTML=bannerBox('bottom'); } }
   if(CFG.template==='jolibet'&&S.tab==='signup'&&S.suStep<4&&!app.querySelector('.lic-foot')) app.insertAdjacentHTML('beforeend','<div class="lic-foot"><span class="sp-badge ph-ico">Badge</span><span><b>Regulated &amp; Licensed</b><br>by the Government of Curacao</span></div>');
+  app.classList.remove('jb-d');
   if(CFG.template==='beta191') b191();
   window.__jbW=innerWidth>=768;
   if(CFG.template==='jolibet'&&innerWidth>=768&&((S.tab==='login')||(S.tab==='forgot'&&S.fpStep<3))) jbDesk();
