@@ -223,6 +223,7 @@ input:focus{outline:none}
 
 /* password / PIN toggle */
 .toggle{align-self:flex-start;display:flex;gap:2px;margin-top:16px;padding:2px;border:1px solid var(--toggle-border);border-radius:99px}
+.toggle.pos-right{align-self:flex-end}
 .toggle-btn{height:26px;padding:0 12px;border:0;border-radius:99px;background:transparent;color:var(--muted-2);font-size:12px;line-height:26px;cursor:pointer}
 .toggle-btn.on{background:var(--green);color:var(--ink)}
 
@@ -1073,7 +1074,7 @@ html body.tpl-jolibet.light .jb-cs a{color:#8A6400}
 <form class="auth" id="app" novalidate></form>
 </div></div>
 <script>
-var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',capResult:'pass',v3Result:'pass',v3Fallback:'image',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false,sidePanel:'off',termsStyle:'check',layout:'page',tabBadge:true,fieldShape:'rect',loginFlow:'one',suFlow:'form',bankStep:'step',lStep:1}, /*CFG*/{});
+var CFG = Object.assign({page:'login',topTabs:false,accountSwitch:'pill',showIcon:true,labelOutside:false,codeDropdown:false,phoneLayout:'split',defaultAuth:'password',pinStyle:'boxes',showAuthToggle:true,authTogglePos:'left',pinEye:true,showTip:true,phoneIcon:'mobile',country:'KH',fpStep:1,suStep:1,showErrors:false,demoResult:'error',walk:false,btnIcon:false,btnCase:'normal',curFlag:true,curShow:true,focus:'',theme:'dark',template:'ibs',banner:false,bannerPos:'top',captcha:'off',capResult:'pass',v3Result:'pass',v3Fallback:'image',bannerBottom:false,social:'off',socialPos:'bottom',socialCount:'3',lang:false,smsCode:false,sidePanel:'off',termsStyle:'check',layout:'page',tabBadge:true,fieldShape:'rect',loginFlow:'one',suFlow:'form',bankStep:'step',lStep:1}, /*CFG*/{});
 var FLAGS={
   KH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#032EA1"/><rect y="5" width="20" height="10" fill="#E00025"/><path d="M5 13.4h10v-1.1H5zM6 12.3h8v-1.4H6zM9.2 10.9V7.6l.8-1.6.8 1.6v3.3zM7 10.9V8.8l.6-1 .6 1v2.1zM11.8 10.9V8.8l.6-1 .6 1v2.1z" fill="#FFFFFF"/></svg>',
   TH:'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><rect width="20" height="20" fill="#A51931"/><rect y="3.33" width="20" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="20" height="6.66" fill="#2D2A4A"/></svg>',
@@ -1405,7 +1406,7 @@ function capErr(t){
   return null;
 }
 function authToggle(){
-  return CFG.showAuthToggle?'<div class="toggle" role="tablist" aria-label="Password or PIN"><button type="button" role="tab" class="toggle-btn'+(S.auth==='password'?' on':'')+'" aria-selected="'+(S.auth==='password')+'" data-act="auth" data-v="password">Password</button><button type="button" role="tab" class="toggle-btn'+(S.auth==='pin'?' on':'')+'" aria-selected="'+(S.auth==='pin')+'" data-act="auth" data-v="pin">PIN</button></div>':'';
+  return CFG.showAuthToggle?'<div class="toggle'+(CFG.authTogglePos==='right'?' pos-right':'')+'" role="tablist" aria-label="Password or PIN"><button type="button" role="tab" class="toggle-btn'+(S.auth==='password'?' on':'')+'" aria-selected="'+(S.auth==='password')+'" data-act="auth" data-v="password">Password</button><button type="button" role="tab" class="toggle-btn'+(S.auth==='pin'?' on':'')+'" aria-selected="'+(S.auth==='pin')+'" data-act="auth" data-v="pin">PIN</button></div>':'';
 }
 function checkBtn(act,on,text,cls){
   return '<button type="button" class="check-btn'+(cls||'')+'" role="checkbox" aria-checked="'+on+'" data-act="'+act+'"'+aria(act)+'><span class="check'+(on?' on':'')+'">'+(on?CHECK:'')+'</span><span>'+text+'</span></button>';
@@ -1973,7 +1974,7 @@ app.addEventListener('submit',function(e){e.preventDefault();submit();});
   if(FOCUS==='demoResult') S.tab='login';
   if((FOCUS==='suFlow'||FOCUS==='bankStep')&&S.tab==='signup'&&OTP) S.otp=FOCUS==='bankStep'?1:0;
   if(FOCUS==='showTip'&&S.tab==='login'&&TWO) S.lStep=2;
-  if(pinKeys.concat(['pwdStyle','defaultAuth','showAuthToggle']).indexOf(FOCUS)>=0&&S.tab==='login'&&TWO) S.lStep=2;
+  if(pinKeys.concat(['pwdStyle','defaultAuth','showAuthToggle','authTogglePos']).indexOf(FOCUS)>=0&&S.tab==='login'&&TWO) S.lStep=2;
 })();
 if(CFG.walk){
   S.id=sampleId(); S.pwd='abc123'; S.pin='123456';
@@ -1993,7 +1994,7 @@ render();
 (function(){
   if(!FOCUS) return;
   var PW=['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]','[data-pin]'];
-  var map={pinStyle:['[data-pin]'],pinEye:['.pin-eye','[data-pin]'],showAuthToggle:['.toggle'].concat(PW),defaultAuth:['.toggle'].concat(PW),
+  var map={pinStyle:['[data-pin]'],pinEye:['.pin-eye','[data-pin]'],showAuthToggle:['.toggle'].concat(PW),authTogglePos:['.toggle'],defaultAuth:['.toggle'].concat(PW),
     phoneLayout:['.f-split','.f-code'],phoneIcon:['.f-codebox .is-flag','.f-box .f-ico.is-flag + .f-code','.f-codebox','.f-code'],codeDropdown:['.f-codebox[data-act="cc"]','.f-code[data-act="cc"]','.f-codebox','.f-code'],country:['.f-codebox','.f-code'],
     showIcon:['.f:not([data-f="su_cur"])'],labelOutside:['.f:not([data-f="su_cur"])'],showTip:['.tip-btn'].concat(PW),topTabs:['.seg-2','.ul-tabs','.title'],accountSwitch:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]'],accTypes:['.seg-3','.ul-tabs','.switch-link','[data-f="id"]','[data-f="fp_id"]'],suFields:['.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],suMethod:['.seg-3','.ul-tabs','.switch-link','[data-act="accSwitch"]','[data-f="su_user"]'],
     captcha:['[data-f^="cap_"]','[data-f^="rb_"]','#cta'],capResult:['[data-f^="rb_"]'],v3Result:['.v3-note','#cta'],v3Fallback:['.v3-ask','.v3-note'],btnIcon:['#cta','.btn-primary'],btnCase:['#cta','.btn-primary'],curFlag:['[data-v="su_cur"]'],curShow:['[data-f="su_cur"]','.seg-3','.ul-tabs','.switch-link','[data-f="su_user"]','[data-f="su_phone"]','[data-f="su_email"]'],phoneStyle:['.f-split','[data-slots][data-n="10"]','.f-code'],pwdStyle:['[data-f="pwd"]','[data-f="su_pwd"]','[data-f="fp_pwd"]'],
@@ -2063,6 +2064,7 @@ render();
       ['lang','Language','Picker under the main button',[['false','Off'],['true','On']],'false']]],
     ['Password / PIN',[
       ['showAuthToggle','Password/PIN switch','Let users choose between the two',[['true','Show'],['false','Hide']],'true'],
+      ['authTogglePos','Switch position','Left or right side of the form',[['left','Left'],['right','Right']],'left'],
       ['defaultAuth','Selected first','',[['password','Password'],['pin','PIN']],'password'],
       ['pwdStyle','Password input','Field, or underline slots',[['field','Field'],['underline','Underline']],'field'],
       ['pinStyle','PIN input','',[['boxes','6 boxes'],['underline','Underline'],['plain','Field']],'boxes'],
@@ -2139,6 +2141,7 @@ render();
     codeDropdown:{'true':'Switched to Mobile — tap the code to open the list','false':'Country picker off'},
     country:{KH:'Switched to Mobile — Cambodia +855',TH:'Switched to Mobile — Thailand +66'},
     showTip:{'true':'(!) shown next to the password','false':'(!) removed'},
+    authTogglePos:{left:'Password / PIN switch on the left',right:'Password / PIN switch on the right'},
     showAuthToggle:{'true':'Password / PIN switch shown','false':'Switch hidden — users only get the “Selected first” option'},
     defaultAuth:{password:'Showing Password',pin:'Showing PIN'},
     phoneStyle:{field:'Switched to Mobile — normal field',underline:'Switched to Mobile — one underline per digit'},
@@ -2177,7 +2180,7 @@ render();
   function matchQ(o,g){ if(!FINDQ) return true; var t=(g+' '+o[1]+' '+o[2]+' '+o[3].map(function(c){return c[1];}).join(' ')).toLowerCase(); return FINDQ.toLowerCase().split(/\s+/).every(function(w){return t.indexOf(w)>=0;}); }
   function mark(t){ if(!FINDQ) return t; var i=t.toLowerCase().indexOf(FINDQ.toLowerCase()); return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+FINDQ.length)+'</mark>'+t.slice(i+FINDQ.length); }
 
-  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos'||o[0]==='layout')&&V.template==='gojudi') return false; if(o[0]==='bannerPos'&&V.layout==='hero') return false; if(o[0]==='tabBadge'&&!(V.topTabs==='true'||V.topTabs==='underline')) return false; if(o[0]==='smsCode'&&V.suFlow==='otp') return false; if(o[0]==='suMethod'&&V.suFlow==='otp') return false; if(o[0]==='suFields'&&V.suFlow==='otp') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='capResult'&&!(V.captcha==='robot'||(V.captcha==='v3'&&V.v3Fallback==='robot'))) return false; if((o[0]==='v3Result'||o[0]==='v3Fallback')&&V.captcha!=='v3') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true'&&V.phoneLayout!=='split') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
+  function applies(o){ if(o[0]==='accountSwitch'){ if(V.page==='signup') return V.suMethod==='tabs'&&V.suFields.split(',').length>1; if(V.accTypes.split(',').length<2) return false; } if(o[0]==='suMethod'&&V.suFields.split(',').length<2) return false; if((o[0]==='socialPos'||o[0]==='socialCount')&&V.social==='off') return false; if(o[0]==='pinEye'&&V.pinStyle!=='boxes') return false; if(o[0]==='authTogglePos'&&V.showAuthToggle!=='true') return false; if(o[0]==='curFlag'&&V.curShow==='false') return false; if((o[0]==='banner'||o[0]==='bannerPos'||o[0]==='layout')&&V.template==='gojudi') return false; if(o[0]==='bannerPos'&&V.layout==='hero') return false; if(o[0]==='tabBadge'&&!(V.topTabs==='true'||V.topTabs==='underline')) return false; if(o[0]==='smsCode'&&V.suFlow==='otp') return false; if(o[0]==='suMethod'&&V.suFlow==='otp') return false; if(o[0]==='suFields'&&V.suFlow==='otp') return false; if(o[0]==='bannerBottom'&&V.template!=='gojudi') return false; if(o[0]==='bannerPos'&&V.banner!=='true') return false; if(o[0]==='capResult'&&!(V.captcha==='robot'||(V.captcha==='v3'&&V.v3Fallback==='robot'))) return false; if((o[0]==='v3Result'||o[0]==='v3Fallback')&&V.captcha!=='v3') return false; if(o[0]==='phoneIcon'&&V.showIcon!=='true'&&V.phoneLayout!=='split') return false; return !o[5]||o[5].split(' ').indexOf(V.page)>=0;}
   function seg(key,choices,site){
     if(MULTI.indexOf(key)>=0){ var cur=V[key].split(','), st=(site||'').split(',');
       return '<div class="seg multi" role="group">'+choices.map(function(c){ var on=cur.indexOf(c[0])>=0, sd=st.indexOf(c[0])>=0;
@@ -2190,7 +2193,7 @@ render();
   function isDesign(k){return DEMO.indexOf(k)<0&&NODESIGN.indexOf(k)<0;}
   function changes(){return ALL.filter(function(o){return isDesign(o[0])&&applies(o)&&V[o[0]]!==siteOf(o[0]);}).length;}
   function presetOn(p){return ALL.filter(function(o){return isDesign(o[0]);}).every(function(o){return V[o[0]]===(p[3][o[0]]||siteOf(o[0]));});}
-  var PINNOTE='<div class="opt-note"><b>Updated 31 Dec 2026 · Requested by Wayne</b>Password / PIN switch is aligned to the left on all templates (it was on the right).</div>';
+  var PINNOTE='<div class="opt-note"><b>Updated 31 Dec 2026 · Requested by Wayne</b>Password / PIN switch is on the left by default on all templates (it was on the right). Left or right can be set in BO with “Switch position”.</div>';
   var TABNOTE='<div class="opt-note"><b>Decided (UIUX-740)</b>Login / Sign Up tabs are removed on all templates. Users switch with one sentence under the main button.<br>Templates that already have a sentence keep their own wording. The rest use GOJUDI’s: “No account yet? <u>Sign Up</u>” and “Already have an account? <u>Login Now</u>”.<br>Pill tabs / Underline in Form top are kept only to compare.</div>';
   function suWarn(){ var miss=V.suFields.split(',').filter(function(x){return V.accTypes.split(',').indexOf(x)<0;}); return miss.length?'<div class="opt-warn">⚠ Login can’t use '+miss.map(function(x){return TNAME[x];}).join(' / ')+' — add it in Header → Account types</div>':''; }
   var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',beta191:'BETA191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
@@ -2274,8 +2277,8 @@ render();
     else V[k]=b.dataset.v;
     if(k==='template'){ ALL.forEach(function(o){ if(isDesign(o[0])) V[o[0]]=siteOf(o[0]); }); }
     if(k==='page'){ V.suStep='1'; V.fpStep='1'; V.lStep='1'; }
-    var STEP1=['confirmPwd','pwdPos','sidePanel','termsStyle','suFlow','tabBadge','fieldShape','captcha','capResult','v3Result','v3Fallback','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye'];
-    if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
+    var STEP1=['confirmPwd','pwdPos','sidePanel','termsStyle','suFlow','tabBadge','fieldShape','captcha','capResult','v3Result','v3Fallback','accountSwitch','accTypes','topTabs','phoneLayout','phoneStyle','phoneIcon','codeDropdown','country','smsCode','curShow','curFlag','suFields','suMethod','social','socialPos','socialCount','lang','showTip','showAuthToggle','authTogglePos','defaultAuth','pwdStyle','pinStyle','pinEye'];
+    if(STEP1.indexOf(k)>=0){ var pwOnly=['showTip','showAuthToggle','authTogglePos','defaultAuth','pwdStyle','pinStyle','pinEye']; if(V.page==='signup') V.suStep='1'; if(V.page==='forgot') V.fpStep=pwOnly.indexOf(k)>=0?'2':'1'; }
     if(k==='resultStyle'){ if(V.page==='forgot') V.fpStep='3'; else { V.page='signup'; V.suStep='4'; } }
     if(k==='confirmStep'&&V.confirmStep==='skip'&&V.suStep==='3') V.suStep='4';
     if(k==='bankStep'){ V.page='signup'; V.suStep='1'; }
