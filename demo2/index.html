@@ -2190,6 +2190,7 @@ render();
   function isDesign(k){return DEMO.indexOf(k)<0&&NODESIGN.indexOf(k)<0;}
   function changes(){return ALL.filter(function(o){return isDesign(o[0])&&applies(o)&&V[o[0]]!==siteOf(o[0]);}).length;}
   function presetOn(p){return ALL.filter(function(o){return isDesign(o[0]);}).every(function(o){return V[o[0]]===(p[3][o[0]]||siteOf(o[0]));});}
+  var PINNOTE='<div class="opt-note"><b>Updated 31 Dec 2026 · Requested by Wayne</b>Password / PIN switch is aligned to the left on all templates (it was on the right).</div>';
   var TABNOTE='<div class="opt-note"><b>Decided (UIUX-740)</b>Login / Sign Up tabs are removed on all templates. Users switch with one sentence under the main button.<br>Templates that already have a sentence keep their own wording. The rest use GOJUDI’s: “No account yet? <u>Sign Up</u>” and “Already have an account? <u>Login Now</u>”.<br>Pill tabs / Underline in Form top are kept only to compare.</div>';
   function suWarn(){ var miss=V.suFields.split(',').filter(function(x){return V.accTypes.split(',').indexOf(x)<0;}); return miss.length?'<div class="opt-warn">⚠ Login can’t use '+miss.map(function(x){return TNAME[x];}).join(' / ')+' — add it in Header → Account types</div>':''; }
   var TLBL={gojudi:'GOJUDI',ew8:'EW8',speedau:'SpeedAU2',nex191:'NEX191',beta191:'BETA191',uq3:'UQ3',mt88:'MT88',rui66:'RUI66',jolibet:'Jolibet'};
@@ -2226,7 +2227,7 @@ render();
         rows.map(function(o){var ch=isDesign(o[0])&&V[o[0]]!==siteOf(o[0]);
           var wide=MULTI.indexOf(o[0])>=0||o[3].length>3||o[3].some(function(c){return c[1].length>10;});
           return '<div class="opt'+(ch?' changed':'')+(wide?' wide':'')+'"><div class="opt-top"><span class="opt-name">'+mark(o[1])+'</span>'+(ch?'<button type="button" class="undo" data-k="'+o[0]+'" data-v="'+siteOf(o[0])+'" title="Back to '+refName()+'" aria-label="Back to '+refName()+'">↺</button>':'')+'</div>'+seg(o[0],o[3],isDesign(o[0])?siteOf(o[0]):null)+'</div>';
-        }).join('')+(g[0]==='Sign up'?suWarn():'')+(g[0]==='Header'?TABNOTE:'')+'</div></details>';
+        }).join('')+(g[0]==='Sign up'?suWarn():'')+(g[0]==='Header'?TABNOTE:'')+(g[0]==='Password / PIN'?PINNOTE:'')+'</div></details>';
     });
     if(filt&&!shown) h+='<div class="no-match">No options match'+(FINDQ?' “'+FINDQ.replace(/</g,'&lt;')+'”':'')+'</div>';
     var sb=panel.querySelector('.side-body'), top=sb?sb.scrollTop:0, fi=document.activeElement&&document.activeElement.id==='optFind', cp=fi?document.activeElement.selectionStart:0;
